@@ -1,0 +1,14 @@
+{
+    "C_Cpp.intelliSenseEngineFallback": "Enabled",
+    "C_Cpp.errorSquiggles": "Disabled",
+    "search.exclude": {        
+                 "**/**.i": true
+            },
+    "files.exclude": {
+        "**/**.i": true,
+        "**/**.asm": true,
+        "Obj/":true,
+        "Bin/":true
+    },
+    "C_Cpp.dimInactiveRegions": true
+}

@@ -1,0 +1,280 @@
+/**************************************************************************
+文件名称：	App_Sleep.c
+说    明：	关机模式（应用层）
+作    者:	Liaoy
+版    本：	V1.0
+芯	  片:	SN8P29XX
+修订记录：
+**************************************************************************/
+#include "Include.h"
+
+eSleep_Status eSleepTask_Sta;
+
+
+void App_Sleep(void)
+{
+    static uint8 l_buf;
+    static uint16 L_TestPressTime=0;
+    
+    switch ( eSleepTask_Sta )
+    {
+        //关机初始化
+        case Sleep_false:
+            //请养成习惯，还原主任务相关变量
+            //如果进入过检验模式或黑体模式，则需初始化
+            if( eTestmode_num == Insptectmode)
+            {
+                eTestmode_num = Foreheadmode;
+                CF_Check();	//单位状态确认
+            }
+            //主要变量初始化（错误清0）
+            uStaFlag.g_StatusFlag = 0;
+            uErrFlag.g_ErrFlag = 0;
+            F_Er2_First = 0;
+            g_MotorSystick =0;
+
+            //各任务状态初始化
+            eReadyTask_Sta = Ready_Init;
+            eInitTask_Sta = Init_Set;
+            eBle_Sta = Ble_Disable;	
+
+            if(  uSetFlag.bits.Voiceflag ==1 )
+            {
+                #if Have_Voice_Func
+                    F_FirstBroadcast = 0;
+                    PlayStatueParam(2 , 0 , 0);
+                    PlayStatueParam(1 , Play_Stop,0);
+                    /*eAMK_PlayStatus = Play_Stop;
+                    App_PlayVoice3();*/
+                #endif				
+            }
+
+            //记忆状态初始化
+            F_MemoryMode = 0;
+            F_Mem_FirstEnter = 0;
+            //时间、日期、环温循环清0
+            F_DispNtc_Time_Date_En = 0;
+            F_FirstEnter_SetMode = 0;
+
+            Drv_BZ_Disable();
+            eBeep_Status = Stop_beep;	//关蜂鸣
+            LED_CloseAll();	//关背光
+            if(uSetFlag.bits.PowerFirst)
+                Disp_OFF();
+            Delay10ms(50);
+            Clr_Disp();
+            uSetFlag.bits.PowerFirst = 1;
+            eSleepTask_Sta = Sleep_waitkey;
+
+            break;
+
+        //等待按键释放
+        case Sleep_waitkey:     	//如果关机时长按测量键，进入黑体
+#if !Focus_Distance
+            if ( uKeyPress.bits.TKeyPress )
+            {
+                L_TestPressTime++;
+                if( L_TestPressTime>700 )
+                {
+                    uKeyPress.bits.TKeyPress = 0;
+                    L_TestPressTime = 0;
+                    Clr_Disp();
+					Disp_JLI();
+					Cail_Dis_Set();
+					eMain_Task = Task_Calimode;	
+                    eSleepTask_Sta = Sleep_false;
+                    while(!Port_Test);
+                }
+            }
+            else
+            {
+                L_TestPressTime =0;
+                eSleepTask_Sta = Sleep_true;
+            }
+#else
+            eSleepTask_Sta = Sleep_true;
+#endif
+            break;
+
+
+        //完全关机状态
+        case Sleep_true:
+            Drv_UartTX_Disable();	//关UART功能
+            I2C_Disable();		//关I2C
+            GPIO_PowerDown();	//IO口省电设置
+
+            FCLKMD = 1;			//切到Slow mode
+            NOP(2);
+            FSTPHX = 1;			//关IHRC
+            NOP(2);
+            FDA1EN = 0;			//关DAC1
+            FDA2EN = 0;			//关DAC2
+            FOPA1EN = 0;		//关OP1
+            FOPA2EN = 0;		//关OP2
+            FAMPEN = 0 ;		//关PGA
+            FPCHPEN = 0 ;		//关PGA chopper
+            FACHPEN = 0 ;		//关ADC chopper
+            FADC1EN = 0 ;		//关ADC1
+            FADC2EN = 0;		//关ADC2
+            FAVEN = 0 ;			//关AVE电压
+            FACMEN = 0 ;		//关ACM电压
+            FAVDDREN = 0 ;		//关avddr电压
+            FBGCHP = 0;			//关bandgap chooper
+            FBGREN = 0 ;		//关bandgap电压
+            FLCDBNK = 1 ;		//All of the LCD dots off
+            FLCDEN = 0 ;		//关LCD
+            FLCDMOD0 = 1 ;
+            FLCDMOD1 = 1 ;		//LCD Mode All OFF
+            FLBTEN = 0 ;		//关低电压检测
+            FTC0ENB = 0;		//关TC0 timer
+            FTC1ENB = 0;		//关TC1 timer
+            FTC2ENB = 0;		//关TC2 timer
+            INTEN0 = 0;			//所有中断除能
+            INTEN1 = 0;			//所有中断除能
+            FGIE = 0 ;			//关总中断
+            FCPUM1 = 1;		//Green mode（不能关T0模块）
+            NOP(2);
+
+            //无按键按下
+            l_buf = 1;
+
+            while(l_buf)
+            {
+                #if Nation
+                    while(Port_Test && Port_Mode)//如果按键没有按下 && Port_Test
+                    {					
+                        if( FT0IRQ )
+                        {
+                            FT0IRQ = 0;
+                            Update_SysTime();	//系统时间更新
+                            FCPUM1 = 1;		//Green mode（不能关T0模块）
+                            NOP(2);
+                        }
+                    }
+                    Delay50us(4);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    if(!Port_Mode || !Port_Test)
+                    {
+                        l_buf = 0;
+                    } 
+                #else
+                	while(Port_Test)//如果按键没有按下 && Port_Test
+                    {					
+                        if( FT0IRQ )
+                        {
+                            FT0IRQ = 0;
+                            Update_SysTime();	//系统时间更新
+                            FCPUM1 = 1;		//Green mode（不能关T0模块）
+                            NOP(2);
+                        }
+                    }
+                    Delay50us(4);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    if(!Port_Test)
+                    {
+                        l_buf = 0;
+                    } 
+                #endif	
+            }
+
+            FSTPHX = 0;		//开IHRC
+            NOP(2);
+            FCLKMD = 0;		//关Slow模式
+            NOP(2);
+
+            GPIO_Init();	//IO口设置
+            Lcd_Init();		//Lcd设置
+            TC1Init();		//TC1设置（10ms）
+            FGIE = 1;
+
+            HalKey_KeyClr();	//清所有按键信息
+            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//测量键设为长按
+            l_buf = 0;
+            eSleepTask_Sta = Sleep_wakeup;
+            break;
+
+        //按键唤醒等待
+        case Sleep_wakeup:
+            l_buf ++;
+            //去抖80ms，保证扫键程序执行
+            if( l_buf > 8 )
+            {
+                //模式键长按3s切换单位进入设置
+                if( uKeyPress.bits.MKeyPress )
+                {
+                    if( uKeyHold.bits.MKeyHold )
+                    {
+                        #if Have_Voice_Func
+                            AM5BA_SPI_Init();
+                            AM5BA_Power_Enable();
+                            PlayStatueParam(2 , 0 , 0);
+                            PlayStatueParam(1 , Play_VolumeMax,0);
+                            //eAMK_PlayStatus = Play_VolumeMax;
+                        //#else
+
+                        #endif
+                        eSleepTask_Sta = Sleep_false;	//还原当前任务状态
+                        eMain_Task = Task_Setmode;
+#if !Nation
+                        if( uSetFlag.bits.Unit_Change == Unit_Change_En)
+                        {
+                            Disp_Unit();
+                        }
+    #if Have_VoiceLang_Change
+                        else
+                        {
+                            if( g_LLCode == lang_En)
+                                Disp_En();
+                            else
+                                Disp_Ch();
+                        }
+    #else
+                        else
+                            eMain_Task = Task_Sleepmode;
+    #endif
+#endif
+                        //进入设置态和快进为同一按键适用（当然非同一个按键也适用这样的写法）
+                        HalKey_KeyClr();	//清除所有按键信息
+                        if( uSetFlag.bits.Unit_Change == Unit_Change_En)
+                            Disp_Unit();
+                        else
+                        {
+                            Disp_24H();
+                        }
+                        
+                        while(!Port_Mode);
+                        //F_MemoryMode=1;
+                    }
+                }
+                else
+                {
+                    eSleepTask_Sta = Sleep_true;	//默认关机
+                    if( uKeyPress.bits.TKeyPress )
+                    {
+                        eSleepTask_Sta = Sleep_End;	//只有开机键运行开机
+                        Auto_TurnOff_Time_Sel();
+                    }
+                }
+
+            }
+            break;
+
+        //结束睡眠
+        case Sleep_End:
+            eSleepTask_Sta = Sleep_false;
+            eMain_Task = Task_InitMode;
+            eTestmode_num = Foreheadmode;	//开机进入额温模式
+            HalKey_Set_KeyMode(Func_Short_Long, &sTestKey);	//测量键设为短长按
+            HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
+            #if Have_Voice_Func
+                AM5BA_SPI_Init();
+                AM5BA_Power_Enable();
+                PlayStatueParam(2 , 0 , 0);
+                PlayStatueParam(1 , Play_VolumeMax,0);
+                PlayStatueParam(1 , Play_Stop,0);
+                /*eAMK_PlayStatus = Play_VolumeMax;
+                App_PlayVoice3();*/
+            #endif
+            break;
+        default:
+            break;
+    }
+}
