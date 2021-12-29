@@ -167,7 +167,7 @@ void App_KeyProcess(void)
                 }                                    
             }
             else
-            {
+            {                
                 if(sMKey_Time_Count)
                 {
                     sMKey_Time_Count++;

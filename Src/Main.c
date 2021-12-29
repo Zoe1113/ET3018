@@ -190,6 +190,9 @@ void main(void)
 			//系统时间更新
 			Update_SysTime();
 
+			if(High_Precision_Flag)
+			Disp_High_Precision(uSetFlag.bits.Unit,High_Precision);
+
 			//开机全显外都可以使能闪烁
 			if( F_DispNtc_Time_Date_En )
 				Disp_Colon();

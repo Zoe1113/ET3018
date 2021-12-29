@@ -189,6 +189,7 @@ void App_ReadyMode(void)
 
         case Ready_NearObject:								//等待靠近物体
             App_TestModeInit();
+            High_Precision_Flag = 0;
             #if Distence_En==1								//带距离功能
                 if(eTestmode_num == Foreheadmode)			//21/04/24 新增只有额温模式进行距离检测
                 {

@@ -32,6 +32,7 @@ void App_Sleep(void)
             uErrFlag.g_ErrFlag = 0;
             F_Er2_First = 0;
             g_MotorSystick =0;
+            High_Precision_Flag = 0;
 
             //各任务状态初始化
             eReadyTask_Sta = Ready_Init;

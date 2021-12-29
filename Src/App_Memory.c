@@ -219,6 +219,7 @@ static void Disp_MemNo(void)
     else
     {
         lcd_unit_c_clr();
+        High_Precision_Flag = 0;
         if( g_MemCount == 0 )
         {
             g_MemCount = g_MemTotalNo;
@@ -323,7 +324,10 @@ static int16 Disp_Mem(void)
         }
         L_Temp = CToF(L_Temp);
         if( eTestmode_num == Insptectmode )
-            Disp_Temp(1,1,uSetFlag.bits.Unit,L_Temp);	//显示温度
+        {
+            High_Precision = L_Temp;
+			High_Precision_Flag = 1;	//显示温度
+        }		
         else
         {
             L_Temp = Temp_Resolution_Adjust(L_Temp);

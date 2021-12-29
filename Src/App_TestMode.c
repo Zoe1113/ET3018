@@ -346,7 +346,10 @@ void App_TestingMode(void)
             {
                 g_MotorSystick =Vibration_time;
                 if( eTestmode_num == Insptectmode )
-                    Disp_Temp(1,1,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度
+                {
+                    High_Precision = g_TpStep_Disp;
+                    High_Precision_Flag = 1;    //显示温度
+                }	
                 else
                     Disp_Temp(1,0,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度
                 Mem_Store(g_TpStep);	//存放的是0.01精度的
