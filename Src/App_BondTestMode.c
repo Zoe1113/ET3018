@@ -98,13 +98,28 @@ void App_BondTestMode(void)
                 }
 
                 //将无法测试的IO口全部放这里测试（IO口配置要正确），显示内容与绑定文件统一
-                if( !Port_CF && !Port_Change_CF && !Port_Mode )
+                //if( !Port_CF && !Port_Change_CF && !Port_Mode )
+                //{
+                //    lcd_forehead_en();
+                //    lcd_obj_en();
+//				//	lcd_smileface_en();
+                //    lcd_voice_en();
+                //}
+//
+                if( !Port_CF)
                 {
                     lcd_forehead_en();
+                }
+                if( !Port_Change_CF)
+                {
                     lcd_obj_en();
-//					lcd_smileface_en();
+                }
+                if( !Port_Mode )
+                {
                     lcd_voice_en();
                 }
+
+
             }
             else
             {

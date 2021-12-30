@@ -136,133 +136,124 @@ void App_KeyProcess(void)
                 lcd_voiceban_en();
             }
 
-            /************ 模式键 ***********************/
-            if( uKeyPress.bits.MKeyPress  && 0 == F_MemoryMode && 0 == uKeyPress.bits.TKeyPress)						//如果设置按键按下
+            /************ 模式键 ***********************/           
+            if( uKeyPress.bits.MKeyPress  && 0 == F_MemoryMode && 0 == uKeyHold.bits.MKeyHold)   //如果设置按键按下
             {
-                KEY_Mode_Save = 1;								//打开按键标志
-                if( uKeyHold.bits.MKeyHold && Blackbodymode != eTestmode_num && Insptectmode != eTestmode_num)					//如果按键是长按的
+                F_MemoryMode = 1;					//置进入记忆模式标志位
+                uErrFlag.g_ErrFlag = 0;				//清错误标志位
+                F_ReadyOk = 1;						//保证不会刷屏和哔哔
+                eReadyTask_Sta = Ready_WaitReady;	//保证能够进行通道切换。
+                HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为长按                    
+                KEY_Mode_Save =0;	     
+                uKeyRelease.bits.MKeyRelease = 0;                             
+            }
+            else if( uKeyPress.bits.MKeyPress && KEY_Mode_Save == 0  && uKeyHold.bits.MKeyHold && Blackbodymode != eTestmode_num && Insptectmode != eTestmode_num)
+            {
+                KEY_Mode_Save = 2;
+                uKeyPress.bits.MKeyPress = 0;
+                uKeyRelease.bits.MKeyRelease = 0;
+                sMKey_Time_Count++;
+            }
+            
+            if(uKeyRelease.bits.MKeyRelease)
+            {
+                KEY_Mode_Save = 1;
+            }
+
+            if(sMKey_Time_Count)
+            {
+                sMKey_Time_Count++;
+                if(0 == uKeyHold.bits.MKeyHold)
+                    sMKey_Time_Count = 0;
+                if(sMKey_Time_Count >250)
                 {
-                    KEY_Mode_Save = 2;
-                    uKeyPress.bits.MKeyPress = 0;
-                    sMKey_Time_Count++;
+                    sMKey_Time_Count = 0;
+                    Clr_Disp();
+                    lcd_point_en();	//显示小数点
+                    if( uSetFlag.bits.Voiceflag )
+                    {
+                        #if Have_Voice_Func
+                            PlayStatueParam(2 , 0 , 0);
+                            PlayStatueParam(1 , Play_Stop,0);
+                            PlayStatueParam(1 , Play_Di,0);
+                        #else
+                            BZ_Beep400();
+                            BZ_Beep400();
+                            BZ_Beep400();
+                        #endif
+                    }
+                    while( !Port_Mode );	//等待释放进入
+                    Disp_CAL();	//显示CAL表示进入黑体模式
+                    Delay10ms(100);
+                    Disp_Code(Soft_Code);	//显示程序编码
+                    Disp_Version(Soft_External_Version);	//显示对外程序版本
+                    Delay10ms(100);
+                    HalKey_KeyClr();
+                    #if Func_Ble
+                    eBle_Sta = Ble_Disable;	
+                    F_Ble_En = Disable;
+			        F_Ble_Blink = Disable;	//关闪烁
+                    #endif
+                    F_Enter_Get_Ntc = 0;	//某些模式会只采集tp故必须切回ntc采集
+                    eTestmode_num = Blackbodymode;	//代表进入黑体模式
+                    eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态
+                    eMain_Task = Task_ReadyMode;
+                    eReadyTask_Sta = Ready_Init;	//进入ready模式
                 }
             }
-            else if( uKeyPress.bits.MKeyPress  && 0 == F_MemoryMode && uKeyPress.bits.TKeyPress)
+            if( KEY_Mode_Save==2 )
             {
-                if( F_MemoryMode==0 )
-                {
-                    if( KEY_Mode_Save==1 )
+                #if Func_Obj
+                    //按下设置键，耳温、额温互相切换
+                    if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) )
                     {
-                        F_MemoryMode = 1;					//置进入记忆模式标志位
-                        uErrFlag.g_ErrFlag = 0;				//清错误标志位
-                        F_ReadyOk = 1;						//保证不会刷屏和哔哔
-                        eReadyTask_Sta = Ready_WaitReady;	//保证能够进行通道切换。
-                        HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为长按
-                    }	                    
-                    KEY_Mode_Save =0;	
-                }
-                else
-                {
-                    KEY_Mode_Save =0;
-                }                                    
-            }
-            else
-            {                
-                if(sMKey_Time_Count)
-                {
-                    sMKey_Time_Count++;
-                    if(0 == uKeyHold.bits.MKeyHold)
-                        sMKey_Time_Count = 0;
-                    if(sMKey_Time_Count >250)
-                    {
-                        sMKey_Time_Count = 0;
-                        Clr_Disp();
-                        lcd_point_en();	//显示小数点
-                        if( uSetFlag.bits.Voiceflag )
+                        uKeyHold.bits.MKeyHold = 0;
+                        //uKeyRelease.bits.MKeyRelease = 1;
+                        Disp_Testing();
+                        if( eTestmode_num == Objectmode )
+                        {
+                            eTestmode_num = Foreheadmode;
+                            lcd_forehead_en();	//清除额温标志
+                            lcd_obj_clr();		//清除物温标志					
+                        }
+                        else
+                        {
+                            eTestmode_num = Objectmode;
+                            lcd_forehead_clr();	//清除额温标志
+                            lcd_obj_en();		//清除物温标志					
+                        }
+                        //切换模式，各标志位初始化
+                        F_FirstBroadcast = 0;
+                        F_DispNtc_Time_Date_En = 1;		//使能显示环温、日期、时间(记忆序号显示时会禁用)
+                        F_Enter_Get_Ntc = 0;	//重新采集ntc
+                        F_MemoryMode = 0;	//退出记忆模式（可能）
+                        F_ReadyOk = 0;		//置未准备好标志位
+                        F_Disp_Ready = 1;	//置刷新_ _._标志位
+                        F_ReadyWait = 1;	//置立即进入Readywait标志位
+                        uErrFlag.g_ErrFlag = 0;	//清除所有错误
+                        eReadyTask_Sta = Ready_NtcMeas;
+                        LED_CloseAll();
+                        #if Func_LED_White
+                            LED_White_En();
+                        #else
+                            LED_White_Dis();
+                        #endif
+                        g_3s_Count = CountDown_3s;	//开启背光3s倒计时
+                        if(  uSetFlag.bits.Voiceflag==1)
                         {
                             #if Have_Voice_Func
                                 PlayStatueParam(2 , 0 , 0);
                                 PlayStatueParam(1 , Play_Stop,0);
                                 PlayStatueParam(1 , Play_Di,0);
+                                    //eAMK_PlayStatus = Play_Di;
+                                
                             #else
-                                BZ_Beep400();
-                                BZ_Beep400();
-                                BZ_Beep400();
-                            #endif
+                                BZ_Beep50();
+                                BZ_Beep50();		//蜂鸣2声
+                            #endif						
                         }
-                        while( !Port_Mode );	//等待释放进入
-                        Disp_CAL();	//显示CAL表示进入黑体模式
-                        Delay10ms(100);
-                        Disp_Code(Soft_Code);	//显示程序编码
-                        Disp_Version(Soft_External_Version);	//显示对外程序版本
-                        Delay10ms(100);
-                        HalKey_KeyClr();
-                        #if Func_Ble
-                        eBle_Sta = Ble_Disable;	
-                        F_Ble_En = Disable;
-			            F_Ble_Blink = Disable;	//关闪烁
-                        #endif
-                        F_Enter_Get_Ntc = 0;	//某些模式会只采集tp故必须切回ntc采集
-                        eTestmode_num = Blackbodymode;	//代表进入黑体模式
-                        eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态
-                        eMain_Task = Task_ReadyMode;
-                        eReadyTask_Sta = Ready_Init;	//进入ready模式
                     }
-                }
-                if( KEY_Mode_Save==2 )
-                {
-                    #if Func_Obj
-                        //按下设置键，耳温、额温互相切换
-                        if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) )
-                        {
-                            uKeyHold.bits.MKeyHold = 0;
-                            //uKeyRelease.bits.MKeyRelease = 1;
-                            Disp_Testing();
-                            if( eTestmode_num == Objectmode )
-                            {
-                                eTestmode_num = Foreheadmode;
-                                lcd_forehead_en();	//清除额温标志
-                                lcd_obj_clr();		//清除物温标志					
-                            }
-                            else
-                            {
-                                eTestmode_num = Objectmode;
-                                lcd_forehead_clr();	//清除额温标志
-                                lcd_obj_en();		//清除物温标志					
-                            }
-                            //切换模式，各标志位初始化
-                            F_FirstBroadcast = 0;
-                            F_DispNtc_Time_Date_En = 1;		//使能显示环温、日期、时间(记忆序号显示时会禁用)
-                            F_Enter_Get_Ntc = 0;	//重新采集ntc
-                            F_MemoryMode = 0;	//退出记忆模式（可能）
-                            F_ReadyOk = 0;		//置未准备好标志位
-                            F_Disp_Ready = 1;	//置刷新_ _._标志位
-                            F_ReadyWait = 1;	//置立即进入Readywait标志位
-                            uErrFlag.g_ErrFlag = 0;	//清除所有错误
-                            eReadyTask_Sta = Ready_NtcMeas;
-                            LED_CloseAll();
-                            #if Func_LED_White
-                                LED_White_En();
-                            #else
-                                LED_White_Dis();
-                            #endif
-                            g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-                            if(  uSetFlag.bits.Voiceflag==1)
-                            {
-                                #if Have_Voice_Func
-                                    PlayStatueParam(2 , 0 , 0);
-                                    PlayStatueParam(1 , Play_Stop,0);
-                                    PlayStatueParam(1 , Play_Di,0);
-                                        //eAMK_PlayStatus = Play_Di;
-                                    
-                                #else
-                                    BZ_Beep50();
-                                    BZ_Beep50();		//蜂鸣2声
-                                #endif						
-                            }
-                        }
-                    #endif				
-                }
+                #endif	
                 KEY_Mode_Save =0;
             }
         }

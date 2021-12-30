@@ -202,7 +202,10 @@ void App_InitMode(void)
 #if Distence_En==1								//´ø¾àÀë¹¦ÄÜ
             LTR553_DisInit();	
 #endif
-            g_MotorSystick =Vibration_time;
+            if(uSetFlag.bits.Voiceflag == 0)
+                g_MotorSystick =Vibration_time;
+            else
+                g_MotorSystick =0;
             
             break;
 

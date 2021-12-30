@@ -344,7 +344,11 @@ void App_TestingMode(void)
             }
             else
             {
-                g_MotorSystick =Vibration_time;
+                if(uSetFlag.bits.Voiceflag == 0)
+                    g_MotorSystick =Vibration_time;
+                else
+                    g_MotorSystick =0;
+
                 if( eTestmode_num == Insptectmode )
                 {
                     High_Precision = g_TpStep_Disp;
