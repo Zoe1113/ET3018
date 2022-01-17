@@ -225,12 +225,14 @@ void App_KeyProcess(void)
                         //切换模式，各标志位初始化
                         F_FirstBroadcast = 0;
                         F_DispNtc_Time_Date_En = 1;		//使能显示环温、日期、时间(记忆序号显示时会禁用)
+                        g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
                         F_Enter_Get_Ntc = 0;	//重新采集ntc
                         F_MemoryMode = 0;	//退出记忆模式（可能）
                         F_ReadyOk = 0;		//置未准备好标志位
                         F_Disp_Ready = 1;	//置刷新_ _._标志位
                         F_ReadyWait = 1;	//置立即进入Readywait标志位
                         uErrFlag.g_ErrFlag = 0;	//清除所有错误
+                        eMain_Task == Task_ReadyMode;
                         eReadyTask_Sta = Ready_NtcMeas;
                         LED_CloseAll();
                         #if Func_LED_White

@@ -67,6 +67,7 @@ void App_CaliMode(void)
                         Disp_Temp(1,1,0,g_NtcStep);
                     }
                 }
+              //  Port_Motor =0;
             }while( Port_Test );
             FGIE = 1;	//使能总中断
             eCaliTask = Cali_Air;
