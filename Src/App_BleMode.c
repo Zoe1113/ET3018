@@ -42,8 +42,8 @@ void App_BleMode(void)
         case Ble_Standby:
             if( F_Ble_En )
             {
-                Port_Power = 0;			//蓝牙上电
-                Port_Ble_En = 1;		//使能蓝牙
+                Port_Power = 0;			//蓝牙上电,使能蓝牙
+                //Port_Ble_En = 1;		//使能蓝牙
                 Drv_UartTX_Init();		//使能UART
                 Drv_UartRX_Init();
                 g_ble_timeout = 0;
@@ -151,7 +151,7 @@ void App_BleMode(void)
 
         //断线错误
         case Ble_LinkErr:
-            Port_Ble_En = Disable;	//蓝牙睡眠重启
+            //Port_Ble_En = Disable;	//蓝牙睡眠重启
             F_Ble_En = Enable;		//依然允许开启蓝牙
             eBle_Sta = Ble_Standby;
             break;
@@ -162,7 +162,7 @@ void App_BleMode(void)
             F_Ble_Blink = Enable;	//关闪烁
             Drv_UartTX_Disable();
             Drv_UartRX_Disable();
-            Port_Ble_En = Disable;	//蓝牙睡眠重启
+            //Port_Ble_En = Disable;	//蓝牙睡眠重启
 
             F_Uart_Receive = 0; 	//禁用UART接收
 //			if(Port_Ble_Link)
@@ -175,7 +175,7 @@ void App_BleMode(void)
 
         //ble除能模式
         case Ble_Disable:
-            Port_Ble_En = 0;		//蓝牙睡眠
+            //Port_Ble_En = 0;		//蓝牙睡眠
             F_Ble_En = Disable;
             F_Ble_Blink = Disable;	//关闪烁
              lcd_ble_clr();			//清蓝牙符号

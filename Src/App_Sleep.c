@@ -91,6 +91,7 @@ void App_Sleep(void)
             {
                 L_TestPressTime =0;
                 eSleepTask_Sta = Sleep_true;
+                Port_Ble_En = 1;  //À¶ÑÀ¶Ïµç£¬Ê§ÄÜ
             }
 #else
             eSleepTask_Sta = Sleep_true;
