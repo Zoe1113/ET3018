@@ -448,7 +448,7 @@ uint8 L_MemNo;
 void App_Upload_Temperature(void)
 {
     uint8 i;
-    uint8 l_readloop;
+    //uint8 l_readloop;
     uint8 L_datalenth;
     uint8 L_MemAdd;
     uint8 L_Checksum = 0;
@@ -469,7 +469,7 @@ void App_Upload_Temperature(void)
     //读取总记录号和记忆号的EEPROM存放地址（注意耳温、额温、物温不是每款都有）
     // for (l_readloop = 0; l_readloop < 2; l_readloop ++ )
     // {
-        L_MemAdd = I2C_Add_EarMem;   //记忆混存，直接读取改地址作为开始地址就可          //+l_readloop;;
+        L_MemAdd = I2C_Add_ForeMem;   //记忆混存，直接读取改地址作为开始地址就可          //+l_readloop;;
 //		L_MemAdd = I2C_Add_ForeMem + l_readloop;
         I2C_masterInit();
         L_MemTotalNo = I2C_Random_R(L_MemAdd);		//读取总记录号
@@ -478,7 +478,7 @@ void App_Upload_Temperature(void)
 
         for ( i = 0; i < L_MemTotalNo; i++ )      //读取总数
         {
-            L_MemAdd = Mem_EarAdd;
+            L_MemAdd = Mem_ForeAdd;
 
             L_MemAdd += (L_MemNo - 1) * 7;  
 
@@ -506,12 +506,12 @@ void App_Upload_Temperature(void)
             I2C_Disable();
 
             //测量部位
-            if( (g_MonthMem & 0x20) == 0x20 )		//耳温
-            {
-                g_Ble_TxData[L_datalenth++] = 0x01;
-                L_Checksum += 0x01;
-            }
-            else if( (g_MonthMem & 0x40) == 0x40 )	//额温
+           //if( (g_MonthMem & 0x20) == 0x20 )		//耳温
+           //{
+           //    g_Ble_TxData[L_datalenth++] = 0x01;
+           //    L_Checksum += 0x01;
+           //}
+            if( (g_MonthMem & 0x40) == 0x40 )	//额温
             {
                 g_Ble_TxData[L_datalenth++] = 0x02;
                 L_Checksum += 0x02;

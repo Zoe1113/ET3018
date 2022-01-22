@@ -25,7 +25,7 @@ uint8 g_20ms_Count;		//20ms计数器
 uint8 g_300ms_Count;	//300ms计数器
 uint8 g_500ms_Count;	//500ms计数器
 uint8 g_3s_Count;		//3s计数器
-uint8 g_5s_Count;		//5s计数器
+//uint8 g_5s_Count;		//5s计数器
 uint16 g_AutoTurnOff_Count;	//自动关机计数器
 
 //每月最大日期数表格

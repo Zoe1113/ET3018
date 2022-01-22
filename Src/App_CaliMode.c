@@ -49,7 +49,7 @@ void App_CaliMode(void)
             Tone_Init();
             Delay10ms(100);
             F_Enter_Get_Ntc = 0;
-            FGIE = 0;	//关闭总中断
+            //FGIE = 0;	//关闭总中断
             do
             {
                 if( Get_Ntc_Count() )
@@ -69,7 +69,7 @@ void App_CaliMode(void)
                 }
               //  Port_Motor =0;
             }while( Port_Test );
-            FGIE = 1;	//使能总中断
+            //FGIE = 1;	//使能总中断
             eCaliTask = Cali_Air;
             //有错直接跳到错误处理状态
             if( uErrFlag.bits.Er2 )

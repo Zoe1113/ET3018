@@ -35,7 +35,7 @@ void Drv_Adc_Init( void )
     FAMPEN = 1 ;			//使能增益放大器
     ADCM1 = 0x68 ;			//内部参考电压0.84V，AD增益1x
     ADCM2 = 0x46 ;			//ADC时钟源250khz、4096osr、61hz输出及偏移选择
-    Delay50us( 6 ) ;
+    Delayus( 60 ) ;
 }
 
 /**************************************************************************
@@ -73,7 +73,7 @@ void Drv_PGA_Init( eAdcPGAGainSel PGA_Gain )
     FAMPEN = 1 ;			//使能增益放大器
     ADCM1 = 0x68 ;			//内部参考电压0.84V，AD增益1x→不行修改成0.6v，偏压，放大倍数不考虑增大，最多改成0.6v进行偏压
     ADCM2 = 0x46 ;			//ADC时钟源250khz、4096osr、61hz输出及偏移选择
-    Delay50us( 6 ) ;
+    Delayus( 60 ) ;
 }
 
 
@@ -89,7 +89,7 @@ void Drv_PGA_Init( eAdcPGAGainSel PGA_Gain )
 void Drv_Adc_Offset_Set( eAdcOffsetSel eOffSel )
 {
     ADCM2 |= eOffSel;		//设置输入电压偏移量
-    Delay50us( 6 ) ;
+    Delayus( 60 ) ;
 }
 
 /**************************************************************************

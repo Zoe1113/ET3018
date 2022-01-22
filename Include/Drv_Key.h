@@ -104,7 +104,7 @@ extern uKey2 uKeyHold;
 extern uKey3 uKeyRelease;
 extern uKey4 uKeyContinue;
 
-extern strKey sOnKey, sTestKey, sSetKey, sModeKey;
+extern strKey  sTestKey,  sModeKey;   //sOnKey,sSetKey,
 
 void App_KeyProcess(void);
 

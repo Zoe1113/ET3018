@@ -64,10 +64,10 @@ void App_SetMode(void)
 
 
 
-        if( eMain_Task == Task_ParamModifymode )
-            eSetTask = Set_Emission;
-        else
-        {
+       //if( eMain_Task == Task_ParamModifymode )
+       //    eSetTask = Set_Emission;
+       //else
+       //{
             /*****  判断当前月的最大值  ****/
             L_MaxDay = MonthTable[g_Month-1];
             if( g_Month == 2)
@@ -87,7 +87,7 @@ void App_SetMode(void)
             else                                //使用过内屏 没有时间设置 所以只有国外版有设置 单位和语种
 				eSetTask = Set_VoiceLang;
 #endif
-        }
+        //}
             
 
         //绑定检测判断，放这里的作用(只允许绑定厂在设置态进入，逼员工必须开机全显后进入)

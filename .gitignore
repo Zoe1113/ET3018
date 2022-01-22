@@ -5,3 +5,5 @@
 *.i
 *.o
 *.sn8
+/Bin/*.out
+/Bin/ETTest.out

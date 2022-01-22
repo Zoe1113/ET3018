@@ -9,13 +9,13 @@
 #include "Include.h"
 
 //底层驱动（io is sink mode）
-void Drv_Led_Set(void)
-{
-	FP55M = 1;		//输出为0
-	FP56M = 1;		//输出为0
-	FP57M = 1;		//输出为0
-	LED_CloseAll();
-}
+//void Drv_Led_Set(void)
+//{
+//	FP55M = 1;		//输出为0
+//	FP56M = 1;		//输出为0
+//	FP57M = 1;		//输出为0
+//	LED_CloseAll();
+//}
 
 /**************************************************************************
 	CLose LED

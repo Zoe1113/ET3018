@@ -24,7 +24,7 @@ enum eKeyValue
     //OnKey = 0x01,		 //On Key value
     TestKey = 0x01,		 //Test Key value
     ModeKey = 0x10,		 //Mode Key value	
-    SetKey = 0x20,		 //Set Key value  //额温不用
+//    SetKey = 0x20,		 //Set Key value  //额温不用
     KeyMask = 0x11		 //按键掩码（ p00 p04 ）
 }eKeyVal;
 
@@ -33,7 +33,7 @@ uKey2 uKeyHold;
 uKey3 uKeyRelease;
 uKey4 uKeyContinue;
 
-strKey sOnKey, sTestKey, sSetKey, sModeKey;
+strKey  sTestKey, sModeKey;  //sOnKey,sSetKey,
 
 
 /**************************************************************************
@@ -428,12 +428,12 @@ void HalKey_KeyClr(void)
     uKeyPress.g_KeyPress_Flag = 0;
     uKeyRelease.g_KeyRelease_Flag = 0;
     uKeyContinue.g_KeyContinue_Flag = 0;
-    sOnKey.g_Key_Val = 0;
+    //sOnKey.g_Key_Val = 0;
     sTestKey.g_Key_Val = 0;
-    sSetKey.g_Key_Val = 0;
+    //sSetKey.g_Key_Val = 0;
     sModeKey.g_Key_Val = 0;
-    sOnKey.g_Key_Status = 0;
+    //sOnKey.g_Key_Status = 0;
     sTestKey.g_Key_Status = 0;
-    sSetKey.g_Key_Status = 0;
+    //sSetKey.g_Key_Status = 0;
     sModeKey.g_Key_Status = 0;
 }

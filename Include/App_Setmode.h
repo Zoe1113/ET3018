@@ -24,7 +24,7 @@ typedef enum
 #endif
 	Set_VoiceLang ,		//设置语种
 	//Set_VoiceOnOff ,	//设置语音开关
-	Set_Emission ,		//设置发射率
+	//Set_Emission ,		//设置发射率
 	Set_TableNum ,		//设置黑体表格
 	Set_End 			//设置退出保存
 }eSetModeTask;

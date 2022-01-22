@@ -14,7 +14,7 @@ void LTR553_Init(void)
 {
     I2C_Enable();                           //IIC引脚使能
     I2C_masterInit();
-    Delay50us(1000);                        //延时，等待稳定
+    Delay1ms(50);                        //延时，等待稳定
 /*
     //PS使能和增益控制寄存器0x81
     // Gain = 16，    Command = 0x03 
@@ -22,7 +22,7 @@ void LTR553_Init(void)
     // For Gain = 64, Command = 0x0F   
 */
     I2C_DIS_W(0x81,0x03);                
-    Delay50us(1000);
+    Delay1ms(50);
 /*
     // Set LED Pulse Freq 30kHz (duty cycle 100%, peak curr 100mA)
     Register_Addr = 0x82 // PS_LED register
@@ -50,7 +50,7 @@ void LTR553_Init(void)
     // For Peak Current = 50mA, (60kHz, 100%), Command = 0x7B
 */
     I2C_DIS_W(0x82,0x1f);
-    Delay50us(1000);
+    Delay1ms(50);
 
 /*
  PS_N_Pulses Register (0x83)
@@ -58,7 +58,7 @@ The PS_N_Pulses register controls the number of LED pulses to be emitted
     num :0x1-0xf   ,1-15鑴夊啿鍙?閫?
 */
     I2C_DIS_W(0x83,0x5);
-    Delay50us(1000);
+    Delay1ms(50);
 /*
     // Set PS Repeat Rate 50ms
     Register_Addr = 0x84 // PS_MEAS_RATE register
@@ -75,25 +75,25 @@ The PS_N_Pulses register controls the number of LED pulses to be emitted
     WriteByte(Slave_Addr, Register_Addr, Command) 
 */  
     I2C_DIS_W(0x84,0x00);   
-    Delay50us(1000);    
+    Delay1ms(50);    
 }
 void LTR553_DisInit(void)
 {
     I2C_Enable();                           //IIC引脚使能
     I2C_masterInit();
-    Delay50us(1000);                        //延时，等待稳定
+    Delay1ms(50);                        //延时，等待稳定
 
     I2C_DIS_W(0x81,0x00);                
-    Delay50us(1000);
+    Delay1ms(50);
 
     I2C_DIS_W(0x82,0x7f);
-    Delay50us(1000);
+    Delay1ms(50);
 
     I2C_DIS_W(0x83,0x1);
-    Delay50us(1000);
+    Delay1ms(50);
 
     I2C_DIS_W(0x84,0x02);   
-    Delay50us(1000);   
+    Delay1ms(50);   
 }
 /*****************************************************************
 *Module Name: LTR553_Disval_back

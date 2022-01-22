@@ -22,12 +22,12 @@ void LVD_Init(void)
 	#if Func_Lvd
 		//external lvd
 		LBTM = 0x20 ;		//external lvd
-		Delay50us(1) ;
+		Delayus(10) ;
 		FLBTEN = 1 ;		//enable low-voltage detect
 	#else
 		//internal lvd
 		LBTM = 0x10 ;		//低电压<2.6V，内部电压检测
-		Delay50us(1) ;
+		Delayus(10) ;
 		FLBTEN = 1 ;		//enable low-voltage detect
 	#endif
 }

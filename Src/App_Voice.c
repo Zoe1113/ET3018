@@ -125,26 +125,26 @@ void App_PlayVoice3(void)
                 HexToBcd(g_DiDo/10);
                 g_DiDo = ((uint16) Hex2Bcd[1] << 8) | Hex2Bcd[0];
                 eAMK_PlayStatus = Play_Clean;   //测量结果播报完毕必定播报clean语音
-                if( uSetFlag.bits.Unit )
-                    if ( eTestmode_num == Earmode || eTestmode_num == Foreheadmode )
+                
+                if ( eTestmode_num == Earmode || eTestmode_num == Foreheadmode )
+                {
+                    if( uSetFlag.bits.Unit )
                         AM5BA_Send_Cmd(LL_Broadcast, SS_BodyF, g_DiDo);
-                    else if ( eTestmode_num == Objectmode )
+                    else
+                        AM5BA_Send_Cmd(LL_Broadcast, SS_BodyC, g_DiDo);
+                }
+                else if ( eTestmode_num == Objectmode )
+                {
+                    if( uSetFlag.bits.Unit )
                         AM5BA_Send_Cmd(LL_Broadcast, SS_ObjF, g_DiDo);
                     else
-                    {
-                        AM5BA_Send_Cmd(LL_Broadcast, SS_Di, Nodata);
-                        eAMK_PlayStatus = Play_Wait;    //防止clean的di太过连续
-                    }
-                else
-                    if ( eTestmode_num == Earmode || eTestmode_num == Foreheadmode )
-                        AM5BA_Send_Cmd(LL_Broadcast, SS_BodyC, g_DiDo);
-                    else if ( eTestmode_num == Objectmode )
                         AM5BA_Send_Cmd(LL_Broadcast, SS_ObjC, g_DiDo);
-                    else
-                    {
-                        AM5BA_Send_Cmd(LL_Broadcast, SS_Di, Nodata);
-                        eAMK_PlayStatus = Play_Wait;    //防止clean的di太过连续
-                    }
+                }
+                else
+                {
+                    AM5BA_Send_Cmd(LL_Broadcast, SS_Di, Nodata);
+                    eAMK_PlayStatus = Play_Wait;    //防止clean的di太过连续
+                }
             }
             break;
 
@@ -194,9 +194,9 @@ void App_PlayVoice3(void)
                     case 0x04:
                         g_DiDo = 0x03;  //错误3
                         break;
-                    case 0x08:
-                        g_DiDo = 0x04;  //错误4
-                        break;
+                    //case 0x08:
+                    //    g_DiDo = 0x04;  //错误4
+                    //    break;
                     case 0x10:
                         g_DiDo = 0x05;  //错误5
                         break; 
@@ -303,7 +303,7 @@ void AM5BA_SPI_Stop(void)
 {
     SCK(0);
     MOSI(0);
-    Delay50us(2);
+    Delayus(20);
 }
 
 /**************************************************************************
@@ -336,18 +336,18 @@ void AM5BA_SPI_Send_Byte(uint8 L_data)
     for( i=0; i<8; i++ )
     {
         SCK(0);   //SCK低电平200us
-        Delay50us(4);
+        Delayus(40);
         if( L_data & 0x80 )
             MOSI(1);
         else
             MOSI(0);
         L_data = L_data << 1;
-        Delay50us(2);   //数据维持100us
+        Delayus(20);   //数据维持100us
         SCK(1);
-        Delay50us(4);   //SCK高电平200us
+        Delayus(40);   //SCK高电平200us
     }
     SCK(0);
-    Delay50us(2);   //SCK低电平100us
+    Delayus(20);   //SCK低电平100us
 }
 
 /**************************************************************************

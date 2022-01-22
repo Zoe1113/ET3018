@@ -8,7 +8,7 @@ HideCount=0
 Radix=16
 ShowCharacter=0
 [Watch_Window_1]
-Count=9
+Count=10
 Item0=F_MemNo_Disp
 Radix=16
 ShowCharacter=0
@@ -20,7 +20,7 @@ Item5=F_Mem_Disp
 Item6=uKeyRelease
 Item7=g_DiDo
 Item8=First_Voice	
-Item9=F_Receive_First
+Item9=StatueParam
 Item10=g_5s_Count
 Item11=F_ReadyWait
 Item12=uStaFlag

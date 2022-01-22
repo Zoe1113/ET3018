@@ -69,20 +69,20 @@ void Param_Init(void)
 		Delay1ms(5);
 	#endif
 
-	I2C_Byte_W(I2C_Add_Emission, 0x64);		//发射率：1.00（仅耳温需要）
-	Delay1ms(5);
+	//I2C_Byte_W(I2C_Add_Emission, 0x64);		//发射率：1.00（仅耳温需要）
+	//Delay1ms(5);
 
-	I2C_Byte_W(I2C_Add_HumanRatio, 0x14);	//人体系数：0.02（仅耳温需要）
-	Delay1ms(5);
+	//I2C_Byte_W(I2C_Add_HumanRatio, 0x14);	//人体系数：0.02（仅耳温需要）
+	//Delay1ms(5);
 
-	I2C_Byte_W(I2C_Add_PcRatio, 0x37);		//耳套系数：0.55（仅耳温需要）
-	Delay1ms(5);
+	//I2C_Byte_W(I2C_Add_PcRatio, 0x37);		//耳套系数：0.55（仅耳温需要）
+	//Delay1ms(5);
 
-	I2C_Byte_W(I2C_Add_PcStatus, 0x00);		//耳套状态：080H：有耳套；00H：无耳套（仅ETA需要）
-	Delay1ms(5);
+	//I2C_Byte_W(I2C_Add_PcStatus, 0x00);		//耳套状态：080H：有耳套；00H：无耳套（仅ETA需要）
+	//Delay1ms(5);
 
-	I2C_Byte_W(I2C_Add_EarMem, 0x00);		//存耳温记忆总记录数
-	Delay1ms(5);
+	//I2C_Byte_W(I2C_Add_EarMem, 0x00);		//存耳温记忆总记录数
+	//Delay1ms(5);
 
 	I2C_Byte_W(I2C_Add_ForeMem, 0x00);		//存额温记忆总记录数
 	Delay1ms(5);
@@ -90,8 +90,8 @@ void Param_Init(void)
 	I2C_Byte_W(I2C_Add_ObjMem, 0x00);		//存物温记忆总记录数
 	Delay1ms(5);
 
-	I2C_Byte_W(I2C_Add_EarMem + I2C_Add_Offset, 0x00);	//存耳温记忆记录号
-	Delay1ms(5);
+	//I2C_Byte_W(I2C_Add_EarMem + I2C_Add_Offset, 0x00);	//存耳温记忆记录号
+	//Delay1ms(5);
 
 	I2C_Byte_W(I2C_Add_ForeMem + I2C_Add_Offset, 0x00);	//存额温记忆记录号
 	Delay1ms(5);

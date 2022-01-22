@@ -410,7 +410,7 @@ void Mem_Store(int16 L_Temp)
     // 		L_MemAdd = 	I2C_Add_ObjMem;
     // 		break;
     // }
-    L_MemAdd = I2C_Add_EarMem;                  //读取地址选择为耳温的总记录号
+    L_MemAdd = I2C_Add_ForeMem;                  //读取地址选择为耳温的总记录号
     I2C_masterInit();
 
     //存储记录总数和记录号
@@ -485,7 +485,7 @@ void Mem_Store(int16 L_Temp)
 void Read_Mem_RecordNo(void)
 {
     uint8 L_MemAdd;
-    L_MemAdd = I2C_Add_EarMem;                   //此记忆缓存的程序将耳闻的地址作为总记录号
+    L_MemAdd = I2C_Add_ForeMem;                   //此记忆缓存的程序将耳闻的地址作为总记录号
     I2C_masterInit();
     g_MemTotalNo = I2C_Random_R(L_MemAdd);		//读取总记录号
     g_MemNo = I2C_Random_R(L_MemAdd + I2C_Add_Offset);		//读取记忆号
@@ -522,10 +522,10 @@ uint8 Read_Mem_Address(uint8 L_MemNo)
 void Clr_All_Memory(void)
 {
     I2C_masterInit();                       //使能IIC功能
-    I2C_Byte_W(I2C_Add_EarMem, 0x00);		//存记忆总记录数
+    I2C_Byte_W(I2C_Add_ForeMem, 0x00);		//存记忆总记录数
     Delay1ms(5);
 
-    I2C_Byte_W(I2C_Add_EarMem + I2C_Add_Offset, 0x00);	//存记忆记录号
+    I2C_Byte_W(I2C_Add_ForeMem + I2C_Add_Offset, 0x00);	//存记忆记录号
     Delay1ms(5);
 
     I2C_Disable();                          //关闭IIC功能

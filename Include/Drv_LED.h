@@ -17,7 +17,7 @@
 #define LED_Orange_En() { FP10 = 0; }   //????????
 #define LED_Orange_Dis() { FP10 = 1; }  //?¡§??????
 
-void Drv_Led_Set(void);
+//void Drv_Led_Set(void);
 void LED_CloseAll(void);
 
 

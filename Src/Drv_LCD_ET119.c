@@ -53,7 +53,7 @@ void Lcd_Init( void )
     LCDM1 = 0x03 ;			//1/3Bias,C-Type LCD Mode.
     LCDM2 = 0x04 ;			//VLCD = 3.0V,
     LCDM3 = 0X02 ;			//Disable LCD low power mode./0 = 4-COM
-    Delay50us(100) ;
+    Delay1ms(5) ;
     FLCDEN = 1 ;			//Ê¹ÄÜLCD
 }
 

@@ -904,7 +904,7 @@ int16 TpCount_Relative_25C(void)
 **************************************************************************/
 void TpTable_Find(void)
 {
-	int16 i;
+	int8 i;
 	uint16 a,b;
 
 	if( g_TpCount < g_TpTableDown )

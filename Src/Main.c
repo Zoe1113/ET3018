@@ -22,7 +22,7 @@ void main(void)
 {
 	//系统时钟设定
  	OSCM = 0x00;		//开启内置IHRC=8M，外置低速晶振32768，Fcpu=Normal mode
-	Delay50us(100);
+	Delay1ms(5);
 
 	//部分参数设置，如年月日时分秒
 	g_Hour = 0;
@@ -159,7 +159,7 @@ void main(void)
 			}
 
 			//自动关机
-			if (eMain_Task == Task_Momorymode ||eMain_Task == Task_ReadyMode || eMain_Task == Task_Setmode || eMain_Task == Task_InitMode || eMain_Task == Task_Unitmode ||  eMain_Task == Task_ParamModifymode )
+			if (eMain_Task == Task_Momorymode ||eMain_Task == Task_ReadyMode || eMain_Task == Task_Setmode || eMain_Task == Task_InitMode || eMain_Task == Task_Unitmode  )  //||  eMain_Task == Task_ParamModifymode
 				Auto_TurnOff();
 		}
 
@@ -265,9 +265,9 @@ void main(void)
 					break;
 
 				//参数调整模式任务
-				case Task_ParamModifymode:
-					App_SetMode();
-					break;
+				//case Task_ParamModifymode:
+				//	App_SetMode();
+				//	break;
 
 				//关机模式任务
 				case Task_Sleepmode:

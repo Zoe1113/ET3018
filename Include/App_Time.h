@@ -32,7 +32,7 @@ extern bit F_Colon_Blink;	//冒号闪烁使能，0：除能，1：使能
 
 extern uint8 g_20ms_Count;
 extern uint8 g_300ms_Count;	//300ms计数器
-extern uint8 g_5s_Count;
+//extern uint8 g_5s_Count;
 extern uint8 g_3s_Count;
 extern uint16 g_AutoTurnOff_Count;
 

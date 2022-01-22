@@ -153,7 +153,7 @@ void App_Sleep(void)
                             NOP(2);
                         }
                     }
-                    Delay50us(4);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Mode || !Port_Test)
                     {
                         l_buf = 0;
@@ -169,7 +169,7 @@ void App_Sleep(void)
                             NOP(2);
                         }
                     }
-                    Delay50us(4);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Test)
                     {
                         l_buf = 0;
@@ -204,15 +204,15 @@ void App_Sleep(void)
                 {
                     if( uKeyHold.bits.MKeyHold )
                     {
-                        #if Have_Voice_Func
-                            AM5BA_SPI_Init();
-                            AM5BA_Power_Enable();
-                            PlayStatueParam(2 , 0 , 0);
-                            PlayStatueParam(1 , Play_VolumeMax,0);
-                            //eAMK_PlayStatus = Play_VolumeMax;
-                        //#else
+                        //#if Have_Voice_Func
+                        //    AM5BA_SPI_Init();
+                        //    AM5BA_Power_Enable();
+                        //    PlayStatueParam(2 , 0 , 0);
+                        //    PlayStatueParam(1 , Play_VolumeMax,0);
+                        //    //eAMK_PlayStatus = Play_VolumeMax;
+                        ////#else
 
-                        #endif
+                        //#endif
                         eSleepTask_Sta = Sleep_false;	//还原当前任务状态
                         eMain_Task = Task_Setmode;
 #if !Nation
@@ -270,7 +270,7 @@ void App_Sleep(void)
                 AM5BA_SPI_Init();
                 AM5BA_Power_Enable();
                 PlayStatueParam(2 , 0 , 0);
-                PlayStatueParam(1 , Play_VolumeMax,0);
+                //PlayStatueParam(1 , Play_VolumeMax,0);
                 PlayStatueParam(1 , Play_Stop,0);
                 /*eAMK_PlayStatus = Play_VolumeMax;
                 App_PlayVoice3();*/
