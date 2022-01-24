@@ -478,7 +478,7 @@ void App_Upload_Temperature(void)
 
         for ( i = 0; i < L_MemTotalNo; i++ )      //¶ÁÈ¡×ÜÊý
         {
-            L_MemAdd = Mem_ForeAdd;
+            L_MemAdd = Mem_EarAdd;
 
             L_MemAdd += (L_MemNo - 1) * 7;  
 

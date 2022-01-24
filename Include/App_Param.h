@@ -13,7 +13,7 @@
 //#define I2C_Add_HumanRatio 		0x15		//I2C人体系数存储地址
 //#define I2C_Add_PcRatio 		0x16	  	//I2C耳套系数存储地址
 //#define I2C_Add_PcStatus 		0x17	 	//I2C耳套状态存储地址
-//#define I2C_Add_EarMem 			0x18		//I2C耳温模式记忆总记录数存储地址
+#define I2C_Add_EarMem 			0x18		//I2C耳温模式记忆总记录数存储地址
 #define I2C_Add_ForeMem 		0x19		//I2C额温模式记忆总记录数存储地址
 #define I2C_Add_ObjMem 			0x1A		//I2C物温模式记忆总记录数存储地址
 #define I2C_Add_CheckSum 		0x1E	 	//I2C校准值的校验和存储地址(校验和一定识别码之前写入，地址不一定要在前面)
@@ -21,9 +21,9 @@
 
 #define I2C_Add_Offset 			0x03 		//I2C耳温、额温、物温模式当前记录号相对总记录号地址偏移量
 
-//#define Mem_EarAdd 				0x20		//I2C耳温记忆截止地址
-#define Mem_ForeAdd 			0x66		//I2C额温记忆截止地址
-#define Mem_ObjAdd 				0xAC		//I2C物温记忆截止地址
+#define Mem_EarAdd 				0x20		//I2C耳温记忆截止地址  //所有记忆温度起始地址
+//#define Mem_ForeAdd 			0x66		//I2C额温记忆截止地址
+//#define Mem_ObjAdd 				0xAC		//I2C物温记忆截止地址
 
 #define IdentifyCode            0x37        //识别码
 /****************************************系数相关RAM定义****************************************/

@@ -1529,7 +1529,7 @@ _retrun_zero:
   147: 3200       	B0MOV 0x82, #00h
   148: 2D00       	MOV A, #00h
 _lastEnd:
-  149: FF82       	CALL 0x3F82
+  149: FF96       	CALL 0x3F96
   14A: 0E00       	RET
 __AddPtr@RTSegment:
   14B: 7E84       	B0BTS1 Y.6
@@ -1756,7 +1756,7 @@ __Long2DLong@RTSegment:
   202: 1680       	INCMS 0x80
   203: 0000       	NOP
   204: 1FE8       	MOV 0xE8, A
-  205: FEFB       	CALL 0x3EFB
+  205: FF0F       	CALL 0x3F0F
   206: 1E82       	MOV A, 0x82
   207: 1680       	INCMS 0x80
   208: 0000       	NOP
@@ -1895,7 +1895,7 @@ L240:
   26D: 1F00       	MOV 0x00, A
   26E: 1E03       	MOV A, 0x03
   26F: 1F01       	MOV 0x01, A
-  270: FE25       	CALL 0x3E25
+  270: FE39       	CALL 0x3E39
   271: 1F02       	MOV 0x02, A
   272: 2E82       	B0MOV A, R
   273: 1F03       	MOV 0x03, A
@@ -1905,7 +1905,7 @@ L241:
   275: 3302       	B0MOV 0x83, #02h
   276: 2D33       	MOV A, #33h
   277: 3200       	B0MOV 0x82, #00h
-  278: FBA6       	CALL 0x3BA6
+  278: FBA7       	CALL 0x3BA7
   279: C18D       	CALL 0x018D
   27A: 7286       	B0BTS0 0x86.2
   27B: 8287       	JMP 0x0287
@@ -1923,8 +1923,8 @@ L245:
   282: 3400       	B0MOV 0x84, #00h
   283: 3303       	B0MOV 0x83, #03h
   284: 2D01       	MOV A, #01h
-  285: FB5F       	CALL 0x3B5F
-  286: FDA6       	CALL 0x3DA6
+  285: FB60       	CALL 0x3B60
+  286: FDBA       	CALL 0x3DBA
 L246:
                   	                  	    }
                   	                  	    g_RelateTemp = g_TpStep;
@@ -1972,7 +1972,7 @@ L264:
   28F: 3303       	B0MOV 0x83, #03h
   290: 2D48       	MOV A, #48h
   291: 320D       	B0MOV 0x82, #0Dh
-  292: FBA6       	CALL 0x3BA6
+  292: FBA7       	CALL 0x3BA7
   293: C18D       	CALL 0x018D
   294: 7286       	B0BTS0 0x86.2
   295: 8297       	JMP 0x0297
@@ -1988,7 +1988,7 @@ L268:
   298: 3303       	B0MOV 0x83, #03h
   299: 2DCC       	MOV A, #cch
   29A: 3210       	B0MOV 0x82, #10h
-  29B: FBA6       	CALL 0x3BA6
+  29B: FBA7       	CALL 0x3BA7
   29C: C18D       	CALL 0x018D
   29D: 7086       	B0BTS0 0x86.0
   29E: 82A2       	JMP 0x02A2
@@ -2028,7 +2028,7 @@ L291:
   2A6: 3303       	B0MOV 0x83, #03h
   2A7: 2D00       	MOV A, #00h
   2A8: 3200       	B0MOV 0x82, #00h
-  2A9: FBA6       	CALL 0x3BA6
+  2A9: FBA7       	CALL 0x3BA7
   2AA: C18D       	CALL 0x018D
   2AB: 7286       	B0BTS0 0x86.2
   2AC: 82AE       	JMP 0x02AE
@@ -2044,7 +2044,7 @@ L295:
   2AF: 3303       	B0MOV 0x83, #03h
   2B0: 2D10       	MOV A, #10h
   2B1: 3227       	B0MOV 0x82, #27h
-  2B2: FBA6       	CALL 0x3BA6
+  2B2: FBA7       	CALL 0x3BA7
   2B3: C18D       	CALL 0x018D
   2B4: 7086       	B0BTS0 0x86.0
   2B5: 82B9       	JMP 0x02B9
@@ -2081,7 +2081,7 @@ L319:
   2BD: 3327       	B0MOV 0x83, #27h
   2BE: 2D33       	MOV A, #33h
   2BF: 3273       	B0MOV 0x82, #73h
-  2C0: FBA6       	CALL 0x3BA6
+  2C0: FBA7       	CALL 0x3BA7
   2C1: C190       	CALL 0x0190
   2C2: 7086       	B0BTS0 0x86.0
   2C3: 82C6       	JMP 0x02C6
@@ -2092,7 +2092,7 @@ __@114_laddr:
   2C7: 3329       	B0MOV 0x83, #29h
   2C8: 2D33       	MOV A, #33h
   2C9: 3273       	B0MOV 0x82, #73h
-  2CA: FBA6       	CALL 0x3BA6
+  2CA: FBA7       	CALL 0x3BA7
   2CB: C190       	CALL 0x0190
   2CC: 7086       	B0BTS0 0x86.0
   2CD: 82D0       	JMP 0x02D0
@@ -2103,7 +2103,7 @@ __@115_laddr:
   2D1: 3325       	B0MOV 0x83, #25h
   2D2: 3201       	B0MOV 0x82, #01h
   2D3: 2DAD       	MOV A, #adh
-  2D4: FB86       	CALL 0x3B86
+  2D4: FB87       	CALL 0x3B87
   2D5: C190       	CALL 0x0190
   2D6: 7A86       	B0BTS1 0x86.2
   2D7: 82E2       	JMP 0x02E2
@@ -2111,7 +2111,7 @@ __@115_laddr:
   2D9: 3325       	B0MOV 0x83, #25h
   2DA: 3201       	B0MOV 0x82, #01h
   2DB: 2DAB       	MOV A, #abh
-  2DC: FB86       	CALL 0x3B86
+  2DC: FB87       	CALL 0x3B87
   2DD: C190       	CALL 0x0190
   2DE: 7086       	B0BTS0 0x86.0
   2DF: 82E4       	JMP 0x02E4
@@ -2151,7 +2151,7 @@ L342:
   2E8: 3327       	B0MOV 0x83, #27h
   2E9: 2D33       	MOV A, #33h
   2EA: 3273       	B0MOV 0x82, #73h
-  2EB: FBA6       	CALL 0x3BA6
+  2EB: FBA7       	CALL 0x3BA7
   2EC: C190       	CALL 0x0190
   2ED: 7086       	B0BTS0 0x86.0
   2EE: 82F1       	JMP 0x02F1
@@ -2162,7 +2162,7 @@ __@120_laddr:
   2F2: 3329       	B0MOV 0x83, #29h
   2F3: 2D33       	MOV A, #33h
   2F4: 3273       	B0MOV 0x82, #73h
-  2F5: FBA6       	CALL 0x3BA6
+  2F5: FBA7       	CALL 0x3BA7
   2F6: C190       	CALL 0x0190
   2F7: 7086       	B0BTS0 0x86.0
   2F8: 82FB       	JMP 0x02FB
@@ -2173,7 +2173,7 @@ __@121_laddr:
   2FC: 3325       	B0MOV 0x83, #25h
   2FD: 3201       	B0MOV 0x82, #01h
   2FE: 2DA9       	MOV A, #a9h
-  2FF: FB86       	CALL 0x3B86
+  2FF: FB87       	CALL 0x3B87
   300: C190       	CALL 0x0190
   301: 7A86       	B0BTS1 0x86.2
   302: 830D       	JMP 0x030D
@@ -2181,7 +2181,7 @@ __@121_laddr:
   304: 3325       	B0MOV 0x83, #25h
   305: 3201       	B0MOV 0x82, #01h
   306: 2DA7       	MOV A, #a7h
-  307: FB86       	CALL 0x3B86
+  307: FB87       	CALL 0x3B87
   308: C190       	CALL 0x0190
   309: 7086       	B0BTS0 0x86.0
   30A: 830F       	JMP 0x030F
@@ -2747,7 +2747,7 @@ L167:
   3DB: 339D       	B0MOV 0x83, #9Dh
   3DC: 3201       	B0MOV 0x82, #01h
   3DD: 2D8C       	MOV A, #8ch
-  3DE: FB86       	CALL 0x3B86
+  3DE: FB87       	CALL 0x3B87
   3DF: C18D       	CALL 0x018D
   3E0: 7286       	B0BTS0 0x86.2
   3E1: 83E7       	JMP 0x03E7
@@ -2767,7 +2767,7 @@ L171:
   3E8: 33DF       	B0MOV 0x83, #DFh
   3E9: 3201       	B0MOV 0x82, #01h
   3EA: 2D8C       	MOV A, #8ch
-  3EB: FB86       	CALL 0x3B86
+  3EB: FB87       	CALL 0x3B87
   3EC: C18D       	CALL 0x018D
   3ED: 7086       	B0BTS0 0x86.0
   3EE: 83F6       	JMP 0x03F6
@@ -2859,8 +2859,8 @@ L187:
   435: 3401       	B0MOV 0x84, #01h
   436: 3343       	B0MOV 0x83, #43h
   437: 2D03       	MOV A, #03h
-  438: FBB2       	CALL 0x3BB2
-  439: FD99       	CALL 0x3D99
+  438: FBBD       	CALL 0x3BBD
+  439: FDAD       	CALL 0x3DAD
 L188:
                   	                  	        g_AdcCount = 0;
   43A: 3701       	B0MOV 0x87, #01h
@@ -3933,7 +3933,7 @@ L42:
   575: 3300       	B0MOV 0x83, #00h
   576: 2DFA       	MOV A, #fah
   577: 3200       	B0MOV 0x82, #00h
-  578: FBA6       	CALL 0x3BA6
+  578: FBA7       	CALL 0x3BA7
   579: C190       	CALL 0x0190
   57A: 7886       	B0BTS1 0x86.0
   57B: 8581       	JMP 0x0581
@@ -4217,7 +4217,7 @@ L85:
   61A: 3371       	B0MOV 0x83, #71h
   61B: 2DFA       	MOV A, #fah
   61C: 3200       	B0MOV 0x82, #00h
-  61D: FBA6       	CALL 0x3BA6
+  61D: FBA7       	CALL 0x3BA7
   61E: C18D       	CALL 0x018D
   61F: 7086       	B0BTS0 0x86.0
   620: 866B       	JMP 0x066B
@@ -6302,7 +6302,7 @@ L170:
                   	                  	
                   	                  		//EEPROM参数校验(如果校验和识别码都错则初始化数据，如果仅校验和错误则报错)
                   	                  		Param_Check();
-  9A1: F99E       	CALL 0x399E
+  9A1: F99A       	CALL 0x399A
 L173:
                   	                  		if( uErrFlag.bits.Er5 )
   9A2: 3700       	B0MOV 0x87, #00h
@@ -6319,7 +6319,7 @@ L177:
   9A7: F81C       	CALL 0x381C
 L180:
                   	                  				Param_Check();
-  9A8: F99E       	CALL 0x399E
+  9A8: F99A       	CALL 0x399A
 L181:
                   	                  				if( uErrFlag.bits.Er5 )
   9A9: 3700       	B0MOV 0x87, #00h
@@ -7099,7 +7099,7 @@ L161:
   AE9: 1F00       	MOV 0x00, A
   AEA: 1E15       	MOV A, 0x15
   AEB: 1F01       	MOV 0x01, A
-  AEC: FC1B       	CALL 0x3C1B
+  AEC: FC26       	CALL 0x3C26
   AED: 8AF0       	JMP 0x0AF0
 L60:
                   	                  	            else
@@ -7360,7 +7360,7 @@ L274:
   B5F: 1F51       	MOV 0x51, A
   B60: 3103       	B0MOV 0x81, #03h
   B61: 3006       	B0MOV 0x80, #06h
-  B62: F983       	CALL 0x3983
+  B62: F997       	CALL 0x3997
 L278:
                   	                  	        if( j )
   B63: 3703       	B0MOV 0x87, #03h
@@ -7372,7 +7372,7 @@ L279:
                   	                  	            lcd5 = DispTable[ j ] >> 8;
   B67: 3401       	B0MOV 0x84, #01h
   B68: 33E6       	B0MOV 0x83, #E6h
-  B69: F98B       	CALL 0x398B
+  B69: FBB3       	CALL 0x3BB3
   B6A: 2F05       	B0MOV 0x05, A
   B6B: 2D00       	MOV A, #00h
   B6C: 2F06       	B0MOV 0x06, A
@@ -7385,7 +7385,7 @@ L282:
   B71: 1E06       	MOV A, 0x06
   B72: 3401       	B0MOV 0x84, #01h
   B73: 33E6       	B0MOV 0x83, #E6h
-  B74: F98B       	CALL 0x398B
+  B74: FBB3       	CALL 0x3BB3
   B75: 370F       	B0MOV 0x87, #0Fh
   B76: 1F06       	MOV 0x06, A
   B77: 2E82       	B0MOV A, R
@@ -7401,14 +7401,14 @@ L283:
   B7E: 1F51       	MOV 0x51, A
   B7F: 3103       	B0MOV 0x81, #03h
   B80: 3006       	B0MOV 0x80, #06h
-  B81: F981       	CALL 0x3981
+  B81: F995       	CALL 0x3995
 L286:
                   	                  	        lcd7 = DispTable[ j ] >> 8;
   B82: 3703       	B0MOV 0x87, #03h
   B83: 1E06       	MOV A, 0x06
   B84: 3401       	B0MOV 0x84, #01h
   B85: 33E6       	B0MOV 0x83, #E6h
-  B86: F98B       	CALL 0x398B
+  B86: FBB3       	CALL 0x3BB3
   B87: 2F05       	B0MOV 0x05, A
   B88: 2D00       	MOV A, #00h
   B89: 2F06       	B0MOV 0x06, A
@@ -7421,7 +7421,7 @@ L287:
   B8E: 1E06       	MOV A, 0x06
   B8F: 3401       	B0MOV 0x84, #01h
   B90: 33E6       	B0MOV 0x83, #E6h
-  B91: F98B       	CALL 0x398B
+  B91: FBB3       	CALL 0x3BB3
   B92: 370F       	B0MOV 0x87, #0Fh
   B93: 1F08       	MOV 0x08, A
   B94: 2E82       	B0MOV A, R
@@ -7692,7 +7692,7 @@ L393:
   C28: 1F02       	MOV 0x02, A
   C29: 1E12       	MOV A, 0x12
   C2A: 1F03       	MOV 0x03, A
-  C2B: FC77       	CALL 0x3C77
+  C2B: FC82       	CALL 0x3C82
   C2C: 1F11       	MOV 0x11, A
   C2D: 2E82       	B0MOV A, R
   C2E: 1F12       	MOV 0x12, A
@@ -7730,7 +7730,7 @@ L320:
   C41: 1F00       	MOV 0x00, A
   C42: 1E12       	MOV A, 0x12
   C43: 1F01       	MOV 0x01, A
-  C44: FD3E       	CALL 0x3D3E
+  C44: FD52       	CALL 0x3D52
   C45: 1F11       	MOV 0x11, A
   C46: 2E82       	B0MOV A, R
   C47: 1F12       	MOV 0x12, A
@@ -7980,8 +7980,8 @@ L484:
   CBD: 3403       	B0MOV 0x84, #03h
   CBE: 3303       	B0MOV 0x83, #03h
   CBF: 2D08       	MOV A, #08h
-  CC0: FB5F       	CALL 0x3B5F
-  CC1: FDA6       	CALL 0x3DA6
+  CC0: FB60       	CALL 0x3B60
+  CC1: FDBA       	CALL 0x3DBA
   CC2: 2E05       	B0MOV A, 0x05
   CC3: 3703       	B0MOV 0x87, #03h
   CC4: 1F02       	MOV 0x02, A
@@ -8173,8 +8173,8 @@ L514:
   D39: 337C       	B0MOV 0x83, #7Ch
   D3A: 3207       	B0MOV 0x82, #07h
   D3B: 2DD0       	MOV A, #d0h
-  D3C: FBA6       	CALL 0x3BA6
-  D3D: FE1D       	CALL 0x3E1D
+  D3C: FBA7       	CALL 0x3BA7
+  D3D: FE31       	CALL 0x3E31
   D3E: 2E05       	B0MOV A, 0x05
   D3F: 3703       	B0MOV 0x87, #03h
   D40: 1F02       	MOV 0x02, A
@@ -8729,7 +8729,7 @@ L114:
   E49: F65A       	CALL 0x365A
 L115:
                   	                  	            Tone_Init();
-  E4A: FAD4       	CALL 0x3AD4
+  E4A: FAD5       	CALL 0x3AD5
 L116:
                   	                  	            Delay10ms(100);
   E4B: 2D64       	MOV A, #64h
@@ -8863,7 +8863,7 @@ L154:
 L157:
                   	                  	            }
                   	                  	            Tone_Init();
-  E90: FAD4       	CALL 0x3AD4
+  E90: FAD5       	CALL 0x3AD5
 L158:
                   	                  	            eCaliTask = Cali_37C;
   E91: 2D02       	MOV A, #02h
@@ -8881,7 +8881,7 @@ L59:
   E96: 3343       	B0MOV 0x83, #43h
   E97: 3103       	B0MOV 0x81, #03h
   E98: 3011       	B0MOV 0x80, #11h
-  E99: FD1A       	CALL 0x3D1A
+  E99: FD2E       	CALL 0x3D2E
 L161:
                   	                  	            Clr_Disp();
   E9A: F539       	CALL 0x3539
@@ -8955,7 +8955,7 @@ L175:
 L178:
                   	                  	            }
                   	                  	            Tone_Init();
-  ECB: FAD4       	CALL 0x3AD4
+  ECB: FAD5       	CALL 0x3AD5
 L179:
                   	                  	            if( uStaFlag.bits.Er8 )
   ECC: 5F14       	BTS1 0x14.7
@@ -9127,7 +9127,7 @@ L210:
 L213:
                   	                  	            }
                   	                  	            Tone_Init();
-  F44: FAD4       	CALL 0x3AD4
+  F44: FAD5       	CALL 0x3AD5
 L214:
                   	                  	            if( uStaFlag.bits.Er8 )
   F45: 5F14       	BTS1 0x14.7
@@ -9270,7 +9270,7 @@ L247:
   F99: F739       	CALL 0x3739
 L248:
                   	                  	            Tone_Init();
-  F9A: FAD4       	CALL 0x3AD4
+  F9A: FAD5       	CALL 0x3AD5
 L249:
                   	                  	            LTR553_DisInit();
   F9B: EF92       	CALL 0x2F92
@@ -9294,7 +9294,7 @@ L251:
   FA8: 3332       	B0MOV 0x83, #32h
   FA9: 2DDC       	MOV A, #dch
   FAA: 3205       	B0MOV 0x82, #05h
-  FAB: FBA6       	CALL 0x3BA6
+  FAB: FBA7       	CALL 0x3BA7
   FAC: C190       	CALL 0x0190
   FAD: 7086       	B0BTS0 0x86.0
   FAE: 8FBA       	JMP 0x0FBA
@@ -9351,8 +9351,8 @@ L267:
   FC6: 3400       	B0MOV 0x84, #00h
   FC7: 3338       	B0MOV 0x83, #38h
   FC8: 2D08       	MOV A, #08h
-  FC9: FB5F       	CALL 0x3B5F
-  FCA: FDA6       	CALL 0x3DA6
+  FC9: FB60       	CALL 0x3B60
+  FCA: FDBA       	CALL 0x3DBA
   FCB: 2E07       	B0MOV A, 0x07
   FCC: 0305       	B0ADD 0x05, A
   FCD: 2E08       	B0MOV A, 0x08
@@ -9366,8 +9366,8 @@ L268:
   FD3: 3400       	B0MOV 0x84, #00h
   FD4: 3338       	B0MOV 0x83, #38h
   FD5: 2D08       	MOV A, #08h
-  FD6: FB5F       	CALL 0x3B5F
-  FD7: FDA6       	CALL 0x3DA6
+  FD6: FB60       	CALL 0x3B60
+  FD7: FDBA       	CALL 0x3DBA
   FD8: 2E05       	B0MOV A, 0x05
   FD9: 3703       	B0MOV 0x87, #03h
   FDA: 1F02       	MOV 0x02, A
@@ -9422,8 +9422,8 @@ L273:
   FFF: 3400       	B0MOV 0x84, #00h
  1000: 3336       	B0MOV 0x83, #36h
  1001: 2D08       	MOV A, #08h
- 1002: FB5F       	CALL 0x3B5F
- 1003: FDA6       	CALL 0x3DA6
+ 1002: FB60       	CALL 0x3B60
+ 1003: FDBA       	CALL 0x3DBA
  1004: 2E07       	B0MOV A, 0x07
  1005: 0305       	B0ADD 0x05, A
  1006: 2E08       	B0MOV A, 0x08
@@ -9437,8 +9437,8 @@ L274:
  100C: 3400       	B0MOV 0x84, #00h
  100D: 3336       	B0MOV 0x83, #36h
  100E: 2D08       	MOV A, #08h
- 100F: FB5F       	CALL 0x3B5F
- 1010: FDA6       	CALL 0x3DA6
+ 100F: FB60       	CALL 0x3B60
+ 1010: FDBA       	CALL 0x3DBA
  1011: 2E05       	B0MOV A, 0x05
  1012: 3703       	B0MOV 0x87, #03h
  1013: 1F02       	MOV 0x02, A
@@ -9494,8 +9494,8 @@ L279:
  1039: 3400       	B0MOV 0x84, #00h
  103A: 3334       	B0MOV 0x83, #34h
  103B: 2D08       	MOV A, #08h
- 103C: FB5F       	CALL 0x3B5F
- 103D: FDA6       	CALL 0x3DA6
+ 103C: FB60       	CALL 0x3B60
+ 103D: FDBA       	CALL 0x3DBA
  103E: 2E07       	B0MOV A, 0x07
  103F: 0305       	B0ADD 0x05, A
  1040: 2E08       	B0MOV A, 0x08
@@ -9509,8 +9509,8 @@ L280:
  1046: 3400       	B0MOV 0x84, #00h
  1047: 3334       	B0MOV 0x83, #34h
  1048: 2D08       	MOV A, #08h
- 1049: FB5F       	CALL 0x3B5F
- 104A: FDA6       	CALL 0x3DA6
+ 1049: FB60       	CALL 0x3B60
+ 104A: FDBA       	CALL 0x3DBA
  104B: 2E05       	B0MOV A, 0x05
  104C: 3703       	B0MOV 0x87, #03h
  104D: 1F02       	MOV 0x02, A
@@ -9635,7 +9635,7 @@ L293:
                   	                  	
                   	                  	            //检查校验和是否正确，如果错误显示Er5
                   	                  	            Param_Check();
- 10A8: F99E       	CALL 0x399E
+ 10A8: F99A       	CALL 0x399A
 L294:
                   	                  	            I2C_Disable();
  10A9: C4F7       	CALL 0x04F7
@@ -9718,7 +9718,7 @@ L315:
  10D0: 3334       	B0MOV 0x83, #34h
  10D1: 2DFF       	MOV A, #ffh
  10D2: 327F       	B0MOV 0x82, #7Fh
- 10D3: FBA6       	CALL 0x3BA6
+ 10D3: FBA7       	CALL 0x3BA7
  10D4: C18D       	CALL 0x018D
  10D5: 7086       	B0BTS0 0x86.0
  10D6: 910C       	JMP 0x110C
@@ -9728,7 +9728,7 @@ L315:
  10DA: 3336       	B0MOV 0x83, #36h
  10DB: 2DFF       	MOV A, #ffh
  10DC: 327F       	B0MOV 0x82, #7Fh
- 10DD: FBA6       	CALL 0x3BA6
+ 10DD: FBA7       	CALL 0x3BA7
  10DE: C18D       	CALL 0x018D
  10DF: 7086       	B0BTS0 0x86.0
  10E0: 910C       	JMP 0x110C
@@ -10028,7 +10028,7 @@ L374:
  117E: 1E02       	MOV A, 0x02
  117F: 3401       	B0MOV 0x84, #01h
  1180: 3327       	B0MOV 0x83, #27h
- 1181: F98B       	CALL 0x398B
+ 1181: FBB3       	CALL 0x3BB3
  1182: 3700       	B0MOV 0x87, #00h
  1183: 1F4D       	MOV 0x4D, A
  1184: 2E82       	B0MOV A, R
@@ -10064,8 +10064,8 @@ L435:
  119B: 3401       	B0MOV 0x84, #01h
  119C: 3343       	B0MOV 0x83, #43h
  119D: 2D03       	MOV A, #03h
- 119E: FBB2       	CALL 0x3BB2
- 119F: FD99       	CALL 0x3D99
+ 119E: FBBD       	CALL 0x3BBD
+ 119F: FDAD       	CALL 0x3DAD
 L438:
                   	                  	
                   	                  	        //要留意主循环问题
@@ -10124,7 +10124,7 @@ L448:
  11C6: 1F00       	MOV 0x00, A
  11C7: 1E04       	MOV A, 0x04
  11C8: 1F01       	MOV 0x01, A
- 11C9: FE25       	CALL 0x3E25
+ 11C9: FE39       	CALL 0x3E39
  11CA: 1F03       	MOV 0x03, A
  11CB: 2E82       	B0MOV A, R
  11CC: 1F04       	MOV 0x04, A
@@ -10147,7 +10147,7 @@ L451:
  11D5: 3303       	B0MOV 0x83, #03h
  11D6: 2D04       	MOV A, #04h
  11D7: 3200       	B0MOV 0x82, #00h
- 11D8: FBA6       	CALL 0x3BA6
+ 11D8: FBA7       	CALL 0x3BA7
  11D9: C190       	CALL 0x0190
  11DA: 7286       	B0BTS0 0x86.2
  11DB: 91E0       	JMP 0x11E0
@@ -10300,7 +10300,7 @@ L506:
  121F: 1F54       	MOV 0x54, A
  1220: 3100       	B0MOV 0x81, #00h
  1221: 3005       	B0MOV 0x80, #05h
- 1222: FD21       	CALL 0x3D21
+ 1222: FD35       	CALL 0x3D35
  1223: 2B0B       	CLR 0x0B
  1224: 2B0C       	CLR 0x0C
  1225: 2E05       	B0MOV A, 0x05
@@ -10325,7 +10325,7 @@ L506:
  1238: 1F54       	MOV 0x54, A
  1239: 3100       	B0MOV 0x81, #00h
  123A: 3005       	B0MOV 0x80, #05h
- 123B: F93A       	CALL 0x393A
+ 123B: F94E       	CALL 0x394E
  123C: 2E05       	B0MOV A, 0x05
  123D: 3703       	B0MOV 0x87, #03h
  123E: 1F04       	MOV 0x04, A
@@ -10380,7 +10380,7 @@ L508:
  1269: 1F54       	MOV 0x54, A
  126A: 3100       	B0MOV 0x81, #00h
  126B: 3005       	B0MOV 0x80, #05h
- 126C: FD21       	CALL 0x3D21
+ 126C: FD35       	CALL 0x3D35
  126D: 2E05       	B0MOV A, 0x05
  126E: 1F4D       	MOV 0x4D, A
  126F: 2E06       	B0MOV A, 0x06
@@ -10398,7 +10398,7 @@ L508:
  127B: 1F54       	MOV 0x54, A
  127C: 3100       	B0MOV 0x81, #00h
  127D: 3005       	B0MOV 0x80, #05h
- 127E: F93A       	CALL 0x393A
+ 127E: F94E       	CALL 0x394E
  127F: 2E05       	B0MOV A, 0x05
  1280: 3703       	B0MOV 0x87, #03h
  1281: 1F04       	MOV 0x04, A
@@ -10423,7 +10423,7 @@ L510:
  128F: 1F00       	MOV 0x00, A
  1290: 1E03       	MOV A, 0x03
  1291: 1F01       	MOV 0x01, A
- 1292: FE25       	CALL 0x3E25
+ 1292: FE39       	CALL 0x3E39
  1293: 1F02       	MOV 0x02, A
  1294: 2E82       	B0MOV A, R
  1295: 1F03       	MOV 0x03, A
@@ -10448,7 +10448,7 @@ L512:
  12A1: 3302       	B0MOV 0x83, #02h
  12A2: 2D1F       	MOV A, #1fh
  12A3: 3200       	B0MOV 0x82, #00h
- 12A4: FBA6       	CALL 0x3BA6
+ 12A4: FBA7       	CALL 0x3BA7
  12A5: C190       	CALL 0x0190
  12A6: 7086       	B0BTS0 0x86.0
  12A7: 92AA       	JMP 0x12AA
@@ -10459,7 +10459,7 @@ __@397_laddr:
  12AB: 3306       	B0MOV 0x83, #06h
  12AC: 2D64       	MOV A, #64h
  12AD: 3200       	B0MOV 0x82, #00h
- 12AE: FBA6       	CALL 0x3BA6
+ 12AE: FBA7       	CALL 0x3BA7
  12AF: C190       	CALL 0x0190
  12B0: 7286       	B0BTS0 0x86.2
  12B1: 92B4       	JMP 0x12B4
@@ -11464,7 +11464,7 @@ L179:
  1440: 3303       	B0MOV 0x83, #03h
  1441: 3201       	B0MOV 0x82, #01h
  1442: 2D3E       	MOV A, #3eh
- 1443: FB86       	CALL 0x3B86
+ 1443: FB87       	CALL 0x3B87
  1444: C18D       	CALL 0x018D
  1445: 7086       	B0BTS0 PFLAG.0
  1446: 9450       	JMP 0x1450
@@ -11510,7 +11510,7 @@ L191:
  145F: 1E04       	MOV A, 0x04
  1460: 3703       	B0MOV 0x87, #03h
  1461: 1F03       	MOV 0x03, A
- 1462: FC77       	CALL 0x3C77
+ 1462: FC82       	CALL 0x3C82
  1463: 3701       	B0MOV 0x87, #01h
  1464: 1F3C       	MOV 0x3C, A
  1465: 2E82       	B0MOV A, R
@@ -11524,7 +11524,7 @@ L192:
  146B: 1E3D       	MOV A, 0x3D
  146C: 3703       	B0MOV 0x87, #03h
  146D: 1F01       	MOV 0x01, A
- 146E: FD3E       	CALL 0x3D3E
+ 146E: FD52       	CALL 0x3D52
  146F: 3701       	B0MOV 0x87, #01h
  1470: 1F3C       	MOV 0x3C, A
  1471: 2E82       	B0MOV A, R
@@ -11538,7 +11538,7 @@ L193:
  1477: 1E3D       	MOV A, 0x3D
  1478: 3703       	B0MOV 0x87, #03h
  1479: 1F01       	MOV 0x01, A
- 147A: FC1B       	CALL 0x3C1B
+ 147A: FC26       	CALL 0x3C26
 L194:
                   	                  	                        eTestTask_Sta = Test_Disp;
  147B: 2D04       	MOV A, #04h
@@ -11630,7 +11630,7 @@ L199:
  1481: 3303       	B0MOV 0x83, #03h
  1482: 3201       	B0MOV 0x82, #01h
  1483: 2D3E       	MOV A, #3eh
- 1484: FB86       	CALL 0x3B86
+ 1484: FB87       	CALL 0x3B87
  1485: C18D       	CALL 0x018D
  1486: 7086       	B0BTS0 0x86.0
  1487: 9491       	JMP 0x1491
@@ -11675,7 +11675,7 @@ L209:
  14A0: 1E04       	MOV A, 0x04
  14A1: 3703       	B0MOV 0x87, #03h
  14A2: 1F03       	MOV 0x03, A
- 14A3: FC77       	CALL 0x3C77
+ 14A3: FC82       	CALL 0x3C82
  14A4: 3701       	B0MOV 0x87, #01h
  14A5: 1F3C       	MOV 0x3C, A
  14A6: 2E82       	B0MOV A, R
@@ -11689,7 +11689,7 @@ L210:
  14AC: 1E3D       	MOV A, 0x3D
  14AD: 3703       	B0MOV 0x87, #03h
  14AE: 1F01       	MOV 0x01, A
- 14AF: FD3E       	CALL 0x3D3E
+ 14AF: FD52       	CALL 0x3D52
  14B0: 3701       	B0MOV 0x87, #01h
  14B1: 1F3C       	MOV 0x3C, A
  14B2: 2E82       	B0MOV A, R
@@ -11755,7 +11755,7 @@ L221:
  14BE: 1E04       	MOV A, 0x04
  14BF: 3703       	B0MOV 0x87, #03h
  14C0: 1F03       	MOV 0x03, A
- 14C1: FC77       	CALL 0x3C77
+ 14C1: FC82       	CALL 0x3C82
  14C2: 3701       	B0MOV 0x87, #01h
  14C3: 1F3C       	MOV 0x3C, A
  14C4: 2E82       	B0MOV A, R
@@ -11769,7 +11769,7 @@ L222:
  14CA: 1E3D       	MOV A, 0x3D
  14CB: 3703       	B0MOV 0x87, #03h
  14CC: 1F01       	MOV 0x01, A
- 14CD: FD3E       	CALL 0x3D3E
+ 14CD: FD52       	CALL 0x3D52
  14CE: 3701       	B0MOV 0x87, #01h
  14CF: 1F3C       	MOV 0x3C, A
  14D0: 2E82       	B0MOV A, R
@@ -12177,7 +12177,7 @@ L113:
                   	                  	            //EEPROM参数校验(如果校验和识别码都错则初始化数据，如果仅校验和错误则报错)
                   	                  	            //EEPROM参数校验(Er5无法启动语音播报，因为语种可能未读出)
                   	                  	            Param_Check();
- 159B: F99E       	CALL 0x399E
+ 159B: F99A       	CALL 0x399A
 L114:
                   	                  	            if( uErrFlag.bits.Er5 )
  159C: 3700       	B0MOV 0x87, #00h
@@ -12194,7 +12194,7 @@ L118:
  15A1: F81C       	CALL 0x381C
 L121:
                   	                  	                    Param_Check();
- 15A2: F99E       	CALL 0x399E
+ 15A2: F99A       	CALL 0x399A
 L122:
                   	                  	                    if( uErrFlag.bits.Er5 )
  15A3: 3700       	B0MOV 0x87, #00h
@@ -12792,7 +12792,7 @@ L191:
  16A0: 2F05       	B0MOV 0x05, A
  16A1: 341F       	B0MOV 0x84, #1Fh
  16A2: 33BF       	B0MOV 0x83, #BFh
- 16A3: FB35       	CALL 0x3B35
+ 16A3: FB36       	CALL 0x3B36
  16A4: 3701       	B0MOV 0x87, #01h
  16A5: 1F03       	MOV 0x03, A
 L194:
@@ -12811,7 +12811,7 @@ L195:
  16AE: 1E7D       	MOV A, 0x7D
  16AF: 3703       	B0MOV 0x87, #03h
  16B0: 1F06       	MOV 0x06, A
- 16B1: FC4E       	CALL 0x3C4E
+ 16B1: FC59       	CALL 0x3C59
  16B2: 2AFF       	AND A, #FFh
  16B3: 7086       	B0BTS0 0x86.0
  16B4: 96B8       	JMP 0x16B8
@@ -13094,7 +13094,7 @@ L276:
  1734: 337C       	B0MOV 0x83, #7Ch
  1735: 2D33       	MOV A, #33h
  1736: 3208       	B0MOV 0x82, #08h
- 1737: FBA6       	CALL 0x3BA6
+ 1737: FBA7       	CALL 0x3BA7
  1738: C190       	CALL 0x0190
  1739: 7086       	B0BTS0 0x86.0
  173A: 9741       	JMP 0x1741
@@ -13114,7 +13114,7 @@ L100:
  1743: 2F05       	B0MOV 0x05, A
  1744: 341F       	B0MOV 0x84, #1Fh
  1745: 33BF       	B0MOV 0x83, #BFh
- 1746: FB35       	CALL 0x3B35
+ 1746: FB36       	CALL 0x3B36
  1747: 3701       	B0MOV 0x87, #01h
  1748: 1F03       	MOV 0x03, A
 L279:
@@ -13159,7 +13159,7 @@ L105:
  175E: 2F05       	B0MOV 0x05, A
  175F: 341F       	B0MOV 0x84, #1Fh
  1760: 33BF       	B0MOV 0x83, #BFh
- 1761: FB35       	CALL 0x3B35
+ 1761: FB36       	CALL 0x3B36
  1762: 3701       	B0MOV 0x87, #01h
  1763: 1F03       	MOV 0x03, A
 L286:
@@ -13178,7 +13178,7 @@ L287:
  176C: 1E7D       	MOV A, 0x7D
  176D: 3703       	B0MOV 0x87, #03h
  176E: 1F06       	MOV 0x06, A
- 176F: FC4E       	CALL 0x3C4E
+ 176F: FC59       	CALL 0x3C59
  1770: 2AFF       	AND A, #FFh
  1771: 7086       	B0BTS0 0x86.0
  1772: 9776       	JMP 0x1776
@@ -13982,7 +13982,7 @@ L47:
  18F7: 2F84       	B0MOV Y, A
  18F8: 1E02       	MOV A, 0x02
  18F9: 2F83       	B0MOV Z, A
- 18FA: F995       	CALL 0x3995
+ 18FA: FD10       	CALL 0x3D10
  18FB: 3703       	B0MOV 0x87, #03h
  18FC: 1F08       	MOV 0x08, A
  18FD: 2E82       	B0MOV A, R
@@ -14021,7 +14021,7 @@ L32:
  190E: 2E06       	B0MOV A, 0x06
  190F: 1003       	ADC A, 0x03
  1910: 2F84       	B0MOV Y, A
- 1911: F995       	CALL 0x3995
+ 1911: FD10       	CALL 0x3D10
  1912: 3703       	B0MOV 0x87, #03h
  1913: 1F0A       	MOV 0x0A, A
  1914: 2E82       	B0MOV A, R
@@ -14034,7 +14034,7 @@ L52:
  1919: 1E0B       	MOV A, 0x0B
  191A: 2009       	SBC A, 0x09
  191B: 1F01       	MOV 0x01, A
- 191C: FE25       	CALL 0x3E25
+ 191C: FE39       	CALL 0x3E39
  191D: 1F0C       	MOV 0x0C, A
  191E: 2E82       	B0MOV A, R
  191F: 1F0D       	MOV 0x0D, A
@@ -14045,7 +14045,7 @@ L53:
  1921: 330C       	B0MOV 0x83, #0Ch
  1922: 2D40       	MOV A, #40h
  1923: 3200       	B0MOV 0x82, #00h
- 1924: FBA6       	CALL 0x3BA6
+ 1924: FBA7       	CALL 0x3BA7
  1925: C18D       	CALL 0x018D
  1926: 7086       	B0BTS0 0x86.0
  1927: 992E       	JMP 0x192E
@@ -14124,7 +14124,7 @@ L39:
  195B: 3700       	B0MOV 0x87, #00h
  195C: 1008       	ADC A, 0x08
  195D: 2F84       	B0MOV Y, A
- 195E: F995       	CALL 0x3995
+ 195E: FD10       	CALL 0x3D10
  195F: 2F80       	B0MOV L, A
  1960: 2E82       	B0MOV A, R
  1961: 2F81       	B0MOV H, A
@@ -14262,7 +14262,7 @@ L120:
  199C: 1E01       	MOV A, 0x01
  199D: 2F82       	B0MOV R, A
  199E: 1E00       	MOV A, 0x00
- 199F: FDC3       	CALL 0x3DC3
+ 199F: FDD7       	CALL 0x3DD7
 L123:
                   	                  				i++;
  19A0: 3701       	B0MOV 0x87, #01h
@@ -14316,7 +14316,7 @@ L97:
  19C6: 2F84       	B0MOV Y, A
  19C7: 2E05       	B0MOV A, 0x05
  19C8: 2F83       	B0MOV Z, A
- 19C9: F995       	CALL 0x3995
+ 19C9: FD10       	CALL 0x3D10
  19CA: 2F80       	B0MOV L, A
  19CB: 2E82       	B0MOV A, R
  19CC: 2F81       	B0MOV H, A
@@ -14394,7 +14394,7 @@ L147:
  19EF: 1E01       	MOV A, 0x01
  19F0: 3401       	B0MOV 0x84, #01h
  19F1: 334C       	B0MOV 0x83, #4Ch
- 19F2: F98B       	CALL 0x398B
+ 19F2: FBB3       	CALL 0x3BB3
  19F3: 3700       	B0MOV 0x87, #00h
  19F4: 1F4D       	MOV 0x4D, A
  19F5: 2E82       	B0MOV A, R
@@ -14419,7 +14419,7 @@ L169:
  1A05: 1E01       	MOV A, 0x01
  1A06: 3401       	B0MOV 0x84, #01h
  1A07: 334C       	B0MOV 0x83, #4Ch
- 1A08: F98B       	CALL 0x398B
+ 1A08: FBB3       	CALL 0x3BB3
  1A09: 1F03       	MOV 0x03, A
  1A0A: 2E82       	B0MOV A, R
  1A0B: 1F04       	MOV 0x04, A
@@ -14461,7 +14461,7 @@ L153:
  1A1E: 1E01       	MOV A, 0x01
  1A1F: 3401       	B0MOV 0x84, #01h
  1A20: 334C       	B0MOV 0x83, #4Ch
- 1A21: F98B       	CALL 0x398B
+ 1A21: FBB3       	CALL 0x3BB3
  1A22: 3700       	B0MOV 0x87, #00h
  1A23: 1F4D       	MOV 0x4D, A
  1A24: 2E82       	B0MOV A, R
@@ -14486,7 +14486,7 @@ L186:
  1A34: 1E01       	MOV A, 0x01
  1A35: 3401       	B0MOV 0x84, #01h
  1A36: 334C       	B0MOV 0x83, #4Ch
- 1A37: F98B       	CALL 0x398B
+ 1A37: FBB3       	CALL 0x3BB3
  1A38: 3700       	B0MOV 0x87, #00h
  1A39: 1F4D       	MOV 0x4D, A
  1A3A: 2E82       	B0MOV A, R
@@ -14555,7 +14555,7 @@ L196:
  1A6E: 1F54       	MOV 0x54, A
  1A6F: 3100       	B0MOV 0x81, #00h
  1A70: 3005       	B0MOV 0x80, #05h
- 1A71: F93A       	CALL 0x393A
+ 1A71: F94E       	CALL 0x394E
  1A72: 2E05       	B0MOV A, 0x05
  1A73: 3703       	B0MOV 0x87, #03h
  1A74: 1F03       	MOV 0x03, A
@@ -14772,7 +14772,7 @@ L146:
  1AD3: 3373       	B0MOV 0x83, #73h
  1AD4: 2DBC       	MOV A, #bch
  1AD5: 3202       	B0MOV 0x82, #02h
- 1AD6: FBA6       	CALL 0x3BA6
+ 1AD6: FBA7       	CALL 0x3BA7
  1AD7: C190       	CALL 0x0190
  1AD8: 7086       	B0BTS0 0x86.0
  1AD9: 9B9A       	JMP 0x1B9A
@@ -15496,7 +15496,7 @@ L140:
  1BFF: 3325       	B0MOV 0x83, #25h
  1C00: 2D93       	MOV A, #93h
  1C01: 3227       	B0MOV 0x82, #27h
- 1C02: FBA6       	CALL 0x3BA6
+ 1C02: FBA7       	CALL 0x3BA7
  1C03: C190       	CALL 0x0190
  1C04: 7286       	B0BTS0 0x86.2
  1C05: 9C15       	JMP 0x1C15
@@ -15504,7 +15504,7 @@ L140:
  1C07: 3325       	B0MOV 0x83, #25h
  1C08: 2D8D       	MOV A, #8dh
  1C09: 3226       	B0MOV 0x82, #26h
- 1C0A: FBA6       	CALL 0x3BA6
+ 1C0A: FBA7       	CALL 0x3BA7
  1C0B: C190       	CALL 0x0190
  1C0C: 7086       	B0BTS0 0x86.0
  1C0D: 9C15       	JMP 0x1C15
@@ -15672,7 +15672,7 @@ L228:
  1C53: 3323       	B0MOV 0x83, #23h
  1C54: 2D4C       	MOV A, #4ch
  1C55: 3201       	B0MOV 0x82, #01h
- 1C56: FBA6       	CALL 0x3BA6
+ 1C56: FBA7       	CALL 0x3BA7
  1C57: C18D       	CALL 0x018D
  1C58: 7086       	B0BTS0 0x86.0
  1C59: 9C69       	JMP 0x1C69
@@ -15682,7 +15682,7 @@ L228:
  1C5D: 3323       	B0MOV 0x83, #23h
  1C5E: 2DA0       	MOV A, #a0h
  1C5F: 320F       	B0MOV 0x82, #0Fh
- 1C60: FBA6       	CALL 0x3BA6
+ 1C60: FBA7       	CALL 0x3BA7
  1C61: C18D       	CALL 0x018D
  1C62: 7286       	B0BTS0 0x86.2
  1C63: 9C69       	JMP 0x1C69
@@ -16285,8 +16285,8 @@ L204:
  1DAA: 3391       	B0MOV 0x83, #91h
  1DAB: 3200       	B0MOV 0x82, #00h
  1DAC: 2D0A       	MOV A, #0ah
- 1DAD: FBA6       	CALL 0x3BA6
- 1DAE: F988       	CALL 0x3988
+ 1DAD: FBA7       	CALL 0x3BA7
+ 1DAE: FAD2       	CALL 0x3AD2
  1DAF: C310       	CALL 0x0310
 L207:
                   	                  	                g_DiDo = ((uint16) Hex2Bcd[1] << 8) | Hex2Bcd[0];
@@ -16445,8 +16445,8 @@ L235:
  1E1C: 3391       	B0MOV 0x83, #91h
  1E1D: 3200       	B0MOV 0x82, #00h
  1E1E: 2D0A       	MOV A, #0ah
- 1E1F: FBA6       	CALL 0x3BA6
- 1E20: F988       	CALL 0x3988
+ 1E1F: FBA7       	CALL 0x3BA7
+ 1E20: FAD2       	CALL 0x3AD2
  1E21: C310       	CALL 0x0310
 L238:
                   	                  	                g_DiDo = ((uint16) Hex2Bcd[1] << 8) | Hex2Bcd[0];
@@ -16530,8 +16530,8 @@ L247:
  1E5C: 3391       	B0MOV 0x83, #91h
  1E5D: 3200       	B0MOV 0x82, #00h
  1E5E: 2D0A       	MOV A, #0ah
- 1E5F: FBA6       	CALL 0x3BA6
- 1E60: FD89       	CALL 0x3D89
+ 1E5F: FBA7       	CALL 0x3BA7
+ 1E60: FD9D       	CALL 0x3D9D
 L250:
                   	                  	                HexToBcd(g_DiDo);
  1E61: 3701       	B0MOV 0x87, #01h
@@ -16625,7 +16625,7 @@ L266:
  1E9D: 3391       	B0MOV 0x83, #91h
  1E9E: 2D10       	MOV A, #10h
  1E9F: 3200       	B0MOV 0x82, #00h
- 1EA0: FBA6       	CALL 0x3BA6
+ 1EA0: FBA7       	CALL 0x3BA7
  1EA1: C190       	CALL 0x0190
  1EA2: 7086       	B0BTS0 0x86.0
  1EA3: 9EDF       	JMP 0x1EDF
@@ -16633,7 +16633,7 @@ L266:
  1EA5: 3391       	B0MOV 0x83, #91h
  1EA6: 2D10       	MOV A, #10h
  1EA7: 3200       	B0MOV 0x82, #00h
- 1EA8: FBA6       	CALL 0x3BA6
+ 1EA8: FBA7       	CALL 0x3BA7
  1EA9: C18D       	CALL 0x018D
  1EAA: 7086       	B0BTS0 0x86.0
  1EAB: 9EAE       	JMP 0x1EAE
@@ -16644,7 +16644,7 @@ __@123_laddr:
  1EAF: 3391       	B0MOV 0x83, #91h
  1EB0: 2D01       	MOV A, #01h
  1EB1: 3200       	B0MOV 0x82, #00h
- 1EB2: FBA6       	CALL 0x3BA6
+ 1EB2: FBA7       	CALL 0x3BA7
  1EB3: C190       	CALL 0x0190
  1EB4: 7086       	B0BTS0 0x86.0
  1EB5: 9ED0       	JMP 0x1ED0
@@ -16652,7 +16652,7 @@ __@123_laddr:
  1EB7: 3391       	B0MOV 0x83, #91h
  1EB8: 2D02       	MOV A, #02h
  1EB9: 3200       	B0MOV 0x82, #00h
- 1EBA: FBA6       	CALL 0x3BA6
+ 1EBA: FBA7       	CALL 0x3BA7
  1EBB: C190       	CALL 0x0190
  1EBC: 7086       	B0BTS0 0x86.0
  1EBD: 9ED5       	JMP 0x1ED5
@@ -16660,7 +16660,7 @@ __@123_laddr:
  1EBF: 3391       	B0MOV 0x83, #91h
  1EC0: 2D04       	MOV A, #04h
  1EC1: 3200       	B0MOV 0x82, #00h
- 1EC2: FBA6       	CALL 0x3BA6
+ 1EC2: FBA7       	CALL 0x3BA7
  1EC3: C190       	CALL 0x0190
  1EC4: 7086       	B0BTS0 0x86.0
  1EC5: 9EDA       	JMP 0x1EDA
@@ -16670,7 +16670,7 @@ L164:
  1EC8: 3391       	B0MOV 0x83, #91h
  1EC9: 2D20       	MOV A, #20h
  1ECA: 3200       	B0MOV 0x82, #00h
- 1ECB: FBA6       	CALL 0x3BA6
+ 1ECB: FBA7       	CALL 0x3BA7
  1ECC: C190       	CALL 0x0190
  1ECD: 7086       	B0BTS0 0x86.0
  1ECE: 9EE4       	JMP 0x1EE4
@@ -16738,8 +16738,8 @@ L280:
  1EEB: 3391       	B0MOV 0x83, #91h
  1EEC: 3200       	B0MOV 0x82, #00h
  1EED: 2D0A       	MOV A, #0ah
- 1EEE: FBA6       	CALL 0x3BA6
- 1EEF: FD89       	CALL 0x3D89
+ 1EEE: FBA7       	CALL 0x3BA7
+ 1EEF: FD9D       	CALL 0x3D9D
 L285:
                   	                  	                HexToBcd(g_DiDo);
  1EF0: 3701       	B0MOV 0x87, #01h
@@ -17279,7 +17279,7 @@ Letext:
  1FD3: 1F51       	MOV 0x51, A
  1FD4: 3100       	B0MOV 0x81, #00h
  1FD5: 3005       	B0MOV 0x80, #05h
- 1FD6: F981       	CALL 0x3981
+ 1FD6: F995       	CALL 0x3995
  1FD7: 2E05       	B0MOV A, 0x05
  1FD8: 0600       	CMPRS A, #00h
  1FD9: 9FDB       	JMP 0x1FDB
@@ -17961,7 +17961,7 @@ L371:
  210B: 2F05       	B0MOV 0x05, A
  210C: 341F       	B0MOV 0x84, #1Fh
  210D: 33BF       	B0MOV 0x83, #BFh
- 210E: FB35       	CALL 0x3B35
+ 210E: FB36       	CALL 0x3B36
  210F: 3703       	B0MOV 0x87, #03h
  2110: 1F07       	MOV 0x07, A
 L372:
@@ -17980,7 +17980,7 @@ L373:
  2119: 1E7D       	MOV A, 0x7D
  211A: 3703       	B0MOV 0x87, #03h
  211B: 1F06       	MOV 0x06, A
- 211C: FC4E       	CALL 0x3C4E
+ 211C: FC59       	CALL 0x3C59
  211D: 2AFF       	AND A, #FFh
  211E: 7086       	B0BTS0 0x86.0
  211F: A123       	JMP 0x2123
@@ -18029,7 +18029,7 @@ L389:
  2137: 337C       	B0MOV 0x83, #7Ch
  2138: 2D33       	MOV A, #33h
  2139: 3208       	B0MOV 0x82, #08h
- 213A: FBA6       	CALL 0x3BA6
+ 213A: FBA7       	CALL 0x3BA7
  213B: C190       	CALL 0x0190
  213C: 7086       	B0BTS0 0x86.0
  213D: A144       	JMP 0x2144
@@ -18293,8 +18293,8 @@ L43:
  2223: 3321       	B0MOV 0x83, #21h
  2224: 3201       	B0MOV 0x82, #01h
  2225: 2DF4       	MOV A, #f4h
- 2226: FBA6       	CALL 0x3BA6
- 2227: F988       	CALL 0x3988
+ 2226: FBA7       	CALL 0x3BA7
+ 2227: FAD2       	CALL 0x3AD2
  2228: 2E05       	B0MOV A, 0x05
  2229: 2402       	SUB A, #02h
  222A: 3703       	B0MOV 0x87, #03h
@@ -18313,7 +18313,7 @@ L44:
  2232: 3303       	B0MOV 0x83, #03h
  2233: 2D28       	MOV A, #28h
  2234: 320A       	B0MOV 0x82, #0Ah
- 2235: FBA6       	CALL 0x3BA6
+ 2235: FBA7       	CALL 0x3BA7
  2236: C18D       	CALL 0x018D
  2237: 7286       	B0BTS0 PFLAG.2
  2238: A24D       	JMP 0x224D
@@ -18350,7 +18350,7 @@ L32:
  224E: 3303       	B0MOV 0x83, #03h
  224F: 2D04       	MOV A, #04h
  2250: 3210       	B0MOV 0x82, #10h
- 2251: FBA6       	CALL 0x3BA6
+ 2251: FBA7       	CALL 0x3BA7
  2252: C18D       	CALL 0x018D
  2253: 7086       	B0BTS0 0x86.0
  2254: A26B       	JMP 0x226B
@@ -18393,8 +18393,8 @@ L34:
  226E: 3303       	B0MOV 0x83, #03h
  226F: 3200       	B0MOV 0x82, #00h
  2270: 2D32       	MOV A, #32h
- 2271: FBA6       	CALL 0x3BA6
- 2272: FAA2       	CALL 0x3AA2
+ 2271: FBA7       	CALL 0x3BA7
+ 2272: FA9E       	CALL 0x3A9E
  2273: 2E05       	B0MOV A, 0x05
  2274: 2434       	SUB A, #34h
  2275: 3703       	B0MOV 0x87, #03h
@@ -18441,7 +18441,7 @@ L64:
  2290: 330C       	B0MOV 0x83, #0Ch
  2291: 3203       	B0MOV 0x82, #03h
  2292: 2D0E       	MOV A, #0eh
- 2293: FB86       	CALL 0x3B86
+ 2293: FB87       	CALL 0x3B87
  2294: C190       	CALL 0x0190
  2295: 7286       	B0BTS0 0x86.2
  2296: A29F       	JMP 0x229F
@@ -18488,7 +18488,7 @@ L74:
  22B0: 1F52       	MOV 0x52, A
  22B1: 3100       	B0MOV 0x81, #00h
  22B2: 3005       	B0MOV 0x80, #05h
- 22B3: FD89       	CALL 0x3D89
+ 22B3: FD9D       	CALL 0x3D9D
  22B4: 2E05       	B0MOV A, 0x05
  22B5: 1428       	ADD A, #28h
  22B6: 3703       	B0MOV 0x87, #03h
@@ -18520,7 +18520,7 @@ L77:
  22CD: 1F52       	MOV 0x52, A
  22CE: 3100       	B0MOV 0x81, #00h
  22CF: 3005       	B0MOV 0x80, #05h
- 22D0: FD89       	CALL 0x3D89
+ 22D0: FD9D       	CALL 0x3D9D
  22D1: 2E05       	B0MOV A, 0x05
  22D2: 1F4D       	MOV 0x4D, A
  22D3: 2E06       	B0MOV A, 0x06
@@ -18531,7 +18531,7 @@ L77:
  22D8: 1F52       	MOV 0x52, A
  22D9: 3103       	B0MOV 0x81, #03h
  22DA: 300C       	B0MOV 0x80, #0Ch
- 22DB: F988       	CALL 0x3988
+ 22DB: FAD2       	CALL 0x3AD2
 L78:
                   	                  	
                   	                  			value3 = value2 + value1;
@@ -18608,7 +18608,7 @@ _Function_S_NtcFTValue_code:
  2302: 1F52       	MOV 0x52, A
  2303: 3100       	B0MOV 0x81, #00h
  2304: 3005       	B0MOV 0x80, #05h
- 2305: FD89       	CALL 0x3D89
+ 2305: FD9D       	CALL 0x3D9D
  2306: 3703       	B0MOV 0x87, #03h
  2307: 1E01       	MOV A, 0x01
  2308: 3700       	B0MOV 0x87, #00h
@@ -18673,7 +18673,7 @@ L98:
  233A: 1F52       	MOV 0x52, A
  233B: 3100       	B0MOV 0x81, #00h
  233C: 3005       	B0MOV 0x80, #05h
- 233D: FD89       	CALL 0x3D89
+ 233D: FD9D       	CALL 0x3D9D
  233E: 3703       	B0MOV 0x87, #03h
  233F: 1E01       	MOV A, 0x01
  2340: 3700       	B0MOV 0x87, #00h
@@ -18739,7 +18739,7 @@ L103:
  2374: 1F52       	MOV 0x52, A
  2375: 3100       	B0MOV 0x81, #00h
  2376: 3005       	B0MOV 0x80, #05h
- 2377: FD89       	CALL 0x3D89
+ 2377: FD9D       	CALL 0x3D9D
  2378: 2E05       	B0MOV A, 0x05
  2379: 14E8       	ADD A, #E8h
  237A: 3703       	B0MOV 0x87, #03h
@@ -18770,7 +18770,7 @@ L104:
  2391: 1F52       	MOV 0x52, A
  2392: 3100       	B0MOV 0x81, #00h
  2393: 3005       	B0MOV 0x80, #05h
- 2394: FD89       	CALL 0x3D89
+ 2394: FD9D       	CALL 0x3D9D
  2395: 2E05       	B0MOV A, 0x05
  2396: 1F4D       	MOV 0x4D, A
  2397: 2E06       	B0MOV A, 0x06
@@ -18781,7 +18781,7 @@ L104:
  239C: 1F52       	MOV 0x52, A
  239D: 3103       	B0MOV 0x81, #03h
  239E: 300A       	B0MOV 0x80, #0Ah
- 239F: F988       	CALL 0x3988
+ 239F: FAD2       	CALL 0x3AD2
 L105:
                   	                  			value +=  b;
  23A0: 3703       	B0MOV 0x87, #03h
@@ -20684,7 +20684,7 @@ _Function_Ntc_Caculate_code:
  281D: 1F54       	MOV 0x54, A
  281E: 3100       	B0MOV 0x81, #00h
  281F: 3005       	B0MOV 0x80, #05h
- 2820: FD21       	CALL 0x3D21
+ 2820: FD35       	CALL 0x3D35
  2821: 1E29       	MOV A, 0x29
  2822: 2227       	SUB A, 0x27
  2823: 1F51       	MOV 0x51, A
@@ -20707,7 +20707,7 @@ _Function_Ntc_Caculate_code:
  2834: 1F54       	MOV 0x54, A
  2835: 3100       	B0MOV 0x81, #00h
  2836: 3005       	B0MOV 0x80, #05h
- 2837: F93A       	CALL 0x393A
+ 2837: F94E       	CALL 0x394E
  2838: 2E05       	B0MOV A, 0x05
  2839: 1F25       	MOV 0x25, A
  283A: 2E06       	B0MOV A, 0x06
@@ -20766,7 +20766,7 @@ L38:
  2855: 2E06       	B0MOV A, 0x06
  2856: 2F82       	B0MOV R, A
  2857: 2E05       	B0MOV A, 0x05
- 2858: FB8C       	CALL 0x3B8C
+ 2858: FB8D       	CALL 0x3B8D
  2859: C190       	CALL 0x0190
  285A: 7086       	B0BTS0 PFLAG.0
  285B: A85F       	JMP 0x285F
@@ -20803,8 +20803,8 @@ L40:
  286F: 3300       	B0MOV 0x83, #00h
  2870: 3200       	B0MOV 0x82, #00h
  2871: 2D01       	MOV A, #01h
- 2872: FBA6       	CALL 0x3BA6
- 2873: FE1D       	CALL 0x3E1D
+ 2872: FBA7       	CALL 0x3BA7
+ 2873: FE31       	CALL 0x3E31
 L63:
                   	                  		b = NtcTable[j];
  2874: 6286       	B0BCLR 0x86.2
@@ -20872,8 +20872,8 @@ L65:
  28AE: 2E06       	B0MOV A, 0x06
  28AF: 2F82       	B0MOV R, A
  28B0: 2E05       	B0MOV A, 0x05
- 28B1: FB8C       	CALL 0x3B8C
- 28B2: FE1D       	CALL 0x3E1D
+ 28B1: FB8D       	CALL 0x3B8D
+ 28B2: FE31       	CALL 0x3E31
 L66:
                   	                  		a = a*10;
  28B3: 3103       	B0MOV 0x81, #03h
@@ -20882,8 +20882,8 @@ L66:
  28B6: 3304       	B0MOV 0x83, #04h
  28B7: 3200       	B0MOV 0x82, #00h
  28B8: 2D0A       	MOV A, #0ah
- 28B9: FBA6       	CALL 0x3BA6
- 28BA: FD89       	CALL 0x3D89
+ 28B9: FBA7       	CALL 0x3BA7
+ 28BA: FD9D       	CALL 0x3D9D
 L67:
                   	                  		a = a/b;
  28BB: 3103       	B0MOV 0x81, #03h
@@ -20892,8 +20892,8 @@ L67:
  28BE: 3304       	B0MOV 0x83, #04h
  28BF: 3203       	B0MOV 0x82, #03h
  28C0: 2D06       	MOV A, #06h
- 28C1: FB86       	CALL 0x3B86
- 28C2: F988       	CALL 0x3988
+ 28C1: FB87       	CALL 0x3B87
+ 28C2: FAD2       	CALL 0x3AD2
 L68:
                   	                  		g_NtcStep = j*10 + a;
  28C3: 2D0A       	MOV A, #0ah
@@ -20910,7 +20910,7 @@ L68:
  28CE: 1F52       	MOV 0x52, A
  28CF: 3100       	B0MOV 0x81, #00h
  28D0: 3005       	B0MOV 0x80, #05h
- 28D1: FD89       	CALL 0x3D89
+ 28D1: FD9D       	CALL 0x3D9D
  28D2: 2E05       	B0MOV A, 0x05
  28D3: 3703       	B0MOV 0x87, #03h
  28D4: 1204       	ADD A, 0x04
@@ -21026,7 +21026,7 @@ L78:
  2928: 1F54       	MOV 0x54, A
  2929: 3100       	B0MOV 0x81, #00h
  292A: 3005       	B0MOV 0x80, #05h
- 292B: FD21       	CALL 0x3D21
+ 292B: FD35       	CALL 0x3D35
  292C: 3100       	B0MOV 0x81, #00h
  292D: 3009       	B0MOV 0x80, #09h
  292E: 3703       	B0MOV 0x87, #03h
@@ -21056,7 +21056,7 @@ L78:
  2946: 1F54       	MOV 0x54, A
  2947: 3100       	B0MOV 0x81, #00h
  2948: 3005       	B0MOV 0x80, #05h
- 2949: F93A       	CALL 0x393A
+ 2949: F94E       	CALL 0x394E
  294A: 3100       	B0MOV 0x81, #00h
  294B: 3009       	B0MOV 0x80, #09h
  294C: 3701       	B0MOV 0x87, #01h
@@ -21129,8 +21129,8 @@ _Function_TpCount_Relative_25C_code:
  2979: 3321       	B0MOV 0x83, #21h
  297A: 3200       	B0MOV 0x82, #00h
  297B: 2D64       	MOV A, #64h
- 297C: FBA6       	CALL 0x3BA6
- 297D: F988       	CALL 0x3988
+ 297C: FBA7       	CALL 0x3BA7
+ 297D: FAD2       	CALL 0x3AD2
  297E: 2D14       	MOV A, #14h
  297F: 0305       	B0ADD 0x05, A
  2980: 2D00       	MOV A, #00h
@@ -21142,7 +21142,7 @@ L86:
                   	                  		b = TpTable[i];
  2985: 3425       	B0MOV 0x84, #25h
  2986: 33A3       	B0MOV 0x83, #A3h
- 2987: FB58       	CALL 0x3B58
+ 2987: FB59       	CALL 0x3B59
  2988: 3703       	B0MOV 0x87, #03h
  2989: 1F03       	MOV 0x03, A
  298A: 2E82       	B0MOV A, R
@@ -21156,7 +21156,7 @@ L88:
  298E: 1E00       	MOV A, 0x00
  298F: 3425       	B0MOV 0x84, #25h
  2990: 33A3       	B0MOV 0x83, #A3h
- 2991: FB58       	CALL 0x3B58
+ 2991: FB59       	CALL 0x3B59
  2992: 3703       	B0MOV 0x87, #03h
  2993: 2203       	SUB A, 0x03
  2994: 1F01       	MOV 0x01, A
@@ -21171,8 +21171,8 @@ L89:
  299B: 3321       	B0MOV 0x83, #21h
  299C: 3200       	B0MOV 0x82, #00h
  299D: 2D64       	MOV A, #64h
- 299E: FBA6       	CALL 0x3BA6
- 299F: F986       	CALL 0x3986
+ 299E: FBA7       	CALL 0x3BA7
+ 299F: FAD0       	CALL 0x3AD0
  29A0: 2E05       	B0MOV A, 0x05
  29A1: 1F4D       	MOV 0x4D, A
  29A2: 2E06       	B0MOV A, 0x06
@@ -21187,7 +21187,7 @@ L89:
  29AB: 1F52       	MOV 0x52, A
  29AC: 3100       	B0MOV 0x81, #00h
  29AD: 3005       	B0MOV 0x80, #05h
- 29AE: FD89       	CALL 0x3D89
+ 29AE: FD9D       	CALL 0x3D9D
  29AF: 2E05       	B0MOV A, 0x05
  29B0: 1F4D       	MOV 0x4D, A
  29B1: 2E06       	B0MOV A, 0x06
@@ -21198,7 +21198,7 @@ L89:
  29B6: 1F52       	MOV 0x52, A
  29B7: 3100       	B0MOV 0x81, #00h
  29B8: 3005       	B0MOV 0x80, #05h
- 29B9: F988       	CALL 0x3988
+ 29B9: FAD2       	CALL 0x3AD2
  29BA: 2E05       	B0MOV A, 0x05
  29BB: 3703       	B0MOV 0x87, #03h
  29BC: 1F01       	MOV 0x01, A
@@ -21241,7 +21241,7 @@ _Function_TpTable_Find_code:
  29C8: 3323       	B0MOV 0x83, #23h
  29C9: 3201       	B0MOV 0x82, #01h
  29CA: 2DAF       	MOV A, #afh
- 29CB: FB86       	CALL 0x3B86
+ 29CB: FB87       	CALL 0x3B87
  29CC: C18D       	CALL 0x018D
  29CD: 7286       	B0BTS0 0x86.2
  29CE: A9D4       	JMP 0x29D4
@@ -21261,7 +21261,7 @@ L95:
  29D5: 3323       	B0MOV 0x83, #23h
  29D6: 3201       	B0MOV 0x82, #01h
  29D7: 2DB1       	MOV A, #b1h
- 29D8: FB86       	CALL 0x3B86
+ 29D8: FB87       	CALL 0x3B87
  29D9: C18D       	CALL 0x018D
  29DA: 7086       	B0BTS0 0x86.0
  29DB: A9E3       	JMP 0x29E3
@@ -21289,7 +21289,7 @@ L99:
  29E5: 1E00       	MOV A, 0x00
  29E6: 3425       	B0MOV 0x84, #25h
  29E7: 33A3       	B0MOV 0x83, #A3h
- 29E8: FB4E       	CALL 0x3B4E
+ 29E8: FB4F       	CALL 0x3B4F
  29E9: 1F51       	MOV 0x51, A
  29EA: 1E23       	MOV A, 0x23
  29EB: 1F4D       	MOV 0x4D, A
@@ -21357,7 +21357,7 @@ L105:
  2A14: 1E00       	MOV A, 0x00
  2A15: 3425       	B0MOV 0x84, #25h
  2A16: 33A3       	B0MOV 0x83, #A3h
- 2A17: FB4E       	CALL 0x3B4E
+ 2A17: FB4F       	CALL 0x3B4F
  2A18: 3703       	B0MOV 0x87, #03h
  2A19: 1F03       	MOV 0x03, A
  2A1A: 2E82       	B0MOV A, R
@@ -21383,7 +21383,7 @@ L150:
  2A28: 1E00       	MOV A, 0x00
  2A29: 3425       	B0MOV 0x84, #25h
  2A2A: 33A3       	B0MOV 0x83, #A3h
- 2A2B: FB4E       	CALL 0x3B4E
+ 2A2B: FB4F       	CALL 0x3B4F
  2A2C: 2F05       	B0MOV 0x05, A
  2A2D: 2E82       	B0MOV A, R
  2A2E: 2F06       	B0MOV 0x06, A
@@ -21406,8 +21406,8 @@ L151:
  2A3D: 3301       	B0MOV 0x83, #01h
  2A3E: 3200       	B0MOV 0x82, #00h
  2A3F: 2D64       	MOV A, #64h
- 2A40: FBA6       	CALL 0x3BA6
- 2A41: FD89       	CALL 0x3D89
+ 2A40: FBA7       	CALL 0x3BA7
+ 2A41: FD9D       	CALL 0x3D9D
 L152:
                   	                  				a = a/b;
  2A42: 3103       	B0MOV 0x81, #03h
@@ -21416,8 +21416,8 @@ L152:
  2A45: 3301       	B0MOV 0x83, #01h
  2A46: 3203       	B0MOV 0x82, #03h
  2A47: 2D03       	MOV A, #03h
- 2A48: FB86       	CALL 0x3B86
- 2A49: F988       	CALL 0x3988
+ 2A48: FB87       	CALL 0x3B87
+ 2A49: FAD2       	CALL 0x3AD2
 L153:
                   	                  				//TP表格是从-20开始的；
                   	                  				i = i + 1 - TpTable_Offset;
@@ -21472,8 +21472,8 @@ L178:
  2A62: 3321       	B0MOV 0x83, #21h
  2A63: 3200       	B0MOV 0x82, #00h
  2A64: 2D64       	MOV A, #64h
- 2A65: FBA6       	CALL 0x3BA6
- 2A66: F988       	CALL 0x3988
+ 2A65: FBA7       	CALL 0x3BA7
+ 2A66: FAD2       	CALL 0x3AD2
  2A67: 2E05       	B0MOV A, 0x05
  2A68: 3703       	B0MOV 0x87, #03h
  2A69: 1F00       	MOV 0x00, A
@@ -21485,8 +21485,8 @@ L179:
  2A6D: 3303       	B0MOV 0x83, #03h
  2A6E: 3200       	B0MOV 0x82, #00h
  2A6F: 2D64       	MOV A, #64h
- 2A70: FBA6       	CALL 0x3BA6
- 2A71: FAA2       	CALL 0x3AA2
+ 2A70: FBA7       	CALL 0x3BA7
+ 2A71: FA9E       	CALL 0x3A9E
  2A72: 2E05       	B0MOV A, 0x05
  2A73: 3703       	B0MOV 0x87, #03h
  2A74: 1F01       	MOV 0x01, A
@@ -21544,7 +21544,7 @@ L192:
  2A93: 1F52       	MOV 0x52, A
  2A94: 3103       	B0MOV 0x81, #03h
  2A95: 3002       	B0MOV 0x80, #02h
- 2A96: FD89       	CALL 0x3D89
+ 2A96: FD9D       	CALL 0x3D9D
 L193:
                   	                  	        c += a;			//b+a会超出1byte
  2A97: 3703       	B0MOV 0x87, #03h
@@ -21612,8 +21612,8 @@ L204:
  2ABC: 2E05       	B0MOV A, 0x05
  2ABD: 2F83       	B0MOV Z, A
  2ABE: 2D08       	MOV A, #08h
- 2ABF: FB69       	CALL 0x3B69
- 2AC0: FDBA       	CALL 0x3DBA
+ 2ABF: FB6A       	CALL 0x3B6A
+ 2AC0: FDCE       	CALL 0x3DCE
  2AC1: 2E05       	B0MOV A, 0x05
  2AC2: 3703       	B0MOV 0x87, #03h
  2AC3: 1F00       	MOV 0x00, A
@@ -21646,7 +21646,7 @@ L171:
  2AD8: 2F84       	B0MOV Y, A
  2AD9: 2E05       	B0MOV A, 0x05
  2ADA: 2F83       	B0MOV Z, A
- 2ADB: FCEA       	CALL 0x3CEA
+ 2ADB: FCF5       	CALL 0x3CF5
  2ADC: 3703       	B0MOV 0x87, #03h
  2ADD: 1F00       	MOV 0x00, A
 L212:
@@ -23102,8 +23102,8 @@ L440:
  2D9E: 3403       	B0MOV 0x84, #03h
  2D9F: 3301       	B0MOV 0x83, #01h
  2DA0: 2D08       	MOV A, #08h
- 2DA1: FAF2       	CALL 0x3AF2
- 2DA2: FDB1       	CALL 0x3DB1
+ 2DA1: FAF3       	CALL 0x3AF3
+ 2DA2: FDC5       	CALL 0x3DC5
 L441:
                   	                  	    L_Checksum += L_lenth >> 8;
  2DA3: 3100       	B0MOV 0x81, #00h
@@ -23111,8 +23111,8 @@ L441:
  2DA5: 3403       	B0MOV 0x84, #03h
  2DA6: 3301       	B0MOV 0x83, #01h
  2DA7: 2D08       	MOV A, #08h
- 2DA8: FAF2       	CALL 0x3AF2
- 2DA9: FDB1       	CALL 0x3DB1
+ 2DA8: FAF3       	CALL 0x3AF3
+ 2DA9: FDC5       	CALL 0x3DC5
  2DAA: 2E05       	B0MOV A, 0x05
  2DAB: 3703       	B0MOV 0x87, #03h
  2DAC: 1300       	ADD 0x00, A
@@ -23267,8 +23267,8 @@ L487:
  2DF9: AF21       	JMP 0x2F21
 L456:
                   	                  	        {
-                  	                  	            L_MemAdd = Mem_ForeAdd;
- 2DFA: 2D66       	MOV A, #66h
+                  	                  	            L_MemAdd = Mem_EarAdd;
+ 2DFA: 2D20       	MOV A, #20h
  2DFB: 3703       	B0MOV 0x87, #03h
  2DFC: 1F04       	MOV 0x04, A
 L492:
@@ -23709,8 +23709,8 @@ L566:
  2F2B: 3403       	B0MOV 0x84, #03h
  2F2C: 3303       	B0MOV 0x83, #03h
  2F2D: 2D08       	MOV A, #08h
- 2F2E: FAF2       	CALL 0x3AF2
- 2F2F: FDB1       	CALL 0x3DB1
+ 2F2E: FAF3       	CALL 0x3AF3
+ 2F2F: FDC5       	CALL 0x3DC5
 L567:
                   	                  	    L_Checksum += L_datalenth >> 8;
  2F30: 3100       	B0MOV 0x81, #00h
@@ -23718,8 +23718,8 @@ L567:
  2F32: 3403       	B0MOV 0x84, #03h
  2F33: 3303       	B0MOV 0x83, #03h
  2F34: 2D08       	MOV A, #08h
- 2F35: FAF2       	CALL 0x3AF2
- 2F36: FDB1       	CALL 0x3DB1
+ 2F35: FAF3       	CALL 0x3AF3
+ 2F36: FDC5       	CALL 0x3DC5
  2F37: 2E05       	B0MOV A, 0x05
  2F38: 3703       	B0MOV 0x87, #03h
  2F39: 1305       	ADD 0x05, A
@@ -24095,7 +24095,7 @@ L92:
  2FF9: 330B       	B0MOV 0x83, #0Bh
  2FFA: 3203       	B0MOV 0x82, #03h
  2FFB: 2D07       	MOV A, #07h
- 2FFC: FB86       	CALL 0x3B86
+ 2FFC: FB87       	CALL 0x3B87
  2FFD: C190       	CALL 0x0190
  2FFE: 7086       	B0BTS0 0x86.0
  2FFF: B008       	JMP 0x3008
@@ -24115,7 +24115,7 @@ L76:
  3009: 330B       	B0MOV 0x83, #0Bh
  300A: 3203       	B0MOV 0x82, #03h
  300B: 2D09       	MOV A, #09h
- 300C: FB86       	CALL 0x3B86
+ 300C: FB87       	CALL 0x3B87
  300D: C190       	CALL 0x0190
  300E: 7286       	B0BTS0 0x86.2
  300F: B015       	JMP 0x3015
@@ -24167,8 +24167,8 @@ L108:
  302D: 3403       	B0MOV 0x84, #03h
  302E: 3305       	B0MOV 0x83, #05h
  302F: 2D02       	MOV A, #02h
- 3030: FB5F       	CALL 0x3B5F
- 3031: FDBA       	CALL 0x3DBA
+ 3030: FB60       	CALL 0x3B60
+ 3031: FDCE       	CALL 0x3DCE
  3032: 2E06       	B0MOV A, 0x06
  3033: 2F82       	B0MOV R, A
  3034: 2E05       	B0MOV A, 0x05
@@ -24377,7 +24377,7 @@ L124:
  307D: 1F51       	MOV 0x51, A
  307E: 3100       	B0MOV 0x81, #00h
  307F: 3005       	B0MOV 0x80, #05h
- 3080: F983       	CALL 0x3983
+ 3080: F997       	CALL 0x3997
  3081: 2E05       	B0MOV A, 0x05
  3082: 3703       	B0MOV 0x87, #03h
  3083: 1F02       	MOV 0x02, A
@@ -24392,7 +24392,7 @@ L132:
  3089: 1F51       	MOV 0x51, A
  308A: 3100       	B0MOV 0x81, #00h
  308B: 3005       	B0MOV 0x80, #05h
- 308C: F981       	CALL 0x3981
+ 308C: F995       	CALL 0x3995
  308D: 2E05       	B0MOV A, 0x05
  308E: 3703       	B0MOV 0x87, #03h
  308F: 1F04       	MOV 0x04, A
@@ -24407,7 +24407,7 @@ L133:
  3095: 1F51       	MOV 0x51, A
  3096: 3100       	B0MOV 0x81, #00h
  3097: 3005       	B0MOV 0x80, #05h
- 3098: F983       	CALL 0x3983
+ 3098: F997       	CALL 0x3997
  3099: 2E05       	B0MOV A, 0x05
  309A: 3703       	B0MOV 0x87, #03h
  309B: 1F06       	MOV 0x06, A
@@ -24422,7 +24422,7 @@ L134:
  30A1: 1F51       	MOV 0x51, A
  30A2: 3100       	B0MOV 0x81, #00h
  30A3: 3005       	B0MOV 0x80, #05h
- 30A4: F981       	CALL 0x3981
+ 30A4: F995       	CALL 0x3995
  30A5: 2E05       	B0MOV A, 0x05
  30A6: 3703       	B0MOV 0x87, #03h
  30A7: 1F08       	MOV 0x08, A
@@ -24455,8 +24455,8 @@ L136:
  30BD: 3007       	B0MOV 0x80, #07h
  30BE: 2F84       	B0MOV Y, A
  30BF: 2D08       	MOV A, #08h
- 30C0: FB5F       	CALL 0x3B5F
- 30C1: FDBA       	CALL 0x3DBA
+ 30C0: FB60       	CALL 0x3B60
+ 30C1: FDCE       	CALL 0x3DCE
  30C2: 2E07       	B0MOV A, 0x07
  30C3: 1905       	OR 0x05, A
  30C4: 2E08       	B0MOV A, 0x08
@@ -24500,8 +24500,8 @@ L138:
  30E6: 3005       	B0MOV 0x80, #05h
  30E7: 2F84       	B0MOV Y, A
  30E8: 2D08       	MOV A, #08h
- 30E9: FB5F       	CALL 0x3B5F
- 30EA: FDBA       	CALL 0x3DBA
+ 30E9: FB60       	CALL 0x3B60
+ 30EA: FDCE       	CALL 0x3DCE
  30EB: 2E05       	B0MOV A, 0x05
  30EC: 370F       	B0MOV 0x87, #0Fh
  30ED: 1F0B       	MOV 0x0B, A
@@ -24541,8 +24541,8 @@ L140:
  310B: 3005       	B0MOV 0x80, #05h
  310C: 2F84       	B0MOV Y, A
  310D: 2D08       	MOV A, #08h
- 310E: FB5F       	CALL 0x3B5F
- 310F: FDBA       	CALL 0x3DBA
+ 310E: FB60       	CALL 0x3B60
+ 310F: FDCE       	CALL 0x3DCE
  3110: 2E05       	B0MOV A, 0x05
  3111: 370F       	B0MOV 0x87, #0Fh
  3112: 1F0D       	MOV 0x0D, A
@@ -24590,8 +24590,8 @@ L143:
  3136: 3007       	B0MOV 0x80, #07h
  3137: 2F84       	B0MOV Y, A
  3138: 2D08       	MOV A, #08h
- 3139: FB5F       	CALL 0x3B5F
- 313A: FDBA       	CALL 0x3DBA
+ 3139: FB60       	CALL 0x3B60
+ 313A: FDCE       	CALL 0x3DCE
  313B: 2E07       	B0MOV A, 0x07
  313C: 1905       	OR 0x05, A
  313D: 2E08       	B0MOV A, 0x08
@@ -24685,8 +24685,8 @@ L188:
  316C: 3300       	B0MOV 0x83, #00h
  316D: 3200       	B0MOV 0x82, #00h
  316E: 2D0A       	MOV A, #0ah
- 316F: FBA6       	CALL 0x3BA6
- 3170: F988       	CALL 0x3988
+ 316F: FBA7       	CALL 0x3BA7
+ 3170: FAD2       	CALL 0x3AD2
 L189:
                   	                  	    //取个位
                   	                  	    R_LCD2 = L_buf % 10;
@@ -24696,8 +24696,8 @@ L189:
  3174: 3300       	B0MOV 0x83, #00h
  3175: 3200       	B0MOV 0x82, #00h
  3176: 2D0A       	MOV A, #0ah
- 3177: FBA6       	CALL 0x3BA6
- 3178: F986       	CALL 0x3986
+ 3177: FBA7       	CALL 0x3BA7
+ 3178: FAD0       	CALL 0x3AD0
 L190:
                   	                  	
                   	                  	    lcd_pm_clr();
@@ -24754,8 +24754,8 @@ L206:
  319E: 3005       	B0MOV 0x80, #05h
  319F: 2F84       	B0MOV Y, A
  31A0: 2D08       	MOV A, #08h
- 31A1: FB5F       	CALL 0x3B5F
- 31A2: FDBA       	CALL 0x3DBA
+ 31A1: FB60       	CALL 0x3B60
+ 31A2: FDCE       	CALL 0x3DCE
  31A3: 2E05       	B0MOV A, 0x05
  31A4: 370F       	B0MOV 0x87, #0Fh
  31A5: 1F0D       	MOV 0x0D, A
@@ -24803,8 +24803,8 @@ L209:
  31C9: 3007       	B0MOV 0x80, #07h
  31CA: 2F84       	B0MOV Y, A
  31CB: 2D08       	MOV A, #08h
- 31CC: FB5F       	CALL 0x3B5F
- 31CD: FDBA       	CALL 0x3DBA
+ 31CC: FB60       	CALL 0x3B60
+ 31CD: FDCE       	CALL 0x3DCE
  31CE: 2E07       	B0MOV A, 0x07
  31CF: 1905       	OR 0x05, A
  31D0: 2E08       	B0MOV A, 0x08
@@ -24956,7 +24956,7 @@ L275:
  3205: 3305       	B0MOV 0x83, #05h
  3206: 2D00       	MOV A, #00h
  3207: 3200       	B0MOV 0x82, #00h
- 3208: FBA6       	CALL 0x3BA6
+ 3208: FBA7       	CALL 0x3BA7
  3209: C18D       	CALL 0x018D
  320A: 7286       	B0BTS0 0x86.2
  320B: B231       	JMP 0x3231
@@ -24990,7 +24990,7 @@ L280:
  3220: 3305       	B0MOV 0x83, #05h
  3221: 2DD0       	MOV A, #d0h
  3222: 3207       	B0MOV 0x82, #07h
- 3223: FBA6       	CALL 0x3BA6
+ 3223: FBA7       	CALL 0x3BA7
  3224: C190       	CALL 0x0190
  3225: 7886       	B0BTS1 0x86.0
  3226: B231       	JMP 0x3231
@@ -25003,8 +25003,8 @@ L281:
  322A: 3305       	B0MOV 0x83, #05h
  322B: 3200       	B0MOV 0x82, #00h
  322C: 2D0A       	MOV A, #0ah
- 322D: FBA6       	CALL 0x3BA6
- 322E: FAA2       	CALL 0x3AA2
+ 322D: FBA7       	CALL 0x3BA7
+ 322E: FA9E       	CALL 0x3A9E
 L284:
                   	                  	            Point = 0;		//强行置零以防用户误输入
  322F: 3701       	B0MOV 0x87, #01h
@@ -25022,7 +25022,7 @@ L285:
  3235: 3305       	B0MOV 0x83, #05h
  3236: 2D1F       	MOV A, #1fh
  3237: 324E       	B0MOV 0x82, #4Eh
- 3238: FBA6       	CALL 0x3BA6
+ 3238: FBA7       	CALL 0x3BA7
  3239: C18D       	CALL 0x018D
  323A: 7086       	B0BTS0 0x86.0
  323B: B248       	JMP 0x3248
@@ -25037,8 +25037,8 @@ L290:
  3241: 3305       	B0MOV 0x83, #05h
  3242: 3200       	B0MOV 0x82, #00h
  3243: 2D0A       	MOV A, #0ah
- 3244: FBA6       	CALL 0x3BA6
- 3245: FAA2       	CALL 0x3AA2
+ 3244: FBA7       	CALL 0x3BA7
+ 3245: FA9E       	CALL 0x3A9E
 L293:
                   	                  	        Point = 0;		//强行置零以防用户误输入
  3246: 3701       	B0MOV 0x87, #01h
@@ -25077,8 +25077,8 @@ L299:
  3258: 3401       	B0MOV 0x84, #01h
  3259: 3320       	B0MOV 0x83, #20h
  325A: 2D04       	MOV A, #04h
- 325B: FAF2       	CALL 0x3AF2
- 325C: FDB1       	CALL 0x3DB1
+ 325B: FAF3       	CALL 0x3AF3
+ 325C: FDC5       	CALL 0x3DC5
  325D: 2E05       	B0MOV A, 0x05
  325E: 3703       	B0MOV 0x87, #03h
  325F: 1F09       	MOV 0x09, A
@@ -25100,8 +25100,8 @@ L301:
  3269: 3401       	B0MOV 0x84, #01h
  326A: 331F       	B0MOV 0x83, #1Fh
  326B: 2D04       	MOV A, #04h
- 326C: FAF2       	CALL 0x3AF2
- 326D: FDB1       	CALL 0x3DB1
+ 326C: FAF3       	CALL 0x3AF3
+ 326D: FDC5       	CALL 0x3DC5
  326E: 2E05       	B0MOV A, 0x05
  326F: 3703       	B0MOV 0x87, #03h
  3270: 1F0D       	MOV 0x0D, A
@@ -25145,8 +25145,8 @@ L263:
  328C: 3005       	B0MOV 0x80, #05h
  328D: 2F84       	B0MOV Y, A
  328E: 2D08       	MOV A, #08h
- 328F: FB5F       	CALL 0x3B5F
- 3290: FDBA       	CALL 0x3DBA
+ 328F: FB60       	CALL 0x3B60
+ 3290: FDCE       	CALL 0x3DCE
  3291: 2E05       	B0MOV A, 0x05
  3292: 370F       	B0MOV 0x87, #0Fh
  3293: 1F03       	MOV 0x03, A
@@ -25201,8 +25201,8 @@ L314:
  32B5: 3005       	B0MOV 0x80, #05h
  32B6: 2F84       	B0MOV Y, A
  32B7: 2D08       	MOV A, #08h
- 32B8: FB5F       	CALL 0x3B5F
- 32B9: FDBA       	CALL 0x3DBA
+ 32B8: FB60       	CALL 0x3B60
+ 32B9: FDCE       	CALL 0x3DCE
  32BA: 2E05       	B0MOV A, 0x05
  32BB: 370F       	B0MOV 0x87, #0Fh
  32BC: 1F05       	MOV 0x05, A
@@ -25242,8 +25242,8 @@ L318:
  32DA: 3005       	B0MOV 0x80, #05h
  32DB: 2F84       	B0MOV Y, A
  32DC: 2D08       	MOV A, #08h
- 32DD: FB5F       	CALL 0x3B5F
- 32DE: FDBA       	CALL 0x3DBA
+ 32DD: FB60       	CALL 0x3B60
+ 32DE: FDCE       	CALL 0x3DCE
  32DF: 2E05       	B0MOV A, 0x05
  32E0: 370F       	B0MOV 0x87, #0Fh
  32E1: 1F07       	MOV 0x07, A
@@ -25332,8 +25332,8 @@ L341:
  3317: 3007       	B0MOV 0x80, #07h
  3318: 2F84       	B0MOV Y, A
  3319: 2D08       	MOV A, #08h
- 331A: FB5F       	CALL 0x3B5F
- 331B: FDBA       	CALL 0x3DBA
+ 331A: FB60       	CALL 0x3B60
+ 331B: FDCE       	CALL 0x3DCE
  331C: 2E07       	B0MOV A, 0x07
  331D: 1905       	OR 0x05, A
  331E: 2E08       	B0MOV A, 0x08
@@ -25410,7 +25410,7 @@ L374:
  3342: 3305       	B0MOV 0x83, #05h
  3343: 2D1F       	MOV A, #1fh
  3344: 324E       	B0MOV 0x82, #4Eh
- 3345: FBA6       	CALL 0x3BA6
+ 3345: FBA7       	CALL 0x3BA7
  3346: C18D       	CALL 0x018D
  3347: 7086       	B0BTS0 0x86.0
  3348: B353       	JMP 0x3353
@@ -25425,8 +25425,8 @@ L377:
  334E: 3305       	B0MOV 0x83, #05h
  334F: 3200       	B0MOV 0x82, #00h
  3350: 2D0A       	MOV A, #0ah
- 3351: FBA6       	CALL 0x3BA6
- 3352: FAA2       	CALL 0x3AA2
+ 3351: FBA7       	CALL 0x3BA7
+ 3352: FA9E       	CALL 0x3A9E
 L380:
                   	                  	        }
                   	                  	
@@ -25461,8 +25461,8 @@ L385:
  3363: 3401       	B0MOV 0x84, #01h
  3364: 3320       	B0MOV 0x83, #20h
  3365: 2D04       	MOV A, #04h
- 3366: FAF2       	CALL 0x3AF2
- 3367: FDB1       	CALL 0x3DB1
+ 3366: FAF3       	CALL 0x3AF3
+ 3367: FDC5       	CALL 0x3DC5
  3368: 2E05       	B0MOV A, 0x05
  3369: 3703       	B0MOV 0x87, #03h
  336A: 1F09       	MOV 0x09, A
@@ -25484,8 +25484,8 @@ L387:
  3374: 3401       	B0MOV 0x84, #01h
  3375: 331F       	B0MOV 0x83, #1Fh
  3376: 2D04       	MOV A, #04h
- 3377: FAF2       	CALL 0x3AF2
- 3378: FDB1       	CALL 0x3DB1
+ 3377: FAF3       	CALL 0x3AF3
+ 3378: FDC5       	CALL 0x3DC5
  3379: 2E05       	B0MOV A, 0x05
  337A: 3703       	B0MOV 0x87, #03h
  337B: 1F0D       	MOV 0x0D, A
@@ -25560,8 +25560,8 @@ L370:
  33A9: 3005       	B0MOV 0x80, #05h
  33AA: 2F84       	B0MOV Y, A
  33AB: 2D08       	MOV A, #08h
- 33AC: FB5F       	CALL 0x3B5F
- 33AD: FDBA       	CALL 0x3DBA
+ 33AC: FB60       	CALL 0x3B60
+ 33AD: FDCE       	CALL 0x3DCE
  33AE: 2E05       	B0MOV A, 0x05
  33AF: 370F       	B0MOV 0x87, #0Fh
  33B0: 1F03       	MOV 0x03, A
@@ -25616,8 +25616,8 @@ L410:
  33D2: 3005       	B0MOV 0x80, #05h
  33D3: 2F84       	B0MOV Y, A
  33D4: 2D08       	MOV A, #08h
- 33D5: FB5F       	CALL 0x3B5F
- 33D6: FDBA       	CALL 0x3DBA
+ 33D5: FB60       	CALL 0x3B60
+ 33D6: FDCE       	CALL 0x3DCE
  33D7: 2E05       	B0MOV A, 0x05
  33D8: 370F       	B0MOV 0x87, #0Fh
  33D9: 1F05       	MOV 0x05, A
@@ -25657,8 +25657,8 @@ L414:
  33F7: 3005       	B0MOV 0x80, #05h
  33F8: 2F84       	B0MOV Y, A
  33F9: 2D08       	MOV A, #08h
- 33FA: FB5F       	CALL 0x3B5F
- 33FB: FDBA       	CALL 0x3DBA
+ 33FA: FB60       	CALL 0x3B60
+ 33FB: FDCE       	CALL 0x3DCE
  33FC: 2E05       	B0MOV A, 0x05
  33FD: 370F       	B0MOV 0x87, #0Fh
  33FE: 1F07       	MOV 0x07, A
@@ -25728,8 +25728,8 @@ L431:
  342A: 3007       	B0MOV 0x80, #07h
  342B: 2F84       	B0MOV Y, A
  342C: 2D08       	MOV A, #08h
- 342D: FB5F       	CALL 0x3B5F
- 342E: FDBA       	CALL 0x3DBA
+ 342D: FB60       	CALL 0x3B60
+ 342E: FDCE       	CALL 0x3DCE
  342F: 2E07       	B0MOV A, 0x07
  3430: 1905       	OR 0x05, A
  3431: 2E08       	B0MOV A, 0x08
@@ -25795,8 +25795,8 @@ _Function_Disp_Code_code:
  344A: 3300       	B0MOV 0x83, #00h
  344B: 3200       	B0MOV 0x82, #00h
  344C: 2D64       	MOV A, #64h
- 344D: FBA6       	CALL 0x3BA6
- 344E: F988       	CALL 0x3988
+ 344D: FBA7       	CALL 0x3BA7
+ 344E: FAD2       	CALL 0x3AD2
 L443:
                   	                  	    //取十位
                   	                  	    num = num % 100;
@@ -25806,8 +25806,8 @@ L443:
  3452: 3300       	B0MOV 0x83, #00h
  3453: 3200       	B0MOV 0x82, #00h
  3454: 2D64       	MOV A, #64h
- 3455: FBA6       	CALL 0x3BA6
- 3456: F986       	CALL 0x3986
+ 3455: FBA7       	CALL 0x3BA7
+ 3456: FAD0       	CALL 0x3AD0
 L444:
                   	                  	    R_LCD2 = num / 10;
  3457: 3103       	B0MOV 0x81, #03h
@@ -25816,8 +25816,8 @@ L444:
  345A: 3300       	B0MOV 0x83, #00h
  345B: 3200       	B0MOV 0x82, #00h
  345C: 2D0A       	MOV A, #0ah
- 345D: FBA6       	CALL 0x3BA6
- 345E: F988       	CALL 0x3988
+ 345D: FBA7       	CALL 0x3BA7
+ 345E: FAD2       	CALL 0x3AD2
 L445:
                   	                  	    //取个位
                   	                  	    R_LCD3 = num % 10;
@@ -25827,8 +25827,8 @@ L445:
  3462: 3300       	B0MOV 0x83, #00h
  3463: 3200       	B0MOV 0x82, #00h
  3464: 2D0A       	MOV A, #0ah
- 3465: FBA6       	CALL 0x3BA6
- 3466: F986       	CALL 0x3986
+ 3465: FBA7       	CALL 0x3BA7
+ 3466: FAD0       	CALL 0x3AD0
 L446:
                   	                  	
                   	                  	    //对于程序编码888一定会显示的
@@ -25849,8 +25849,8 @@ L446:
  3474: 3005       	B0MOV 0x80, #05h
  3475: 2F84       	B0MOV Y, A
  3476: 2D08       	MOV A, #08h
- 3477: FB5F       	CALL 0x3B5F
- 3478: FDBA       	CALL 0x3DBA
+ 3477: FB60       	CALL 0x3B60
+ 3478: FDCE       	CALL 0x3DCE
  3479: 2E05       	B0MOV A, 0x05
  347A: 370F       	B0MOV 0x87, #0Fh
  347B: 1F03       	MOV 0x03, A
@@ -25890,8 +25890,8 @@ L448:
  3499: 3005       	B0MOV 0x80, #05h
  349A: 2F84       	B0MOV Y, A
  349B: 2D08       	MOV A, #08h
- 349C: FB5F       	CALL 0x3B5F
- 349D: FDBA       	CALL 0x3DBA
+ 349C: FB60       	CALL 0x3B60
+ 349D: FDCE       	CALL 0x3DCE
  349E: 2E05       	B0MOV A, 0x05
  349F: 370F       	B0MOV 0x87, #0Fh
  34A0: 1F05       	MOV 0x05, A
@@ -25931,8 +25931,8 @@ L450:
  34BE: 3005       	B0MOV 0x80, #05h
  34BF: 2F84       	B0MOV Y, A
  34C0: 2D08       	MOV A, #08h
- 34C1: FB5F       	CALL 0x3B5F
- 34C2: FDBA       	CALL 0x3DBA
+ 34C1: FB60       	CALL 0x3B60
+ 34C2: FDCE       	CALL 0x3DCE
  34C3: 2E05       	B0MOV A, 0x05
  34C4: 370F       	B0MOV 0x87, #0Fh
  34C5: 1F07       	MOV 0x07, A
@@ -25981,8 +25981,8 @@ _Function_Disp_Version_code:
  34DA: 3300       	B0MOV 0x83, #00h
  34DB: 3200       	B0MOV 0x82, #00h
  34DC: 2D0A       	MOV A, #0ah
- 34DD: FBA6       	CALL 0x3BA6
- 34DE: F988       	CALL 0x3988
+ 34DD: FBA7       	CALL 0x3BA7
+ 34DE: FAD2       	CALL 0x3AD2
 L458:
                   	                  	    //取个位
                   	                  	    R_LCD2 = num % 10;
@@ -25992,8 +25992,8 @@ L458:
  34E2: 3300       	B0MOV 0x83, #00h
  34E3: 3200       	B0MOV 0x82, #00h
  34E4: 2D0A       	MOV A, #0ah
- 34E5: FBA6       	CALL 0x3BA6
- 34E6: F986       	CALL 0x3986
+ 34E5: FBA7       	CALL 0x3BA7
+ 34E6: FAD0       	CALL 0x3AD0
 L459:
                   	                  	
                   	                  	    lcd9 = 0x05;
@@ -26022,8 +26022,8 @@ L461:
  34F9: 3005       	B0MOV 0x80, #05h
  34FA: 2F84       	B0MOV Y, A
  34FB: 2D08       	MOV A, #08h
- 34FC: FB5F       	CALL 0x3B5F
- 34FD: FDBA       	CALL 0x3DBA
+ 34FC: FB60       	CALL 0x3B60
+ 34FD: FDCE       	CALL 0x3DCE
  34FE: 2E05       	B0MOV A, 0x05
  34FF: 370F       	B0MOV 0x87, #0Fh
  3500: 1F0B       	MOV 0x0B, A
@@ -26063,8 +26063,8 @@ L463:
  351E: 3005       	B0MOV 0x80, #05h
  351F: 2F84       	B0MOV Y, A
  3520: 2D08       	MOV A, #08h
- 3521: FB5F       	CALL 0x3B5F
- 3522: FDBA       	CALL 0x3DBA
+ 3521: FB60       	CALL 0x3B60
+ 3522: FDCE       	CALL 0x3DCE
  3523: 2E05       	B0MOV A, 0x05
  3524: 370F       	B0MOV 0x87, #0Fh
  3525: 1F0D       	MOV 0x0D, A
@@ -26781,7 +26781,7 @@ L676:
  35E4: 1E00       	MOV A, 0x00
  35E5: 3401       	B0MOV 0x84, #01h
  35E6: 33E6       	B0MOV 0x83, #E6h
- 35E7: F98B       	CALL 0x398B
+ 35E7: FBB3       	CALL 0x3BB3
  35E8: 2F05       	B0MOV 0x05, A
  35E9: 2D00       	MOV A, #00h
  35EA: 2F06       	B0MOV 0x06, A
@@ -26794,7 +26794,7 @@ L677:
  35EF: 1E00       	MOV A, 0x00
  35F0: 3401       	B0MOV 0x84, #01h
  35F1: 33E6       	B0MOV 0x83, #E6h
- 35F2: F98B       	CALL 0x398B
+ 35F2: FBB3       	CALL 0x3BB3
  35F3: 370F       	B0MOV 0x87, #0Fh
  35F4: 1F08       	MOV 0x08, A
  35F5: 2E82       	B0MOV A, R
@@ -27345,7 +27345,7 @@ L822:
  36D0: 1E00       	MOV A, 0x00
  36D1: 3401       	B0MOV 0x84, #01h
  36D2: 33E6       	B0MOV 0x83, #E6h
- 36D3: F98B       	CALL 0x398B
+ 36D3: FBB3       	CALL 0x3BB3
  36D4: 2F05       	B0MOV 0x05, A
  36D5: 2D00       	MOV A, #00h
  36D6: 2F06       	B0MOV 0x06, A
@@ -27358,7 +27358,7 @@ L823:
  36DB: 1E00       	MOV A, 0x00
  36DC: 3401       	B0MOV 0x84, #01h
  36DD: 33E6       	B0MOV 0x83, #E6h
- 36DE: F98B       	CALL 0x398B
+ 36DE: FBB3       	CALL 0x3BB3
  36DF: 370F       	B0MOV 0x87, #0Fh
  36E0: 1F10       	MOV 0x10, A
  36E1: 2E82       	B0MOV A, R
@@ -27678,8 +27678,8 @@ _Function_Disp_Text_num_code:
  373C: 3300       	B0MOV 0x83, #00h
  373D: 3203       	B0MOV 0x82, #03h
  373E: 2DE8       	MOV A, #e8h
- 373F: FBA6       	CALL 0x3BA6
- 3740: F988       	CALL 0x3988
+ 373F: FBA7       	CALL 0x3BA7
+ 3740: FAD2       	CALL 0x3AD2
  3741: 2E05       	B0MOV A, 0x05
  3742: 1F4D       	MOV 0x4D, A
  3743: 2E06       	B0MOV A, 0x06
@@ -27690,7 +27690,7 @@ _Function_Disp_Text_num_code:
  3748: 1F52       	MOV 0x52, A
  3749: 3100       	B0MOV 0x81, #00h
  374A: 3005       	B0MOV 0x80, #05h
- 374B: F986       	CALL 0x3986
+ 374B: FAD0       	CALL 0x3AD0
  374C: 2E05       	B0MOV A, 0x05
  374D: 3703       	B0MOV 0x87, #03h
  374E: 1F02       	MOV 0x02, A
@@ -27702,8 +27702,8 @@ L909:
  3752: 3300       	B0MOV 0x83, #00h
  3753: 3200       	B0MOV 0x82, #00h
  3754: 2D64       	MOV A, #64h
- 3755: FBA6       	CALL 0x3BA6
- 3756: F988       	CALL 0x3988
+ 3755: FBA7       	CALL 0x3BA7
+ 3756: FAD2       	CALL 0x3AD2
  3757: 2E05       	B0MOV A, 0x05
  3758: 1F4D       	MOV 0x4D, A
  3759: 2E06       	B0MOV A, 0x06
@@ -27714,7 +27714,7 @@ L909:
  375E: 1F52       	MOV 0x52, A
  375F: 3100       	B0MOV 0x81, #00h
  3760: 3005       	B0MOV 0x80, #05h
- 3761: F986       	CALL 0x3986
+ 3761: FAD0       	CALL 0x3AD0
  3762: 2E05       	B0MOV A, 0x05
  3763: 3703       	B0MOV 0x87, #03h
  3764: 1F03       	MOV 0x03, A
@@ -27726,8 +27726,8 @@ L910:
  3768: 3300       	B0MOV 0x83, #00h
  3769: 3200       	B0MOV 0x82, #00h
  376A: 2D0A       	MOV A, #0ah
- 376B: FBA6       	CALL 0x3BA6
- 376C: F988       	CALL 0x3988
+ 376B: FBA7       	CALL 0x3BA7
+ 376C: FAD2       	CALL 0x3AD2
  376D: 2E05       	B0MOV A, 0x05
  376E: 1F4D       	MOV 0x4D, A
  376F: 2E06       	B0MOV A, 0x06
@@ -27738,7 +27738,7 @@ L910:
  3774: 1F52       	MOV 0x52, A
  3775: 3100       	B0MOV 0x81, #00h
  3776: 3005       	B0MOV 0x80, #05h
- 3777: F986       	CALL 0x3986
+ 3777: FAD0       	CALL 0x3AD0
  3778: 2E05       	B0MOV A, 0x05
  3779: 3703       	B0MOV 0x87, #03h
  377A: 1F04       	MOV 0x04, A
@@ -27750,8 +27750,8 @@ L911:
  377E: 3300       	B0MOV 0x83, #00h
  377F: 3200       	B0MOV 0x82, #00h
  3780: 2D0A       	MOV A, #0ah
- 3781: FBA6       	CALL 0x3BA6
- 3782: F986       	CALL 0x3986
+ 3781: FBA7       	CALL 0x3BA7
+ 3782: FAD0       	CALL 0x3AD0
  3783: 2E05       	B0MOV A, 0x05
  3784: 3703       	B0MOV 0x87, #03h
  3785: 1F05       	MOV 0x05, A
@@ -27762,7 +27762,7 @@ L912:
  3786: 1E02       	MOV A, 0x02
  3787: 3401       	B0MOV 0x84, #01h
  3788: 33E6       	B0MOV 0x83, #E6h
- 3789: F98B       	CALL 0x398B
+ 3789: FBB3       	CALL 0x3BB3
  378A: 2F05       	B0MOV 0x05, A
  378B: 2D00       	MOV A, #00h
  378C: 2F06       	B0MOV 0x06, A
@@ -27775,7 +27775,7 @@ L913:
  3791: 1E02       	MOV A, 0x02
  3792: 3401       	B0MOV 0x84, #01h
  3793: 33E6       	B0MOV 0x83, #E6h
- 3794: F98B       	CALL 0x398B
+ 3794: FBB3       	CALL 0x3BB3
  3795: 370F       	B0MOV 0x87, #0Fh
  3796: 1F0A       	MOV 0x0A, A
  3797: 2E82       	B0MOV A, R
@@ -27786,7 +27786,7 @@ L914:
  379A: 1E03       	MOV A, 0x03
  379B: 3401       	B0MOV 0x84, #01h
  379C: 33E6       	B0MOV 0x83, #E6h
- 379D: F98B       	CALL 0x398B
+ 379D: FBB3       	CALL 0x3BB3
  379E: 2F05       	B0MOV 0x05, A
  379F: 2D00       	MOV A, #00h
  37A0: 2F06       	B0MOV 0x06, A
@@ -27799,7 +27799,7 @@ L915:
  37A5: 1E03       	MOV A, 0x03
  37A6: 3401       	B0MOV 0x84, #01h
  37A7: 33E6       	B0MOV 0x83, #E6h
- 37A8: F98B       	CALL 0x398B
+ 37A8: FBB3       	CALL 0x3BB3
  37A9: 370F       	B0MOV 0x87, #0Fh
  37AA: 1F0C       	MOV 0x0C, A
  37AB: 2E82       	B0MOV A, R
@@ -27810,7 +27810,7 @@ L916:
  37AE: 1E04       	MOV A, 0x04
  37AF: 3401       	B0MOV 0x84, #01h
  37B0: 33E6       	B0MOV 0x83, #E6h
- 37B1: F98B       	CALL 0x398B
+ 37B1: FBB3       	CALL 0x3BB3
  37B2: 2F05       	B0MOV 0x05, A
  37B3: 2D00       	MOV A, #00h
  37B4: 2F06       	B0MOV 0x06, A
@@ -27823,7 +27823,7 @@ L917:
  37B9: 1E04       	MOV A, 0x04
  37BA: 3401       	B0MOV 0x84, #01h
  37BB: 33E6       	B0MOV 0x83, #E6h
- 37BC: F98B       	CALL 0x398B
+ 37BC: FBB3       	CALL 0x3BB3
  37BD: 370F       	B0MOV 0x87, #0Fh
  37BE: 1F0E       	MOV 0x0E, A
  37BF: 2E82       	B0MOV A, R
@@ -27834,7 +27834,7 @@ L918:
  37C2: 1E05       	MOV A, 0x05
  37C3: 3401       	B0MOV 0x84, #01h
  37C4: 33E6       	B0MOV 0x83, #E6h
- 37C5: F98B       	CALL 0x398B
+ 37C5: FBB3       	CALL 0x3BB3
  37C6: 2F05       	B0MOV 0x05, A
  37C7: 2D00       	MOV A, #00h
  37C8: 2F06       	B0MOV 0x06, A
@@ -27847,7 +27847,7 @@ L919:
  37CD: 1E05       	MOV A, 0x05
  37CE: 3401       	B0MOV 0x84, #01h
  37CF: 33E6       	B0MOV 0x83, #E6h
- 37D0: F98B       	CALL 0x398B
+ 37D0: FBB3       	CALL 0x3BB3
  37D1: 370F       	B0MOV 0x87, #0Fh
  37D2: 1F10       	MOV 0x10, A
  37D3: 2E82       	B0MOV A, R
@@ -27970,7 +27970,7 @@ L940:
  380B: 1F4D       	MOV 0x4D, A
  380C: 3101       	B0MOV 0x81, #01h
  380D: 30E3       	B0MOV 0x80, #E3h
- 380E: F981       	CALL 0x3981
+ 380E: F995       	CALL 0x3995
 L941:
                   	                  	
                   	                  	}
@@ -28004,7 +28004,7 @@ __ANDLong@RTL:
  3817: 294D       	AND 0x4D, A
  3818: 2E52       	B0MOV A, 0x52
  3819: 294E       	AND 0x4E, A
- 381A: FBAB       	CALL 0x3BAB
+ 381A: FBAC       	CALL 0x3BAC
  381B: 0E00       	RET
 _Function_Param_Init_code:
                   	                  	/**************************************************************************
@@ -28084,8 +28084,8 @@ L40:
  3839: 3401       	B0MOV 0x84, #01h
  383A: 33A3       	B0MOV 0x83, #A3h
  383B: 2D08       	MOV A, #08h
- 383C: FB5F       	CALL 0x3B5F
- 383D: FDA6       	CALL 0x3DA6
+ 383C: FB60       	CALL 0x3B60
+ 383D: FDBA       	CALL 0x3DBA
  383E: 2E07       	B0MOV A, 0x07
  383F: 0305       	B0ADD 0x05, A
  3840: 2E08       	B0MOV A, 0x08
@@ -28099,8 +28099,8 @@ L41:
  3846: 3401       	B0MOV 0x84, #01h
  3847: 33A3       	B0MOV 0x83, #A3h
  3848: 2D08       	MOV A, #08h
- 3849: FB5F       	CALL 0x3B5F
- 384A: FDA6       	CALL 0x3DA6
+ 3849: FB60       	CALL 0x3B60
+ 384A: FDBA       	CALL 0x3DBA
  384B: 2E05       	B0MOV A, 0x05
  384C: 3703       	B0MOV 0x87, #03h
  384D: 1F02       	MOV 0x02, A
@@ -28159,8 +28159,8 @@ L46:
  3876: 3401       	B0MOV 0x84, #01h
  3877: 33A5       	B0MOV 0x83, #A5h
  3878: 2D08       	MOV A, #08h
- 3879: FB5F       	CALL 0x3B5F
- 387A: FDA6       	CALL 0x3DA6
+ 3879: FB60       	CALL 0x3B60
+ 387A: FDBA       	CALL 0x3DBA
  387B: 2E07       	B0MOV A, 0x07
  387C: 0305       	B0ADD 0x05, A
  387D: 2E08       	B0MOV A, 0x08
@@ -28174,8 +28174,8 @@ L47:
  3883: 3401       	B0MOV 0x84, #01h
  3884: 33A5       	B0MOV 0x83, #A5h
  3885: 2D08       	MOV A, #08h
- 3886: FB5F       	CALL 0x3B5F
- 3887: FDA6       	CALL 0x3DA6
+ 3886: FB60       	CALL 0x3B60
+ 3887: FDBA       	CALL 0x3DBA
  3888: 2E05       	B0MOV A, 0x05
  3889: 3703       	B0MOV 0x87, #03h
  388A: 1F02       	MOV 0x02, A
@@ -28336,12 +28336,9 @@ L62:
                   	                  		//I2C_Byte_W(I2C_Add_PcStatus, 0x00);		//耳套状态：080H：有耳套；00H：无耳套（仅ETA需要）
                   	                  		//Delay1ms(5);
                   	                  	
-                  	                  		//I2C_Byte_W(I2C_Add_EarMem, 0x00);		//存耳温记忆总记录数
-                  	                  		//Delay1ms(5);
-                  	                  	
-                  	                  		I2C_Byte_W(I2C_Add_ForeMem, 0x00);		//存额温记忆总记录数
+                  	                  		I2C_Byte_W(I2C_Add_EarMem, 0x00);		//存耳温记忆总记录数
  38F6: 2B02       	CLR 0x02
- 38F7: 2D19       	MOV A, #19h
+ 38F7: 2D18       	MOV A, #18h
  38F8: 1F01       	MOV 0x01, A
  38F9: 2DA0       	MOV A, #a0h
  38FA: 1F00       	MOV 0x00, A
@@ -28354,9 +28351,9 @@ L63:
  38FF: C4BA       	CALL 0x04BA
 L64:
                   	                  	
-                  	                  		I2C_Byte_W(I2C_Add_ObjMem, 0x00);		//存物温记忆总记录数
+                  	                  		I2C_Byte_W(I2C_Add_ForeMem, 0x00);		//存额温记忆总记录数
  3900: 2B02       	CLR 0x02
- 3901: 2D1A       	MOV A, #1ah
+ 3901: 2D19       	MOV A, #19h
  3902: 1F01       	MOV 0x01, A
  3903: 2DA0       	MOV A, #a0h
  3904: 1F00       	MOV 0x00, A
@@ -28369,12 +28366,9 @@ L65:
  3909: C4BA       	CALL 0x04BA
 L66:
                   	                  	
-                  	                  		//I2C_Byte_W(I2C_Add_EarMem + I2C_Add_Offset, 0x00);	//存耳温记忆记录号
-                  	                  		//Delay1ms(5);
-                  	                  	
-                  	                  		I2C_Byte_W(I2C_Add_ForeMem + I2C_Add_Offset, 0x00);	//存额温记忆记录号
+                  	                  		I2C_Byte_W(I2C_Add_ObjMem, 0x00);		//存物温记忆总记录数
  390A: 2B02       	CLR 0x02
- 390B: 2D1C       	MOV A, #1ch
+ 390B: 2D1A       	MOV A, #1ah
  390C: 1F01       	MOV 0x01, A
  390D: 2DA0       	MOV A, #a0h
  390E: 1F00       	MOV 0x00, A
@@ -28387,9 +28381,9 @@ L67:
  3913: C4BA       	CALL 0x04BA
 L68:
                   	                  	
-                  	                  		I2C_Byte_W(I2C_Add_ObjMem + I2C_Add_Offset, 0x00);	//存物温记忆记录号
+                  	                  		I2C_Byte_W(I2C_Add_EarMem + I2C_Add_Offset, 0x00);	//存耳温记忆记录号
  3914: 2B02       	CLR 0x02
- 3915: 2D1D       	MOV A, #1dh
+ 3915: 2D1B       	MOV A, #1bh
  3916: 1F01       	MOV 0x01, A
  3917: 2DA0       	MOV A, #a0h
  3918: 1F00       	MOV 0x00, A
@@ -28402,166 +28396,166 @@ L69:
  391D: C4BA       	CALL 0x04BA
 L70:
                   	                  	
-                  	                  		I2C_Byte_W(I2C_Add_CheckSum, g_CheckSum);		//存校验和(校验和一定识别码之前写入)
- 391E: 3700       	B0MOV 0x87, #00h
- 391F: 1E60       	MOV A, 0x60
- 3920: 3703       	B0MOV 0x87, #03h
- 3921: 1F02       	MOV 0x02, A
- 3922: 2D1E       	MOV A, #1eh
- 3923: 1F01       	MOV 0x01, A
- 3924: 2DA0       	MOV A, #a0h
- 3925: 1F00       	MOV 0x00, A
- 3926: C50C       	CALL 0x050C
+                  	                  		I2C_Byte_W(I2C_Add_ForeMem + I2C_Add_Offset, 0x00);	//存额温记忆记录号
+ 391E: 2B02       	CLR 0x02
+ 391F: 2D1C       	MOV A, #1ch
+ 3920: 1F01       	MOV 0x01, A
+ 3921: 2DA0       	MOV A, #a0h
+ 3922: 1F00       	MOV 0x00, A
+ 3923: C50C       	CALL 0x050C
 L71:
                   	                  		Delay1ms(5);
- 3927: 2D05       	MOV A, #05h
- 3928: 3703       	B0MOV 0x87, #03h
- 3929: 1F00       	MOV 0x00, A
- 392A: C4BA       	CALL 0x04BA
+ 3924: 2D05       	MOV A, #05h
+ 3925: 3703       	B0MOV 0x87, #03h
+ 3926: 1F00       	MOV 0x00, A
+ 3927: C4BA       	CALL 0x04BA
 L72:
                   	                  	
-                  	                  		I2C_Byte_W(I2C_Add_IdentifyCode, IdentifyCode);		//识别码
- 392B: 2D37       	MOV A, #37h
- 392C: 1F02       	MOV 0x02, A
- 392D: 2D1F       	MOV A, #1fh
- 392E: 1F01       	MOV 0x01, A
- 392F: 2DA0       	MOV A, #a0h
- 3930: 1F00       	MOV 0x00, A
- 3931: C50C       	CALL 0x050C
+                  	                  		I2C_Byte_W(I2C_Add_ObjMem + I2C_Add_Offset, 0x00);	//存物温记忆记录号
+ 3928: 2B02       	CLR 0x02
+ 3929: 2D1D       	MOV A, #1dh
+ 392A: 1F01       	MOV 0x01, A
+ 392B: 2DA0       	MOV A, #a0h
+ 392C: 1F00       	MOV 0x00, A
+ 392D: C50C       	CALL 0x050C
 L73:
                   	                  		Delay1ms(5);
- 3932: 2D05       	MOV A, #05h
- 3933: 3703       	B0MOV 0x87, #03h
- 3934: 1F00       	MOV 0x00, A
- 3935: C4BA       	CALL 0x04BA
+ 392E: 2D05       	MOV A, #05h
+ 392F: 3703       	B0MOV 0x87, #03h
+ 3930: 1F00       	MOV 0x00, A
+ 3931: C4BA       	CALL 0x04BA
 L74:
                   	                  	
-                  	                  		I2C_Disable();
- 3936: C4F7       	CALL 0x04F7
+                  	                  		I2C_Byte_W(I2C_Add_CheckSum, g_CheckSum);		//存校验和(校验和一定识别码之前写入)
+ 3932: 3700       	B0MOV 0x87, #00h
+ 3933: 1E60       	MOV A, 0x60
+ 3934: 3703       	B0MOV 0x87, #03h
+ 3935: 1F02       	MOV 0x02, A
+ 3936: 2D1E       	MOV A, #1eh
+ 3937: 1F01       	MOV 0x01, A
+ 3938: 2DA0       	MOV A, #a0h
+ 3939: 1F00       	MOV 0x00, A
+ 393A: C50C       	CALL 0x050C
 L75:
+                  	                  		Delay1ms(5);
+ 393B: 2D05       	MOV A, #05h
+ 393C: 3703       	B0MOV 0x87, #03h
+ 393D: 1F00       	MOV 0x00, A
+ 393E: C4BA       	CALL 0x04BA
+L76:
+                  	                  	
+                  	                  		I2C_Byte_W(I2C_Add_IdentifyCode, IdentifyCode);		//识别码
+ 393F: 2D37       	MOV A, #37h
+ 3940: 1F02       	MOV 0x02, A
+ 3941: 2D1F       	MOV A, #1fh
+ 3942: 1F01       	MOV 0x01, A
+ 3943: 2DA0       	MOV A, #a0h
+ 3944: 1F00       	MOV 0x00, A
+ 3945: C50C       	CALL 0x050C
+L77:
+                  	                  		Delay1ms(5);
+ 3946: 2D05       	MOV A, #05h
+ 3947: 3703       	B0MOV 0x87, #03h
+ 3948: 1F00       	MOV 0x00, A
+ 3949: C4BA       	CALL 0x04BA
+L78:
+                  	                  	
+                  	                  		I2C_Disable();
+ 394A: C4F7       	CALL 0x04F7
+L79:
                   	                  	}
- 3937: 0E00       	RET
+ 394B: 0E00       	RET
 __DivDLong@RTL:
- 3938: 6857       	B0BSET 0x57.0
- 3939: B93B       	JMP 0x393B
+ 394C: 6857       	B0BSET 0x57.0
+ 394D: B94F       	JMP 0x394F
 __DivDLong2Ram:
- 393A: 6057       	B0BCLR 0x57.0
+ 394E: 6057       	B0BCLR 0x57.0
 @@DivDLongKernel:
- 393B: 3700       	B0MOV 0x87, #00h
- 393C: 2B00       	CLR 0x00
- 393D: 7F50       	B0BTS1 0x50.7
- 393E: B94D       	JMP 0x394D
- 393F: 2D05       	MOV A, #05h
- 3940: 2F00       	B0MOV 0x00, A
- 3941: 2D00       	MOV A, #00h
- 3942: 224D       	SUB A, 0x4D
- 3943: 2F4D       	B0MOV 0x4D, A
- 3944: 2D00       	MOV A, #00h
- 3945: 204E       	SBC A, 0x4E
- 3946: 2F4E       	B0MOV 0x4E, A
- 3947: 2D00       	MOV A, #00h
- 3948: 204F       	SBC A, 0x4F
- 3949: 2F4F       	B0MOV 0x4F, A
- 394A: 2D00       	MOV A, #00h
- 394B: 2050       	SBC A, 0x50
- 394C: 2F50       	B0MOV 0x50, A
+ 394F: 3700       	B0MOV 0x87, #00h
+ 3950: 2B00       	CLR 0x00
+ 3951: 7F50       	B0BTS1 0x50.7
+ 3952: B961       	JMP 0x3961
+ 3953: 2D05       	MOV A, #05h
+ 3954: 2F00       	B0MOV 0x00, A
+ 3955: 2D00       	MOV A, #00h
+ 3956: 224D       	SUB A, 0x4D
+ 3957: 2F4D       	B0MOV 0x4D, A
+ 3958: 2D00       	MOV A, #00h
+ 3959: 204E       	SBC A, 0x4E
+ 395A: 2F4E       	B0MOV 0x4E, A
+ 395B: 2D00       	MOV A, #00h
+ 395C: 204F       	SBC A, 0x4F
+ 395D: 2F4F       	B0MOV 0x4F, A
+ 395E: 2D00       	MOV A, #00h
+ 395F: 2050       	SBC A, 0x50
+ 3960: 2F50       	B0MOV 0x50, A
 @@check_divisor:
- 394D: 7F54       	B0BTS1 0x54.7
- 394E: B95D       	JMP 0x395D
- 394F: 2D06       	MOV A, #06h
- 3950: 1C00       	XOR 0x00, A
- 3951: 2D00       	MOV A, #00h
- 3952: 2251       	SUB A, 0x51
- 3953: 2F51       	B0MOV 0x51, A
- 3954: 2D00       	MOV A, #00h
- 3955: 2052       	SBC A, 0x52
- 3956: 2F52       	B0MOV 0x52, A
- 3957: 2D00       	MOV A, #00h
- 3958: 2053       	SBC A, 0x53
- 3959: 2F53       	B0MOV 0x53, A
- 395A: 2D00       	MOV A, #00h
- 395B: 2054       	SBC A, 0x54
- 395C: 2F54       	B0MOV 0x54, A
+ 3961: 7F54       	B0BTS1 0x54.7
+ 3962: B971       	JMP 0x3971
+ 3963: 2D06       	MOV A, #06h
+ 3964: 1C00       	XOR 0x00, A
+ 3965: 2D00       	MOV A, #00h
+ 3966: 2251       	SUB A, 0x51
+ 3967: 2F51       	B0MOV 0x51, A
+ 3968: 2D00       	MOV A, #00h
+ 3969: 2052       	SBC A, 0x52
+ 396A: 2F52       	B0MOV 0x52, A
+ 396B: 2D00       	MOV A, #00h
+ 396C: 2053       	SBC A, 0x53
+ 396D: 2F53       	B0MOV 0x53, A
+ 396E: 2D00       	MOV A, #00h
+ 396F: 2054       	SBC A, 0x54
+ 3970: 2F54       	B0MOV 0x54, A
 @@div_start:
- 395D: FE2E       	CALL 0x3E2E
- 395E: 7857       	B0BTS1 0x57.0
- 395F: B96F       	JMP 0x396F
- 3960: 7800       	B0BTS1 0x00.0
- 3961: B96E       	JMP 0x396E
- 3962: 2D00       	MOV A, #00h
- 3963: 22E8       	SUB A, 0xE8
- 3964: 2FE8       	B0MOV @HL, A
- 3965: 2D03       	MOV A, #03h
- 3966: 2F00       	B0MOV 0x00, A
+ 3971: FE42       	CALL 0x3E42
+ 3972: 7857       	B0BTS1 0x57.0
+ 3973: B983       	JMP 0x3983
+ 3974: 7800       	B0BTS1 0x00.0
+ 3975: B982       	JMP 0x3982
+ 3976: 2D00       	MOV A, #00h
+ 3977: 22E8       	SUB A, 0xE8
+ 3978: 2FE8       	B0MOV @HL, A
+ 3979: 2D03       	MOV A, #03h
+ 397A: 2F00       	B0MOV 0x00, A
 @StoreModResult:
- 3967: 1680       	INCMS 0x80
- 3968: 0000       	NOP
- 3969: 2D00       	MOV A, #00h
- 396A: 20E8       	SBC A, 0xE8
- 396B: 2FE8       	B0MOV @HL, A
- 396C: 2600       	DECMS 0x00
- 396D: B967       	JMP 0x3967
+ 397B: 1680       	INCMS 0x80
+ 397C: 0000       	NOP
+ 397D: 2D00       	MOV A, #00h
+ 397E: 20E8       	SBC A, 0xE8
+ 397F: 2FE8       	B0MOV @HL, A
+ 3980: 2600       	DECMS 0x00
+ 3981: B97B       	JMP 0x397B
 @@Ret0:
- 396E: B980       	JMP 0x3980
+ 3982: B994       	JMP 0x3994
 @@doQuotient:
- 396F: 7A00       	B0BTS1 0x00.2
- 3970: B980       	JMP 0x3980
- 3971: 2E80       	B0MOV A, L
- 3972: 2403       	SUB A, #03h
- 3973: 2F80       	B0MOV L, A
- 3974: 2D00       	MOV A, #00h
- 3975: 22E8       	SUB A, 0xE8
- 3976: 2FE8       	B0MOV @HL, A
- 3977: 2D03       	MOV A, #03h
- 3978: 2F00       	B0MOV 0x00, A
+ 3983: 7A00       	B0BTS1 0x00.2
+ 3984: B994       	JMP 0x3994
+ 3985: 2E80       	B0MOV A, L
+ 3986: 2403       	SUB A, #03h
+ 3987: 2F80       	B0MOV L, A
+ 3988: 2D00       	MOV A, #00h
+ 3989: 22E8       	SUB A, 0xE8
+ 398A: 2FE8       	B0MOV @HL, A
+ 398B: 2D03       	MOV A, #03h
+ 398C: 2F00       	B0MOV 0x00, A
 @StoreDivResult:
- 3979: 2D00       	MOV A, #00h
- 397A: 1680       	INCMS 0x80
- 397B: 0000       	NOP
- 397C: 20E8       	SBC A, 0xE8
- 397D: 2FE8       	B0MOV @HL, A
- 397E: 2600       	DECMS 0x00
- 397F: B979       	JMP 0x3979
+ 398D: 2D00       	MOV A, #00h
+ 398E: 1680       	INCMS 0x80
+ 398F: 0000       	NOP
+ 3990: 20E8       	SBC A, 0xE8
+ 3991: 2FE8       	B0MOV @HL, A
+ 3992: 2600       	DECMS 0x00
+ 3993: B98D       	JMP 0x398D
 @@Ret1:
- 3980: 0E00       	RET
-__DivUInt@RTL:
- 3981: 6857       	B0BSET 0x57.0
- 3982: B984       	JMP 0x3984
-__DivUInt2Ram:
- 3983: 6057       	B0BCLR 0x57.0
-@ModDivLongParaArgArg:
- 3984: FE9F       	CALL 0x3E9F
- 3985: 0E00       	RET
-__DivULong@RTL:
- 3986: 6857       	B0BSET 0x57.0
- 3987: B989       	JMP 0x3989
-__DivULong2Ram:
- 3988: 6057       	B0BCLR 0x57.0
-@ModDivLongParaArgArg:
- 3989: FEC2       	CALL 0x3EC2
- 398A: 0E00       	RET
-__GetRamToReg@RTL:
- 398B: 0383       	B0ADD Z, A
- 398C: 0383       	B0ADD Z, A
- 398D: 2D01       	MOV A, #01h
- 398E: 0383       	B0ADD Z, A
- 398F: 2EE7       	B0MOV A, @YZ
- 3990: 2F82       	B0MOV R, A
- 3991: 2DFF       	MOV A, #ffh
-__Get1ByteRamToReg:
- 3992: 0383       	B0ADD Z, A
- 3993: 2EE7       	B0MOV A, @YZ
  3994: 0E00       	RET
-__Mov2ByteRamToReg@RTL:
- 3995: 3700       	B0MOV 0x87, #00h
- 3996: 2EE7       	B0MOV A, @YZ
- 3997: 2F00       	B0MOV 0x00, A
- 3998: 1683       	INCMS 0x83
- 3999: 0000       	NOP
- 399A: 2EE7       	B0MOV A, @YZ
- 399B: 2F82       	B0MOV R, A
- 399C: 2E00       	B0MOV A, 0x00
- 399D: 0E00       	RET
+__DivUInt@RTL:
+ 3995: 6857       	B0BSET 0x57.0
+ 3996: B998       	JMP 0x3998
+__DivUInt2Ram:
+ 3997: 6057       	B0BCLR 0x57.0
+@ModDivLongParaArgArg:
+ 3998: FEB3       	CALL 0x3EB3
+ 3999: 0E00       	RET
 _Function_Param_Check_code:
                   	                  	
                   	                  	/**************************************************************************
@@ -28576,335 +28570,335 @@ _Function_Param_Check_code:
                   	                  	void Param_Check(void)
                   	                  	{
                   	                  		I2C_masterInit();
- 399E: C4EE       	CALL 0x04EE
-L98:
+ 399A: C4EE       	CALL 0x04EE
+L102:
                   	                  		g_CheckSum = 0x00;
- 399F: 3700       	B0MOV 0x87, #00h
- 39A0: 2B60       	CLR 0x60
-L99:
+ 399B: 3700       	B0MOV 0x87, #00h
+ 399C: 2B60       	CLR 0x60
+L103:
                   	                  	
                   	                  	    g_Cali25TP = I2C_Random_R(I2C_Add_Cali25TP);
- 39A1: 3703       	B0MOV 0x87, #03h
- 39A2: 2B01       	CLR 0x01
- 39A3: 2DA0       	MOV A, #a0h
- 39A4: 1F00       	MOV 0x00, A
- 39A5: C529       	CALL 0x0529
- 39A6: 1F38       	MOV 0x38, A
- 39A7: 2B39       	CLR 0x39
-L100:
+ 399D: 3703       	B0MOV 0x87, #03h
+ 399E: 2B01       	CLR 0x01
+ 399F: 2DA0       	MOV A, #a0h
+ 39A0: 1F00       	MOV 0x00, A
+ 39A1: C529       	CALL 0x0529
+ 39A2: 1F38       	MOV 0x38, A
+ 39A3: 2B39       	CLR 0x39
+L104:
                   	                  	    g_CheckSum += g_Cali25TP;
- 39A8: 1E60       	MOV A, 0x60
- 39A9: 2F05       	B0MOV 0x05, A
- 39AA: 2B06       	CLR 0x06
- 39AB: 1E38       	MOV A, 0x38
- 39AC: 0305       	B0ADD 0x05, A
- 39AD: 1E39       	MOV A, 0x39
- 39AE: 1106       	ADC 0x06, A
- 39AF: 2E05       	B0MOV A, 0x05
- 39B0: 1F60       	MOV 0x60, A
-L101:
+ 39A4: 1E60       	MOV A, 0x60
+ 39A5: 2F05       	B0MOV 0x05, A
+ 39A6: 2B06       	CLR 0x06
+ 39A7: 1E38       	MOV A, 0x38
+ 39A8: 0305       	B0ADD 0x05, A
+ 39A9: 1E39       	MOV A, 0x39
+ 39AA: 1106       	ADC 0x06, A
+ 39AB: 2E05       	B0MOV A, 0x05
+ 39AC: 1F60       	MOV 0x60, A
+L105:
                   	                  		Delay1ms(5);
- 39B1: 2D05       	MOV A, #05h
- 39B2: 3703       	B0MOV 0x87, #03h
- 39B3: 1F00       	MOV 0x00, A
- 39B4: C4BA       	CALL 0x04BA
-L102:
+ 39AD: 2D05       	MOV A, #05h
+ 39AE: 3703       	B0MOV 0x87, #03h
+ 39AF: 1F00       	MOV 0x00, A
+ 39B0: C4BA       	CALL 0x04BA
+L106:
                   	                  	
                   	                  		g_Cali25TP = (g_Cali25TP << 8) | I2C_Random_R(I2C_Add_Cali25TP+1);
- 39B5: 2D01       	MOV A, #01h
- 39B6: 1F01       	MOV 0x01, A
- 39B7: 2DA0       	MOV A, #a0h
- 39B8: 1F00       	MOV 0x00, A
- 39B9: C529       	CALL 0x0529
- 39BA: 2F05       	B0MOV 0x05, A
- 39BB: 1E38       	MOV A, 0x38
- 39BC: 2F08       	B0MOV 0x08, A
- 39BD: 2D00       	MOV A, #00h
- 39BE: 2B06       	CLR 0x06
- 39BF: 1805       	OR A, 0x05
- 39C0: 1F38       	MOV 0x38, A
- 39C1: 2E08       	B0MOV A, 0x08
- 39C2: 1806       	OR A, 0x06
- 39C3: 1F39       	MOV 0x39, A
-L103:
+ 39B1: 2D01       	MOV A, #01h
+ 39B2: 1F01       	MOV 0x01, A
+ 39B3: 2DA0       	MOV A, #a0h
+ 39B4: 1F00       	MOV 0x00, A
+ 39B5: C529       	CALL 0x0529
+ 39B6: 2F05       	B0MOV 0x05, A
+ 39B7: 1E38       	MOV A, 0x38
+ 39B8: 2F08       	B0MOV 0x08, A
+ 39B9: 2D00       	MOV A, #00h
+ 39BA: 2B06       	CLR 0x06
+ 39BB: 1805       	OR A, 0x05
+ 39BC: 1F38       	MOV 0x38, A
+ 39BD: 2E08       	B0MOV A, 0x08
+ 39BE: 1806       	OR A, 0x06
+ 39BF: 1F39       	MOV 0x39, A
+L107:
                   	                  	    g_CheckSum += g_Cali25TP;
- 39C4: 1E60       	MOV A, 0x60
- 39C5: 2F05       	B0MOV 0x05, A
- 39C6: 2B06       	CLR 0x06
- 39C7: 1E38       	MOV A, 0x38
- 39C8: 0305       	B0ADD 0x05, A
- 39C9: 1E39       	MOV A, 0x39
- 39CA: 1106       	ADC 0x06, A
- 39CB: 2E05       	B0MOV A, 0x05
- 39CC: 1F60       	MOV 0x60, A
-L104:
+ 39C0: 1E60       	MOV A, 0x60
+ 39C1: 2F05       	B0MOV 0x05, A
+ 39C2: 2B06       	CLR 0x06
+ 39C3: 1E38       	MOV A, 0x38
+ 39C4: 0305       	B0ADD 0x05, A
+ 39C5: 1E39       	MOV A, 0x39
+ 39C6: 1106       	ADC 0x06, A
+ 39C7: 2E05       	B0MOV A, 0x05
+ 39C8: 1F60       	MOV 0x60, A
+L108:
                   	                  		Delay1ms(5);
- 39CD: 2D05       	MOV A, #05h
- 39CE: 3703       	B0MOV 0x87, #03h
- 39CF: 1F00       	MOV 0x00, A
- 39D0: C4BA       	CALL 0x04BA
-L105:
+ 39C9: 2D05       	MOV A, #05h
+ 39CA: 3703       	B0MOV 0x87, #03h
+ 39CB: 1F00       	MOV 0x00, A
+ 39CC: C4BA       	CALL 0x04BA
+L109:
                   	                  	
                   	                  	    g_Cali37Data = I2C_Random_R(I2C_Add_Cali37TP);
- 39D1: 2D02       	MOV A, #02h
- 39D2: 1F01       	MOV 0x01, A
- 39D3: 2DA0       	MOV A, #a0h
- 39D4: 1F00       	MOV 0x00, A
- 39D5: C529       	CALL 0x0529
- 39D6: 1F36       	MOV 0x36, A
- 39D7: 2B37       	CLR 0x37
-L106:
+ 39CD: 2D02       	MOV A, #02h
+ 39CE: 1F01       	MOV 0x01, A
+ 39CF: 2DA0       	MOV A, #a0h
+ 39D0: 1F00       	MOV 0x00, A
+ 39D1: C529       	CALL 0x0529
+ 39D2: 1F36       	MOV 0x36, A
+ 39D3: 2B37       	CLR 0x37
+L110:
                   	                  	    g_CheckSum += g_Cali37Data;
- 39D8: 1E60       	MOV A, 0x60
- 39D9: 2F05       	B0MOV 0x05, A
- 39DA: 2B06       	CLR 0x06
- 39DB: 1E36       	MOV A, 0x36
- 39DC: 0305       	B0ADD 0x05, A
- 39DD: 1E37       	MOV A, 0x37
- 39DE: 1106       	ADC 0x06, A
- 39DF: 2E05       	B0MOV A, 0x05
- 39E0: 1F60       	MOV 0x60, A
-L107:
+ 39D4: 1E60       	MOV A, 0x60
+ 39D5: 2F05       	B0MOV 0x05, A
+ 39D6: 2B06       	CLR 0x06
+ 39D7: 1E36       	MOV A, 0x36
+ 39D8: 0305       	B0ADD 0x05, A
+ 39D9: 1E37       	MOV A, 0x37
+ 39DA: 1106       	ADC 0x06, A
+ 39DB: 2E05       	B0MOV A, 0x05
+ 39DC: 1F60       	MOV 0x60, A
+L111:
                   	                  		Delay1ms(5);
- 39E1: 2D05       	MOV A, #05h
- 39E2: 3703       	B0MOV 0x87, #03h
- 39E3: 1F00       	MOV 0x00, A
- 39E4: C4BA       	CALL 0x04BA
-L108:
+ 39DD: 2D05       	MOV A, #05h
+ 39DE: 3703       	B0MOV 0x87, #03h
+ 39DF: 1F00       	MOV 0x00, A
+ 39E0: C4BA       	CALL 0x04BA
+L112:
                   	                  	
                   	                  	    g_Cali37Data = (g_Cali37Data << 8) | I2C_Random_R(I2C_Add_Cali37TP+1);
- 39E5: 2D03       	MOV A, #03h
- 39E6: 1F01       	MOV 0x01, A
- 39E7: 2DA0       	MOV A, #a0h
- 39E8: 1F00       	MOV 0x00, A
- 39E9: C529       	CALL 0x0529
- 39EA: 2F05       	B0MOV 0x05, A
- 39EB: 1E36       	MOV A, 0x36
- 39EC: 2F08       	B0MOV 0x08, A
- 39ED: 2D00       	MOV A, #00h
- 39EE: 2B06       	CLR 0x06
- 39EF: 1805       	OR A, 0x05
- 39F0: 1F36       	MOV 0x36, A
- 39F1: 2E08       	B0MOV A, 0x08
- 39F2: 1806       	OR A, 0x06
- 39F3: 1F37       	MOV 0x37, A
-L109:
+ 39E1: 2D03       	MOV A, #03h
+ 39E2: 1F01       	MOV 0x01, A
+ 39E3: 2DA0       	MOV A, #a0h
+ 39E4: 1F00       	MOV 0x00, A
+ 39E5: C529       	CALL 0x0529
+ 39E6: 2F05       	B0MOV 0x05, A
+ 39E7: 1E36       	MOV A, 0x36
+ 39E8: 2F08       	B0MOV 0x08, A
+ 39E9: 2D00       	MOV A, #00h
+ 39EA: 2B06       	CLR 0x06
+ 39EB: 1805       	OR A, 0x05
+ 39EC: 1F36       	MOV 0x36, A
+ 39ED: 2E08       	B0MOV A, 0x08
+ 39EE: 1806       	OR A, 0x06
+ 39EF: 1F37       	MOV 0x37, A
+L113:
                   	                  	    g_CheckSum += g_Cali37Data;
- 39F4: 1E60       	MOV A, 0x60
- 39F5: 2F05       	B0MOV 0x05, A
- 39F6: 2B06       	CLR 0x06
- 39F7: 1E36       	MOV A, 0x36
- 39F8: 0305       	B0ADD 0x05, A
- 39F9: 1E37       	MOV A, 0x37
- 39FA: 1106       	ADC 0x06, A
- 39FB: 2E05       	B0MOV A, 0x05
- 39FC: 1F60       	MOV 0x60, A
-L110:
+ 39F0: 1E60       	MOV A, 0x60
+ 39F1: 2F05       	B0MOV 0x05, A
+ 39F2: 2B06       	CLR 0x06
+ 39F3: 1E36       	MOV A, 0x36
+ 39F4: 0305       	B0ADD 0x05, A
+ 39F5: 1E37       	MOV A, 0x37
+ 39F6: 1106       	ADC 0x06, A
+ 39F7: 2E05       	B0MOV A, 0x05
+ 39F8: 1F60       	MOV 0x60, A
+L114:
                   	                  		Delay1ms(5);
- 39FD: 2D05       	MOV A, #05h
- 39FE: 3703       	B0MOV 0x87, #03h
- 39FF: 1F00       	MOV 0x00, A
- 3A00: C4BA       	CALL 0x04BA
-L111:
+ 39F9: 2D05       	MOV A, #05h
+ 39FA: 3703       	B0MOV 0x87, #03h
+ 39FB: 1F00       	MOV 0x00, A
+ 39FC: C4BA       	CALL 0x04BA
+L115:
                   	                  	
                   	                  	    g_Cali41Data = I2C_Random_R(I2C_Add_Cali41TP);
- 3A01: 2D04       	MOV A, #04h
- 3A02: 1F01       	MOV 0x01, A
- 3A03: 2DA0       	MOV A, #a0h
- 3A04: 1F00       	MOV 0x00, A
- 3A05: C529       	CALL 0x0529
- 3A06: 1F34       	MOV 0x34, A
- 3A07: 2B35       	CLR 0x35
-L112:
+ 39FD: 2D04       	MOV A, #04h
+ 39FE: 1F01       	MOV 0x01, A
+ 39FF: 2DA0       	MOV A, #a0h
+ 3A00: 1F00       	MOV 0x00, A
+ 3A01: C529       	CALL 0x0529
+ 3A02: 1F34       	MOV 0x34, A
+ 3A03: 2B35       	CLR 0x35
+L116:
                   	                  	    g_CheckSum += g_Cali41Data;
- 3A08: 1E60       	MOV A, 0x60
- 3A09: 2F05       	B0MOV 0x05, A
- 3A0A: 2B06       	CLR 0x06
- 3A0B: 1E34       	MOV A, 0x34
- 3A0C: 0305       	B0ADD 0x05, A
- 3A0D: 1E35       	MOV A, 0x35
- 3A0E: 1106       	ADC 0x06, A
- 3A0F: 2E05       	B0MOV A, 0x05
- 3A10: 1F60       	MOV 0x60, A
-L113:
+ 3A04: 1E60       	MOV A, 0x60
+ 3A05: 2F05       	B0MOV 0x05, A
+ 3A06: 2B06       	CLR 0x06
+ 3A07: 1E34       	MOV A, 0x34
+ 3A08: 0305       	B0ADD 0x05, A
+ 3A09: 1E35       	MOV A, 0x35
+ 3A0A: 1106       	ADC 0x06, A
+ 3A0B: 2E05       	B0MOV A, 0x05
+ 3A0C: 1F60       	MOV 0x60, A
+L117:
                   	                  		Delay1ms(5);
- 3A11: 2D05       	MOV A, #05h
- 3A12: 3703       	B0MOV 0x87, #03h
- 3A13: 1F00       	MOV 0x00, A
- 3A14: C4BA       	CALL 0x04BA
-L114:
+ 3A0D: 2D05       	MOV A, #05h
+ 3A0E: 3703       	B0MOV 0x87, #03h
+ 3A0F: 1F00       	MOV 0x00, A
+ 3A10: C4BA       	CALL 0x04BA
+L118:
                   	                  	
                   	                  	    g_Cali41Data = (g_Cali41Data << 8) | I2C_Random_R(I2C_Add_Cali41TP+1);
- 3A15: 2D05       	MOV A, #05h
- 3A16: 1F01       	MOV 0x01, A
- 3A17: 2DA0       	MOV A, #a0h
- 3A18: 1F00       	MOV 0x00, A
- 3A19: C529       	CALL 0x0529
- 3A1A: 2F05       	B0MOV 0x05, A
- 3A1B: 1E34       	MOV A, 0x34
- 3A1C: 2F08       	B0MOV 0x08, A
- 3A1D: 2D00       	MOV A, #00h
- 3A1E: 2B06       	CLR 0x06
- 3A1F: 1805       	OR A, 0x05
- 3A20: 1F34       	MOV 0x34, A
- 3A21: 2E08       	B0MOV A, 0x08
- 3A22: 1806       	OR A, 0x06
- 3A23: 1F35       	MOV 0x35, A
-L115:
+ 3A11: 2D05       	MOV A, #05h
+ 3A12: 1F01       	MOV 0x01, A
+ 3A13: 2DA0       	MOV A, #a0h
+ 3A14: 1F00       	MOV 0x00, A
+ 3A15: C529       	CALL 0x0529
+ 3A16: 2F05       	B0MOV 0x05, A
+ 3A17: 1E34       	MOV A, 0x34
+ 3A18: 2F08       	B0MOV 0x08, A
+ 3A19: 2D00       	MOV A, #00h
+ 3A1A: 2B06       	CLR 0x06
+ 3A1B: 1805       	OR A, 0x05
+ 3A1C: 1F34       	MOV 0x34, A
+ 3A1D: 2E08       	B0MOV A, 0x08
+ 3A1E: 1806       	OR A, 0x06
+ 3A1F: 1F35       	MOV 0x35, A
+L119:
                   	                  	    g_CheckSum += g_Cali41Data;
- 3A24: 1E60       	MOV A, 0x60
- 3A25: 2F05       	B0MOV 0x05, A
- 3A26: 2B06       	CLR 0x06
- 3A27: 1E34       	MOV A, 0x34
- 3A28: 0305       	B0ADD 0x05, A
- 3A29: 1E35       	MOV A, 0x35
- 3A2A: 1106       	ADC 0x06, A
- 3A2B: 2E05       	B0MOV A, 0x05
- 3A2C: 1F60       	MOV 0x60, A
-L116:
+ 3A20: 1E60       	MOV A, 0x60
+ 3A21: 2F05       	B0MOV 0x05, A
+ 3A22: 2B06       	CLR 0x06
+ 3A23: 1E34       	MOV A, 0x34
+ 3A24: 0305       	B0ADD 0x05, A
+ 3A25: 1E35       	MOV A, 0x35
+ 3A26: 1106       	ADC 0x06, A
+ 3A27: 2E05       	B0MOV A, 0x05
+ 3A28: 1F60       	MOV 0x60, A
+L120:
                   	                  		Delay1ms(5);
- 3A2D: 2D05       	MOV A, #05h
- 3A2E: 3703       	B0MOV 0x87, #03h
- 3A2F: 1F00       	MOV 0x00, A
- 3A30: C4BA       	CALL 0x04BA
-L117:
+ 3A29: 2D05       	MOV A, #05h
+ 3A2A: 3703       	B0MOV 0x87, #03h
+ 3A2B: 1F00       	MOV 0x00, A
+ 3A2C: C4BA       	CALL 0x04BA
+L121:
                   	                  	
                   	                  	    g_Distance = I2C_Random_R(Distance_5cm);
- 3A31: 2D06       	MOV A, #06h
- 3A32: 1F01       	MOV 0x01, A
- 3A33: 2DA0       	MOV A, #a0h
- 3A34: 1F00       	MOV 0x00, A
- 3A35: C529       	CALL 0x0529
- 3A36: 1F32       	MOV 0x32, A
- 3A37: 2B33       	CLR 0x33
-L118:
+ 3A2D: 2D06       	MOV A, #06h
+ 3A2E: 1F01       	MOV 0x01, A
+ 3A2F: 2DA0       	MOV A, #a0h
+ 3A30: 1F00       	MOV 0x00, A
+ 3A31: C529       	CALL 0x0529
+ 3A32: 1F32       	MOV 0x32, A
+ 3A33: 2B33       	CLR 0x33
+L122:
                   	                  	    g_CheckSum += g_Distance;
- 3A38: 1E60       	MOV A, 0x60
- 3A39: 2F05       	B0MOV 0x05, A
- 3A3A: 2B06       	CLR 0x06
- 3A3B: 1E32       	MOV A, 0x32
- 3A3C: 0305       	B0ADD 0x05, A
- 3A3D: 1E33       	MOV A, 0x33
- 3A3E: 1106       	ADC 0x06, A
- 3A3F: 2E05       	B0MOV A, 0x05
- 3A40: 1F60       	MOV 0x60, A
-L119:
+ 3A34: 1E60       	MOV A, 0x60
+ 3A35: 2F05       	B0MOV 0x05, A
+ 3A36: 2B06       	CLR 0x06
+ 3A37: 1E32       	MOV A, 0x32
+ 3A38: 0305       	B0ADD 0x05, A
+ 3A39: 1E33       	MOV A, 0x33
+ 3A3A: 1106       	ADC 0x06, A
+ 3A3B: 2E05       	B0MOV A, 0x05
+ 3A3C: 1F60       	MOV 0x60, A
+L123:
                   	                  		Delay1ms(5);
- 3A41: 2D05       	MOV A, #05h
- 3A42: 3703       	B0MOV 0x87, #03h
- 3A43: 1F00       	MOV 0x00, A
- 3A44: C4BA       	CALL 0x04BA
-L120:
+ 3A3D: 2D05       	MOV A, #05h
+ 3A3E: 3703       	B0MOV 0x87, #03h
+ 3A3F: 1F00       	MOV 0x00, A
+ 3A40: C4BA       	CALL 0x04BA
+L124:
                   	                  	
                   	                  	    g_Distance = (g_Distance << 8) | I2C_Random_R(Distance_5cm+1);
- 3A45: 2D07       	MOV A, #07h
- 3A46: 1F01       	MOV 0x01, A
- 3A47: 2DA0       	MOV A, #a0h
- 3A48: 1F00       	MOV 0x00, A
- 3A49: C529       	CALL 0x0529
- 3A4A: 2F05       	B0MOV 0x05, A
- 3A4B: 1E32       	MOV A, 0x32
- 3A4C: 2F08       	B0MOV 0x08, A
- 3A4D: 2D00       	MOV A, #00h
- 3A4E: 2B06       	CLR 0x06
- 3A4F: 1805       	OR A, 0x05
- 3A50: 1F32       	MOV 0x32, A
- 3A51: 2E08       	B0MOV A, 0x08
- 3A52: 1806       	OR A, 0x06
- 3A53: 1F33       	MOV 0x33, A
-L121:
+ 3A41: 2D07       	MOV A, #07h
+ 3A42: 1F01       	MOV 0x01, A
+ 3A43: 2DA0       	MOV A, #a0h
+ 3A44: 1F00       	MOV 0x00, A
+ 3A45: C529       	CALL 0x0529
+ 3A46: 2F05       	B0MOV 0x05, A
+ 3A47: 1E32       	MOV A, 0x32
+ 3A48: 2F08       	B0MOV 0x08, A
+ 3A49: 2D00       	MOV A, #00h
+ 3A4A: 2B06       	CLR 0x06
+ 3A4B: 1805       	OR A, 0x05
+ 3A4C: 1F32       	MOV 0x32, A
+ 3A4D: 2E08       	B0MOV A, 0x08
+ 3A4E: 1806       	OR A, 0x06
+ 3A4F: 1F33       	MOV 0x33, A
+L125:
                   	                  	    g_CheckSum += g_Distance;
- 3A54: 1E60       	MOV A, 0x60
- 3A55: 2F05       	B0MOV 0x05, A
- 3A56: 2B06       	CLR 0x06
- 3A57: 1E32       	MOV A, 0x32
- 3A58: 0305       	B0ADD 0x05, A
- 3A59: 1E33       	MOV A, 0x33
- 3A5A: 1106       	ADC 0x06, A
- 3A5B: 2E05       	B0MOV A, 0x05
- 3A5C: 1F60       	MOV 0x60, A
-L122:
+ 3A50: 1E60       	MOV A, 0x60
+ 3A51: 2F05       	B0MOV 0x05, A
+ 3A52: 2B06       	CLR 0x06
+ 3A53: 1E32       	MOV A, 0x32
+ 3A54: 0305       	B0ADD 0x05, A
+ 3A55: 1E33       	MOV A, 0x33
+ 3A56: 1106       	ADC 0x06, A
+ 3A57: 2E05       	B0MOV A, 0x05
+ 3A58: 1F60       	MOV 0x60, A
+L126:
                   	                  		Delay1ms(5);	
- 3A5D: 2D05       	MOV A, #05h
- 3A5E: 3703       	B0MOV 0x87, #03h
- 3A5F: 1F00       	MOV 0x00, A
- 3A60: C4BA       	CALL 0x04BA
-L123:
+ 3A59: 2D05       	MOV A, #05h
+ 3A5A: 3703       	B0MOV 0x87, #03h
+ 3A5B: 1F00       	MOV 0x00, A
+ 3A5C: C4BA       	CALL 0x04BA
+L127:
                   	                  	
                   	                  	    //读校验和并判断校验和，决定是否报错
                   	                  		uErrFlag.g_ErrFlag = 0;
- 3A61: 3700       	B0MOV 0x87, #00h
- 3A62: 2B12       	CLR 0x12
-L124:
+ 3A5D: 3700       	B0MOV 0x87, #00h
+ 3A5E: 2B12       	CLR 0x12
+L128:
                   	                  	    if( I2C_Random_R(I2C_Add_CheckSum) != g_CheckSum )
- 3A63: 2D1E       	MOV A, #1eh
- 3A64: 3703       	B0MOV 0x87, #03h
- 3A65: 1F01       	MOV 0x01, A
- 3A66: 2DA0       	MOV A, #a0h
- 3A67: 1F00       	MOV 0x00, A
- 3A68: C529       	CALL 0x0529
- 3A69: 2260       	SUB A, 0x60
- 3A6A: 7086       	B0BTS0 0x86.0
- 3A6B: BA6D       	JMP 0x3A6D
-L125:
+ 3A5F: 2D1E       	MOV A, #1eh
+ 3A60: 3703       	B0MOV 0x87, #03h
+ 3A61: 1F01       	MOV 0x01, A
+ 3A62: 2DA0       	MOV A, #a0h
+ 3A63: 1F00       	MOV 0x00, A
+ 3A64: C529       	CALL 0x0529
+ 3A65: 2260       	SUB A, 0x60
+ 3A66: 7086       	B0BTS0 0x86.0
+ 3A67: BA69       	JMP 0x3A69
+L129:
                   	                  		{
                   	                  			uErrFlag.bits.Er5 = 1;
- 3A6C: 4C12       	BSET 0x12.4
-L128:
+ 3A68: 4C12       	BSET 0x12.4
+L132:
                   	                  		}
                   	                  		Delay1ms(5);
- 3A6D: 2D05       	MOV A, #05h
- 3A6E: 3703       	B0MOV 0x87, #03h
- 3A6F: 1F00       	MOV 0x00, A
- 3A70: C4BA       	CALL 0x04BA
-L131:
+ 3A69: 2D05       	MOV A, #05h
+ 3A6A: 3703       	B0MOV 0x87, #03h
+ 3A6B: 1F00       	MOV 0x00, A
+ 3A6C: C4BA       	CALL 0x04BA
+L135:
                   	                  	
                   	                  		//仅带语音款适用
                   	                  		#if Have_Voice_Func
                   	                  			g_LLCode = I2C_Random_R(I2C_Add_Voice);
- 3A71: 2D11       	MOV A, #11h
- 3A72: 1F01       	MOV 0x01, A
- 3A73: 2DA0       	MOV A, #a0h
- 3A74: 1F00       	MOV 0x00, A
- 3A75: C529       	CALL 0x0529
- 3A76: 3701       	B0MOV 0x87, #01h
- 3A77: 1F93       	MOV 0x93, A
-L132:
+ 3A6D: 2D11       	MOV A, #11h
+ 3A6E: 1F01       	MOV 0x01, A
+ 3A6F: 2DA0       	MOV A, #a0h
+ 3A70: 1F00       	MOV 0x00, A
+ 3A71: C529       	CALL 0x0529
+ 3A72: 3701       	B0MOV 0x87, #01h
+ 3A73: 1F93       	MOV 0x93, A
+L136:
                   	                  			Delay1ms(5);
- 3A78: 2D05       	MOV A, #05h
- 3A79: 3703       	B0MOV 0x87, #03h
- 3A7A: 1F00       	MOV 0x00, A
- 3A7B: C4BA       	CALL 0x04BA
-L133:
+ 3A74: 2D05       	MOV A, #05h
+ 3A75: 3703       	B0MOV 0x87, #03h
+ 3A76: 1F00       	MOV 0x00, A
+ 3A77: C4BA       	CALL 0x04BA
+L137:
                   	                  		#endif
                   	                  	
                   	                  	    //判断黑体修正表格是表1还是表2
                   	                  		uStaFlag.bits.TableNum = 0;
- 3A7C: 3700       	B0MOV 0x87, #00h
- 3A7D: 4214       	BCLR 0x14.2
-L134:
+ 3A78: 3700       	B0MOV 0x87, #00h
+ 3A79: 4214       	BCLR 0x14.2
+L138:
                   	                  	    if((I2C_Random_R(I2C_Add_Table) & 0x01) == 0x01)
- 3A7E: 2D10       	MOV A, #10h
- 3A7F: 3703       	B0MOV 0x87, #03h
- 3A80: 1F01       	MOV 0x01, A
- 3A81: 2DA0       	MOV A, #a0h
- 3A82: 1F00       	MOV 0x00, A
- 3A83: C529       	CALL 0x0529
- 3A84: 2F05       	B0MOV 0x05, A
- 3A85: 2D01       	MOV A, #01h
- 3A86: 2905       	AND 0x05, A
- 3A87: 2505       	DECS 0x05
- 3A88: BA8A       	JMP 0x3A8A
-L135:
+ 3A7A: 2D10       	MOV A, #10h
+ 3A7B: 3703       	B0MOV 0x87, #03h
+ 3A7C: 1F01       	MOV 0x01, A
+ 3A7D: 2DA0       	MOV A, #a0h
+ 3A7E: 1F00       	MOV 0x00, A
+ 3A7F: C529       	CALL 0x0529
+ 3A80: 2F05       	B0MOV 0x05, A
+ 3A81: 2D01       	MOV A, #01h
+ 3A82: 2905       	AND 0x05, A
+ 3A83: 2505       	DECS 0x05
+ 3A84: BA86       	JMP 0x3A86
+L139:
                   	                  	   	    uStaFlag.bits.TableNum = 1;		//E2值为0，表1；	E2值为1，表2；
- 3A89: 4A14       	BSET 0x14.2
-L85:
+ 3A85: 4A14       	BSET 0x14.2
+L89:
                   	                  		Delay1ms(5);
- 3A8A: 2D05       	MOV A, #05h
- 3A8B: 3703       	B0MOV 0x87, #03h
- 3A8C: 1F00       	MOV 0x00, A
- 3A8D: C4BA       	CALL 0x04BA
-L137:
+ 3A86: 2D05       	MOV A, #05h
+ 3A87: 3703       	B0MOV 0x87, #03h
+ 3A88: 1F00       	MOV 0x00, A
+ 3A89: C4BA       	CALL 0x04BA
+L141:
                   	                  	
                   	                  		//耳温适用
                   	                  	    //g_Emission = I2C_Random_R(I2C_Add_Emission);		//人体发射率
@@ -28925,95 +28919,103 @@ L137:
                   	                  		//Delay1ms(5);
                   	                  	
                   	                  		uStaFlag.bits.Identify = 0;
- 3A8E: 3700       	B0MOV 0x87, #00h
- 3A8F: 4314       	BCLR 0x14.3
-L138:
+ 3A8A: 3700       	B0MOV 0x87, #00h
+ 3A8B: 4314       	BCLR 0x14.3
+L142:
                   	                  		if( I2C_Random_R(I2C_Add_IdentifyCode) != IdentifyCode )
- 3A90: 2D1F       	MOV A, #1fh
- 3A91: 3703       	B0MOV 0x87, #03h
- 3A92: 1F01       	MOV 0x01, A
- 3A93: 2DA0       	MOV A, #a0h
- 3A94: 1F00       	MOV 0x00, A
- 3A95: C529       	CALL 0x0529
- 3A96: 2437       	SUB A, #37h
- 3A97: 7086       	B0BTS0 0x86.0
- 3A98: BA9A       	JMP 0x3A9A
-L139:
+ 3A8C: 2D1F       	MOV A, #1fh
+ 3A8D: 3703       	B0MOV 0x87, #03h
+ 3A8E: 1F01       	MOV 0x01, A
+ 3A8F: 2DA0       	MOV A, #a0h
+ 3A90: 1F00       	MOV 0x00, A
+ 3A91: C529       	CALL 0x0529
+ 3A92: 2437       	SUB A, #37h
+ 3A93: 7086       	B0BTS0 0x86.0
+ 3A94: BA96       	JMP 0x3A96
+L143:
                   	                  			uStaFlag.bits.Identify = 1;
- 3A99: 4B14       	BSET 0x14.3
-L91:
+ 3A95: 4B14       	BSET 0x14.3
+L95:
                   	                  		Delay1ms(5);
- 3A9A: 2D05       	MOV A, #05h
- 3A9B: 3703       	B0MOV 0x87, #03h
- 3A9C: 1F00       	MOV 0x00, A
- 3A9D: C4BA       	CALL 0x04BA
-L141:
+ 3A96: 2D05       	MOV A, #05h
+ 3A97: 3703       	B0MOV 0x87, #03h
+ 3A98: 1F00       	MOV 0x00, A
+ 3A99: C4BA       	CALL 0x04BA
+L145:
                   	                  	
                   	                  		I2C_Disable();
- 3A9E: C4F7       	CALL 0x04F7
-L142:
+ 3A9A: C4F7       	CALL 0x04F7
+L146:
                   	                  	}
- 3A9F: 0E00       	RET
+ 3A9B: 0E00       	RET
 __DivLong@RTL:
- 3AA0: 6857       	B0BSET 0x57.0
- 3AA1: BAA3       	JMP 0x3AA3
+ 3A9C: 6857       	B0BSET 0x57.0
+ 3A9D: BA9F       	JMP 0x3A9F
 __DivLong2Ram:
- 3AA2: 6057       	B0BCLR 0x57.0
+ 3A9E: 6057       	B0BCLR 0x57.0
 @@DivLongKernel:
- 3AA3: 3700       	B0MOV 0x87, #00h
- 3AA4: 2B00       	CLR 0x00
- 3AA5: 7F4E       	B0BTS1 0x4E.7
- 3AA6: BAAF       	JMP 0x3AAF
- 3AA7: 2D05       	MOV A, #05h
- 3AA8: 2F00       	B0MOV 0x00, A
- 3AA9: 2D00       	MOV A, #00h
- 3AAA: 224D       	SUB A, 0x4D
- 3AAB: 2F4D       	B0MOV 0x4D, A
- 3AAC: 2D00       	MOV A, #00h
- 3AAD: 204E       	SBC A, 0x4E
- 3AAE: 2F4E       	B0MOV 0x4E, A
+ 3A9F: 3700       	B0MOV 0x87, #00h
+ 3AA0: 2B00       	CLR 0x00
+ 3AA1: 7F4E       	B0BTS1 0x4E.7
+ 3AA2: BAAB       	JMP 0x3AAB
+ 3AA3: 2D05       	MOV A, #05h
+ 3AA4: 2F00       	B0MOV 0x00, A
+ 3AA5: 2D00       	MOV A, #00h
+ 3AA6: 224D       	SUB A, 0x4D
+ 3AA7: 2F4D       	B0MOV 0x4D, A
+ 3AA8: 2D00       	MOV A, #00h
+ 3AA9: 204E       	SBC A, 0x4E
+ 3AAA: 2F4E       	B0MOV 0x4E, A
 @@check_divisor:
- 3AAF: 7F52       	B0BTS1 0x52.7
- 3AB0: BAB9       	JMP 0x3AB9
- 3AB1: 2D06       	MOV A, #06h
- 3AB2: 1C00       	XOR 0x00, A
- 3AB3: 2D00       	MOV A, #00h
- 3AB4: 2251       	SUB A, 0x51
- 3AB5: 2F51       	B0MOV 0x51, A
- 3AB6: 2D00       	MOV A, #00h
- 3AB7: 2052       	SBC A, 0x52
- 3AB8: 2F52       	B0MOV 0x52, A
+ 3AAB: 7F52       	B0BTS1 0x52.7
+ 3AAC: BAB5       	JMP 0x3AB5
+ 3AAD: 2D06       	MOV A, #06h
+ 3AAE: 1C00       	XOR 0x00, A
+ 3AAF: 2D00       	MOV A, #00h
+ 3AB0: 2251       	SUB A, 0x51
+ 3AB1: 2F51       	B0MOV 0x51, A
+ 3AB2: 2D00       	MOV A, #00h
+ 3AB3: 2052       	SBC A, 0x52
+ 3AB4: 2F52       	B0MOV 0x52, A
 @@div_start:
- 3AB9: FEC2       	CALL 0x3EC2
- 3ABA: 7857       	B0BTS1 0x57.0
- 3ABB: BAC7       	JMP 0x3AC7
- 3ABC: 7800       	B0BTS1 0x00.0
- 3ABD: BAC6       	JMP 0x3AC6
- 3ABE: 2D00       	MOV A, #00h
- 3ABF: 22E8       	SUB A, 0xE8
- 3AC0: 2FE8       	B0MOV @HL, A
- 3AC1: 1680       	INCMS 0x80
- 3AC2: 0000       	NOP
- 3AC3: 2D00       	MOV A, #00h
- 3AC4: 20E8       	SBC A, 0xE8
- 3AC5: 2FE8       	B0MOV @HL, A
+ 3AB5: FED6       	CALL 0x3ED6
+ 3AB6: 7857       	B0BTS1 0x57.0
+ 3AB7: BAC3       	JMP 0x3AC3
+ 3AB8: 7800       	B0BTS1 0x00.0
+ 3AB9: BAC2       	JMP 0x3AC2
+ 3ABA: 2D00       	MOV A, #00h
+ 3ABB: 22E8       	SUB A, 0xE8
+ 3ABC: 2FE8       	B0MOV @HL, A
+ 3ABD: 1680       	INCMS 0x80
+ 3ABE: 0000       	NOP
+ 3ABF: 2D00       	MOV A, #00h
+ 3AC0: 20E8       	SBC A, 0xE8
+ 3AC1: 2FE8       	B0MOV @HL, A
 @@Ret0:
- 3AC6: BAD3       	JMP 0x3AD3
+ 3AC2: BACF       	JMP 0x3ACF
 @@doQuotient:
- 3AC7: 7A00       	B0BTS1 0x00.2
- 3AC8: BAD3       	JMP 0x3AD3
- 3AC9: 2680       	DECMS 0x80
- 3ACA: 0000       	NOP
- 3ACB: 2D00       	MOV A, #00h
- 3ACC: 22E8       	SUB A, 0xE8
- 3ACD: 2FE8       	B0MOV @HL, A
- 3ACE: 2D00       	MOV A, #00h
- 3ACF: 1680       	INCMS 0x80
- 3AD0: 0000       	NOP
- 3AD1: 20E8       	SBC A, 0xE8
- 3AD2: 2FE8       	B0MOV @HL, A
+ 3AC3: 7A00       	B0BTS1 0x00.2
+ 3AC4: BACF       	JMP 0x3ACF
+ 3AC5: 2680       	DECMS 0x80
+ 3AC6: 0000       	NOP
+ 3AC7: 2D00       	MOV A, #00h
+ 3AC8: 22E8       	SUB A, 0xE8
+ 3AC9: 2FE8       	B0MOV @HL, A
+ 3ACA: 2D00       	MOV A, #00h
+ 3ACB: 1680       	INCMS 0x80
+ 3ACC: 0000       	NOP
+ 3ACD: 20E8       	SBC A, 0xE8
+ 3ACE: 2FE8       	B0MOV @HL, A
 @@Ret1:
- 3AD3: 0E00       	RET
+ 3ACF: 0E00       	RET
+__DivULong@RTL:
+ 3AD0: 6857       	B0BSET 0x57.0
+ 3AD1: BAD3       	JMP 0x3AD3
+__DivULong2Ram:
+ 3AD2: 6057       	B0BCLR 0x57.0
+@ModDivLongParaArgArg:
+ 3AD3: FED6       	CALL 0x3ED6
+ 3AD4: 0E00       	RET
 _Function_Tone_Init_code:
                   	                  	/**************************************************************************
                   	                  	文件名称：	App_Function.c
@@ -29044,43 +29046,43 @@ _Function_Tone_Init_code:
                   	                  	void Tone_Init(void)
                   	                  	{
                   	                  	    if(  uSetFlag.bits.Voiceflag ==1 )
- 3AD4: 3700       	B0MOV 0x87, #00h
- 3AD5: 5C7F       	BTS1 0x7F.4
- 3AD6: BAF1       	JMP 0x3AF1
+ 3AD5: 3700       	B0MOV 0x87, #00h
+ 3AD6: 5C7F       	BTS1 0x7F.4
+ 3AD7: BAF2       	JMP 0x3AF2
 L39:
                   	                  	    {
                   	                  	        #if Have_Voice_Func
                   	                  	        PlayStatueParam(2 , 0 , 0);
- 3AD7: 2D00       	MOV A, #00h
- 3AD8: 3703       	B0MOV 0x87, #03h
- 3AD9: 1F02       	MOV 0x02, A
- 3ADA: 1F03       	MOV 0x03, A
- 3ADB: 2B01       	CLR 0x01
- 3ADC: 2D02       	MOV A, #02h
- 3ADD: 1F00       	MOV 0x00, A
- 3ADE: DD10       	CALL 0x1D10
+ 3AD8: 2D00       	MOV A, #00h
+ 3AD9: 3703       	B0MOV 0x87, #03h
+ 3ADA: 1F02       	MOV 0x02, A
+ 3ADB: 1F03       	MOV 0x03, A
+ 3ADC: 2B01       	CLR 0x01
+ 3ADD: 2D02       	MOV A, #02h
+ 3ADE: 1F00       	MOV 0x00, A
+ 3ADF: DD10       	CALL 0x1D10
 L42:
                   	                  	        PlayStatueParam(1 , Play_Stop,0);
- 3ADF: 2D00       	MOV A, #00h
- 3AE0: 3703       	B0MOV 0x87, #03h
- 3AE1: 1F02       	MOV 0x02, A
- 3AE2: 1F03       	MOV 0x03, A
- 3AE3: 2D02       	MOV A, #02h
- 3AE4: 1F01       	MOV 0x01, A
- 3AE5: 2D01       	MOV A, #01h
- 3AE6: 1F00       	MOV 0x00, A
- 3AE7: DD10       	CALL 0x1D10
+ 3AE0: 2D00       	MOV A, #00h
+ 3AE1: 3703       	B0MOV 0x87, #03h
+ 3AE2: 1F02       	MOV 0x02, A
+ 3AE3: 1F03       	MOV 0x03, A
+ 3AE4: 2D02       	MOV A, #02h
+ 3AE5: 1F01       	MOV 0x01, A
+ 3AE6: 2D01       	MOV A, #01h
+ 3AE7: 1F00       	MOV 0x00, A
+ 3AE8: DD10       	CALL 0x1D10
 L43:
                   	                  	        PlayStatueParam(1 , Play_Di,0);
- 3AE8: 2D00       	MOV A, #00h
- 3AE9: 3703       	B0MOV 0x87, #03h
- 3AEA: 1F02       	MOV 0x02, A
- 3AEB: 1F03       	MOV 0x03, A
- 3AEC: 2D03       	MOV A, #03h
- 3AED: 1F01       	MOV 0x01, A
- 3AEE: 2D01       	MOV A, #01h
- 3AEF: 1F00       	MOV 0x00, A
- 3AF0: DD10       	CALL 0x1D10
+ 3AE9: 2D00       	MOV A, #00h
+ 3AEA: 3703       	B0MOV 0x87, #03h
+ 3AEB: 1F02       	MOV 0x02, A
+ 3AEC: 1F03       	MOV 0x03, A
+ 3AED: 2D03       	MOV A, #03h
+ 3AEE: 1F01       	MOV 0x01, A
+ 3AEF: 2D01       	MOV A, #01h
+ 3AF0: 1F00       	MOV 0x00, A
+ 3AF1: DD10       	CALL 0x1D10
 L44:
                   	                  	            /*eAMK_PlayStatus = Play_Stop;
                   	                  	            App_PlayVoice3();
@@ -29092,341 +29094,353 @@ L44:
                   	                  	        #endif
                   	                  	    }		
                   	                  	}
- 3AF1: 0E00       	RET
+ 3AF2: 0E00       	RET
 __Get1ByteParaToDest@RTL:
- 3AF2: 3700       	B0MOV 0x87, #00h
- 3AF3: 2F00       	B0MOV 0x00, A
- 3AF4: 2EE7       	B0MOV A, @YZ
- 3AF5: 2F4D       	B0MOV 0x4D, A
- 3AF6: 2E00       	B0MOV A, 0x00
- 3AF7: 0E00       	RET
+ 3AF3: 3700       	B0MOV 0x87, #00h
+ 3AF4: 2F00       	B0MOV 0x00, A
+ 3AF5: 2EE7       	B0MOV A, @YZ
+ 3AF6: 2F4D       	B0MOV 0x4D, A
+ 3AF7: 2E00       	B0MOV A, 0x00
+ 3AF8: 0E00       	RET
 __Get1ByteRomToLArg:
- 3AF8: 3700       	B0MOV 0x87, #00h
- 3AF9: 2F55       	B0MOV 0x55, A
- 3AFA: 2E82       	B0MOV A, R
- 3AFB: 2F56       	B0MOV 0x56, A
- 3AFC: 2B00       	CLR 0x00
- 3AFD: 0A84       	RLC 0x84
- 3AFE: 6784       	B0BCLR 0x84.7
- 3AFF: 0D00       	MOVC
- 3B00: 7286       	B0BTS0 0x86.2
- 3B01: 2E82       	B0MOV A, R
- 3B02: 2F4D       	B0MOV 0x4D, A
- 3B03: 2E56       	B0MOV A, 0x56
- 3B04: 2F82       	B0MOV R, A
- 3B05: 2E55       	B0MOV A, 0x55
- 3B06: 0E00       	RET
+ 3AF9: 3700       	B0MOV 0x87, #00h
+ 3AFA: 2F55       	B0MOV 0x55, A
+ 3AFB: 2E82       	B0MOV A, R
+ 3AFC: 2F56       	B0MOV 0x56, A
+ 3AFD: 2B00       	CLR 0x00
+ 3AFE: 0A84       	RLC 0x84
+ 3AFF: 6784       	B0BCLR 0x84.7
+ 3B00: 0D00       	MOVC
+ 3B01: 7286       	B0BTS0 0x86.2
+ 3B02: 2E82       	B0MOV A, R
+ 3B03: 2F4D       	B0MOV 0x4D, A
+ 3B04: 2E56       	B0MOV A, 0x56
+ 3B05: 2F82       	B0MOV R, A
+ 3B06: 2E55       	B0MOV A, 0x55
+ 3B07: 0E00       	RET
 __Get1ByteRamToRArg:
- 3B07: 3700       	B0MOV 0x87, #00h
- 3B08: 2F83       	B0MOV Z, A
- 3B09: 2E82       	B0MOV A, R
- 3B0A: 2F84       	B0MOV Y, A
- 3B0B: 2EE7       	B0MOV A, @YZ
- 3B0C: 2F51       	B0MOV 0x51, A
- 3B0D: 0E00       	RET
+ 3B08: 3700       	B0MOV 0x87, #00h
+ 3B09: 2F83       	B0MOV Z, A
+ 3B0A: 2E82       	B0MOV A, R
+ 3B0B: 2F84       	B0MOV Y, A
+ 3B0C: 2EE7       	B0MOV A, @YZ
+ 3B0D: 2F51       	B0MOV 0x51, A
+ 3B0E: 0E00       	RET
 __Get1ByteRomToRArg:
- 3B0E: 3700       	B0MOV 0x87, #00h
- 3B0F: 2F83       	B0MOV Z, A
- 3B10: 2E82       	B0MOV A, R
- 3B11: 2F84       	B0MOV Y, A
- 3B12: FF1D       	CALL 0x3F1D
- 3B13: 0E00       	RET
+ 3B0F: 3700       	B0MOV 0x87, #00h
+ 3B10: 2F83       	B0MOV Z, A
+ 3B11: 2E82       	B0MOV A, R
+ 3B12: 2F84       	B0MOV Y, A
+ 3B13: FF31       	CALL 0x3F31
+ 3B14: 0E00       	RET
 __Get1BytePara@RTL:
- 3B14: FAF2       	CALL 0x3AF2
- 3B15: 2F83       	B0MOV Z, A
- 3B16: 2E82       	B0MOV A, R
- 3B17: 2F84       	B0MOV Y, A
- 3B18: 2EE7       	B0MOV A, @YZ
- 3B19: 2F51       	B0MOV 0x51, A
- 3B1A: 0E00       	RET
+ 3B15: FAF3       	CALL 0x3AF3
+ 3B16: 2F83       	B0MOV Z, A
+ 3B17: 2E82       	B0MOV A, R
+ 3B18: 2F84       	B0MOV Y, A
+ 3B19: 2EE7       	B0MOV A, @YZ
+ 3B1A: 2F51       	B0MOV 0x51, A
+ 3B1B: 0E00       	RET
 __Get1ByteRamRom:
- 3B1B: FAF2       	CALL 0x3AF2
- 3B1C: 2F83       	B0MOV Z, A
- 3B1D: 2E82       	B0MOV A, R
- 3B1E: 2F84       	B0MOV Y, A
- 3B1F: FF1D       	CALL 0x3F1D
- 3B20: 0E00       	RET
+ 3B1C: FAF3       	CALL 0x3AF3
+ 3B1D: 2F83       	B0MOV Z, A
+ 3B1E: 2E82       	B0MOV A, R
+ 3B1F: 2F84       	B0MOV Y, A
+ 3B20: FF31       	CALL 0x3F31
+ 3B21: 0E00       	RET
 __Get1ByteRomRam:
- 3B21: FAF8       	CALL 0x3AF8
- 3B22: 2F83       	B0MOV Z, A
- 3B23: 2E82       	B0MOV A, R
- 3B24: 2F84       	B0MOV Y, A
- 3B25: 2EE7       	B0MOV A, @YZ
- 3B26: 2F51       	B0MOV 0x51, A
- 3B27: 0E00       	RET
+ 3B22: FAF9       	CALL 0x3AF9
+ 3B23: 2F83       	B0MOV Z, A
+ 3B24: 2E82       	B0MOV A, R
+ 3B25: 2F84       	B0MOV Y, A
+ 3B26: 2EE7       	B0MOV A, @YZ
+ 3B27: 2F51       	B0MOV 0x51, A
+ 3B28: 0E00       	RET
 __Get1ByteRomRom:
- 3B28: FAF8       	CALL 0x3AF8
- 3B29: 2F83       	B0MOV Z, A
- 3B2A: 2E82       	B0MOV A, R
- 3B2B: 2F84       	B0MOV Y, A
- 3B2C: FF1D       	CALL 0x3F1D
- 3B2D: 0E00       	RET
+ 3B29: FAF9       	CALL 0x3AF9
+ 3B2A: 2F83       	B0MOV Z, A
+ 3B2B: 2E82       	B0MOV A, R
+ 3B2C: 2F84       	B0MOV Y, A
+ 3B2D: FF31       	CALL 0x3F31
+ 3B2E: 0E00       	RET
 __GetRomToReg@RTL:
- 3B2E: 3700       	B0MOV 0x87, #00h
- 3B2F: 2F82       	B0MOV R, A
- 3B30: 2D00       	MOV A, #00h
- 3B31: 7782       	B0BTS0 R.7
- 3B32: 2DFF       	MOV A, #ffh
- 3B33: 2C82       	XCH A, 0x82
- 3B34: BB36       	JMP 0x3B36
+ 3B2F: 3700       	B0MOV 0x87, #00h
+ 3B30: 2F82       	B0MOV R, A
+ 3B31: 2D00       	MOV A, #00h
+ 3B32: 7782       	B0BTS0 R.7
+ 3B33: 2DFF       	MOV A, #ffh
+ 3B34: 2C82       	XCH A, 0x82
+ 3B35: BB37       	JMP 0x3B37
 __Get1ByteRomUToReg:
- 3B35: 3200       	B0MOV 0x82, #00h
+ 3B36: 3200       	B0MOV 0x82, #00h
 __Get1ByteRomToReg:
- 3B36: 2F00       	B0MOV 0x00, A
- 3B37: 7800       	B0BTS1 0x00.0
- 3B38: BB41       	JMP 0x3B41
- 3B39: 2D80       	MOV A, #80h
- 3B3A: 1C84       	XOR 0x84, A
- 3B3B: 7784       	B0BTS0 0x84.7
- 3B3C: BB41       	JMP 0x3B41
- 3B3D: 2D01       	MOV A, #01h
- 3B3E: 0300       	B0ADD 0x00, A
- 3B3F: 2D00       	MOV A, #00h
- 3B40: 1182       	ADC 0x82, A
+ 3B37: 2F00       	B0MOV 0x00, A
+ 3B38: 7800       	B0BTS1 0x00.0
+ 3B39: BB42       	JMP 0x3B42
+ 3B3A: 2D80       	MOV A, #80h
+ 3B3B: 1C84       	XOR 0x84, A
+ 3B3C: 7784       	B0BTS0 0x84.7
+ 3B3D: BB42       	JMP 0x3B42
+ 3B3E: 2D01       	MOV A, #01h
+ 3B3F: 0300       	B0ADD 0x00, A
+ 3B40: 2D00       	MOV A, #00h
+ 3B41: 1182       	ADC 0x82, A
 @@Shift:
- 3B41: 0A82       	RLC 0x82
- 3B42: 0982       	RRCM 0x82
- 3B43: 0800       	RRC 0x00
- 3B44: 1383       	ADD 0x83, A
- 3B45: 2E82       	B0MOV A, R
- 3B46: 1184       	ADC 0x84, A
- 3B47: 2B00       	CLR 0x00
- 3B48: 0A84       	RLC 0x84
- 3B49: 6784       	B0BCLR 0x84.7
- 3B4A: 0D00       	MOVC
- 3B4B: 7286       	B0BTS0 0x86.2
- 3B4C: 2E82       	B0MOV A, R
- 3B4D: 0E00       	RET
+ 3B42: 0A82       	RLC 0x82
+ 3B43: 0982       	RRCM 0x82
+ 3B44: 0800       	RRC 0x00
+ 3B45: 1383       	ADD 0x83, A
+ 3B46: 2E82       	B0MOV A, R
+ 3B47: 1184       	ADC 0x84, A
+ 3B48: 2B00       	CLR 0x00
+ 3B49: 0A84       	RLC 0x84
+ 3B4A: 6784       	B0BCLR 0x84.7
+ 3B4B: 0D00       	MOVC
+ 3B4C: 7286       	B0BTS0 0x86.2
+ 3B4D: 2E82       	B0MOV A, R
+ 3B4E: 0E00       	RET
 __Get2ByteRomSToReg:
- 3B4E: 3700       	B0MOV 0x87, #00h
- 3B4F: 1383       	ADD 0x83, A
- 3B50: 2F82       	B0MOV R, A
- 3B51: 2D00       	MOV A, #00h
- 3B52: 7782       	B0BTS0 R.7
- 3B53: 2DFF       	MOV A, #ffh
- 3B54: 1184       	ADC 0x84, A
- 3B55: 2B00       	CLR 0x00
- 3B56: 0D00       	MOVC
- 3B57: 0E00       	RET
+ 3B4F: 3700       	B0MOV 0x87, #00h
+ 3B50: 1383       	ADD 0x83, A
+ 3B51: 2F82       	B0MOV R, A
+ 3B52: 2D00       	MOV A, #00h
+ 3B53: 7782       	B0BTS0 R.7
+ 3B54: 2DFF       	MOV A, #ffh
+ 3B55: 1184       	ADC 0x84, A
+ 3B56: 2B00       	CLR 0x00
+ 3B57: 0D00       	MOVC
+ 3B58: 0E00       	RET
 __Get2ByteRomUToReg:
- 3B58: 3700       	B0MOV 0x87, #00h
- 3B59: 1383       	ADD 0x83, A
- 3B5A: 2D00       	MOV A, #00h
- 3B5B: 1184       	ADC 0x84, A
- 3B5C: 2B00       	CLR 0x00
- 3B5D: 0D00       	MOVC
- 3B5E: 0E00       	RET
+ 3B59: 3700       	B0MOV 0x87, #00h
+ 3B5A: 1383       	ADD 0x83, A
+ 3B5B: 2D00       	MOV A, #00h
+ 3B5C: 1184       	ADC 0x84, A
+ 3B5D: 2B00       	CLR 0x00
+ 3B5E: 0D00       	MOVC
+ 3B5F: 0E00       	RET
 __Get2ByteParaToDest@RTL:
- 3B5F: 3700       	B0MOV 0x87, #00h
- 3B60: 2F00       	B0MOV 0x00, A
- 3B61: 2EE7       	B0MOV A, @YZ
- 3B62: 2F4D       	B0MOV 0x4D, A
- 3B63: 1683       	INCMS 0x83
- 3B64: 0000       	NOP
- 3B65: 2EE7       	B0MOV A, @YZ
- 3B66: 2F4E       	B0MOV 0x4E, A
- 3B67: 2E00       	B0MOV A, 0x00
- 3B68: 0E00       	RET
+ 3B60: 3700       	B0MOV 0x87, #00h
+ 3B61: 2F00       	B0MOV 0x00, A
+ 3B62: 2EE7       	B0MOV A, @YZ
+ 3B63: 2F4D       	B0MOV 0x4D, A
+ 3B64: 1683       	INCMS 0x83
+ 3B65: 0000       	NOP
+ 3B66: 2EE7       	B0MOV A, @YZ
+ 3B67: 2F4E       	B0MOV 0x4E, A
+ 3B68: 2E00       	B0MOV A, 0x00
+ 3B69: 0E00       	RET
 __Get2ByteRomToLArg:
- 3B69: 3700       	B0MOV 0x87, #00h
- 3B6A: 2F55       	B0MOV 0x55, A
- 3B6B: 2E82       	B0MOV A, R
- 3B6C: 2F56       	B0MOV 0x56, A
- 3B6D: 2B00       	CLR 0x00
- 3B6E: 0D00       	MOVC
- 3B6F: 2F4D       	B0MOV 0x4D, A
- 3B70: 2E82       	B0MOV A, R
- 3B71: 2F4E       	B0MOV 0x4E, A
- 3B72: 2E56       	B0MOV A, 0x56
- 3B73: 2F82       	B0MOV R, A
- 3B74: 2E55       	B0MOV A, 0x55
- 3B75: 0E00       	RET
+ 3B6A: 3700       	B0MOV 0x87, #00h
+ 3B6B: 2F55       	B0MOV 0x55, A
+ 3B6C: 2E82       	B0MOV A, R
+ 3B6D: 2F56       	B0MOV 0x56, A
+ 3B6E: 2B00       	CLR 0x00
+ 3B6F: 0D00       	MOVC
+ 3B70: 2F4D       	B0MOV 0x4D, A
+ 3B71: 2E82       	B0MOV A, R
+ 3B72: 2F4E       	B0MOV 0x4E, A
+ 3B73: 2E56       	B0MOV A, 0x56
+ 3B74: 2F82       	B0MOV R, A
+ 3B75: 2E55       	B0MOV A, 0x55
+ 3B76: 0E00       	RET
 __Get2ByteRamToRArg:
- 3B76: 3700       	B0MOV 0x87, #00h
- 3B77: 2F83       	B0MOV Z, A
- 3B78: 2E82       	B0MOV A, R
- 3B79: 2F84       	B0MOV Y, A
- 3B7A: FF5F       	CALL 0x3F5F
- 3B7B: 0E00       	RET
+ 3B77: 3700       	B0MOV 0x87, #00h
+ 3B78: 2F83       	B0MOV Z, A
+ 3B79: 2E82       	B0MOV A, R
+ 3B7A: 2F84       	B0MOV Y, A
+ 3B7B: FF73       	CALL 0x3F73
+ 3B7C: 0E00       	RET
 __Get2ByteRomToRArg:
- 3B7C: 3700       	B0MOV 0x87, #00h
- 3B7D: 2F83       	B0MOV Z, A
- 3B7E: 2E82       	B0MOV A, R
- 3B7F: 2F84       	B0MOV Y, A
- 3B80: 2B00       	CLR 0x00
- 3B81: 0D00       	MOVC
+ 3B7D: 3700       	B0MOV 0x87, #00h
+ 3B7E: 2F83       	B0MOV Z, A
+ 3B7F: 2E82       	B0MOV A, R
+ 3B80: 2F84       	B0MOV Y, A
+ 3B81: 2B00       	CLR 0x00
+ 3B82: 0D00       	MOVC
 @@Mov2ByteToRArg:
- 3B82: 2F51       	B0MOV 0x51, A
- 3B83: 2E82       	B0MOV A, R
- 3B84: 2F52       	B0MOV 0x52, A
- 3B85: 0E00       	RET
+ 3B83: 2F51       	B0MOV 0x51, A
+ 3B84: 2E82       	B0MOV A, R
+ 3B85: 2F52       	B0MOV 0x52, A
+ 3B86: 0E00       	RET
 __Get2BytePara@RTL:
- 3B86: FB5F       	CALL 0x3B5F
- 3B87: 2F83       	B0MOV Z, A
- 3B88: 2E82       	B0MOV A, R
- 3B89: 2F84       	B0MOV Y, A
- 3B8A: FF5F       	CALL 0x3F5F
- 3B8B: 0E00       	RET
+ 3B87: FB60       	CALL 0x3B60
+ 3B88: 2F83       	B0MOV Z, A
+ 3B89: 2E82       	B0MOV A, R
+ 3B8A: 2F84       	B0MOV Y, A
+ 3B8B: FF73       	CALL 0x3F73
+ 3B8C: 0E00       	RET
 __Get2ByteRamRom:
- 3B8C: FB5F       	CALL 0x3B5F
- 3B8D: 2F83       	B0MOV Z, A
- 3B8E: 2E82       	B0MOV A, R
- 3B8F: 2F84       	B0MOV Y, A
- 3B90: 2B00       	CLR 0x00
- 3B91: 0D00       	MOVC
- 3B92: 2F51       	B0MOV 0x51, A
- 3B93: 2E82       	B0MOV A, R
- 3B94: 2F52       	B0MOV 0x52, A
- 3B95: 0E00       	RET
+ 3B8D: FB60       	CALL 0x3B60
+ 3B8E: 2F83       	B0MOV Z, A
+ 3B8F: 2E82       	B0MOV A, R
+ 3B90: 2F84       	B0MOV Y, A
+ 3B91: 2B00       	CLR 0x00
+ 3B92: 0D00       	MOVC
+ 3B93: 2F51       	B0MOV 0x51, A
+ 3B94: 2E82       	B0MOV A, R
+ 3B95: 2F52       	B0MOV 0x52, A
+ 3B96: 0E00       	RET
 __Get2ByteRomRam:
- 3B96: FB69       	CALL 0x3B69
- 3B97: 2F83       	B0MOV Z, A
- 3B98: 2E82       	B0MOV A, R
- 3B99: 2F84       	B0MOV Y, A
- 3B9A: FF5F       	CALL 0x3F5F
- 3B9B: 0E00       	RET
+ 3B97: FB6A       	CALL 0x3B6A
+ 3B98: 2F83       	B0MOV Z, A
+ 3B99: 2E82       	B0MOV A, R
+ 3B9A: 2F84       	B0MOV Y, A
+ 3B9B: FF73       	CALL 0x3F73
+ 3B9C: 0E00       	RET
 __Get2ByteRomRom:
- 3B9C: FB69       	CALL 0x3B69
- 3B9D: 2F83       	B0MOV Z, A
- 3B9E: 2E82       	B0MOV A, R
- 3B9F: 2F84       	B0MOV Y, A
- 3BA0: 2B00       	CLR 0x00
- 3BA1: 0D00       	MOVC
- 3BA2: 2F51       	B0MOV 0x51, A
- 3BA3: 2E82       	B0MOV A, R
- 3BA4: 2F52       	B0MOV 0x52, A
- 3BA5: 0E00       	RET
+ 3B9D: FB6A       	CALL 0x3B6A
+ 3B9E: 2F83       	B0MOV Z, A
+ 3B9F: 2E82       	B0MOV A, R
+ 3BA0: 2F84       	B0MOV Y, A
+ 3BA1: 2B00       	CLR 0x00
+ 3BA2: 0D00       	MOVC
+ 3BA3: 2F51       	B0MOV 0x51, A
+ 3BA4: 2E82       	B0MOV A, R
+ 3BA5: 2F52       	B0MOV 0x52, A
+ 3BA6: 0E00       	RET
 __Get2ByteRamCst:
- 3BA6: FB5F       	CALL 0x3B5F
- 3BA7: 2F51       	B0MOV 0x51, A
- 3BA8: 2E82       	B0MOV A, R
- 3BA9: 2F52       	B0MOV 0x52, A
- 3BAA: 0E00       	RET
+ 3BA7: FB60       	CALL 0x3B60
+ 3BA8: 2F51       	B0MOV 0x51, A
+ 3BA9: 2E82       	B0MOV A, R
+ 3BAA: 2F52       	B0MOV 0x52, A
+ 3BAB: 0E00       	RET
 __Store2ByteLArg2HL:
- 3BAB: 2E4D       	B0MOV A, 0x4D
- 3BAC: 2FE8       	B0MOV @HL, A
- 3BAD: 1680       	INCMS 0x80
- 3BAE: 0000       	NOP
- 3BAF: 2E4E       	B0MOV A, 0x4E
- 3BB0: 2FE8       	B0MOV @HL, A
- 3BB1: 0E00       	RET
+ 3BAC: 2E4D       	B0MOV A, 0x4D
+ 3BAD: 2FE8       	B0MOV @HL, A
+ 3BAE: 1680       	INCMS 0x80
+ 3BAF: 0000       	NOP
+ 3BB0: 2E4E       	B0MOV A, 0x4E
+ 3BB1: 2FE8       	B0MOV @HL, A
+ 3BB2: 0E00       	RET
+__GetRamToReg@RTL:
+ 3BB3: 0383       	B0ADD Z, A
+ 3BB4: 0383       	B0ADD Z, A
+ 3BB5: 2D01       	MOV A, #01h
+ 3BB6: 0383       	B0ADD Z, A
+ 3BB7: 2EE7       	B0MOV A, @YZ
+ 3BB8: 2F82       	B0MOV R, A
+ 3BB9: 2DFF       	MOV A, #ffh
+__Get1ByteRamToReg:
+ 3BBA: 0383       	B0ADD Z, A
+ 3BBB: 2EE7       	B0MOV A, @YZ
+ 3BBC: 0E00       	RET
 __Get4ByteParaToDest@RTL:
- 3BB2: 3700       	B0MOV 0x87, #00h
- 3BB3: 2F00       	B0MOV 0x00, A
- 3BB4: 2EE7       	B0MOV A, @YZ
- 3BB5: 2F4D       	B0MOV 0x4D, A
- 3BB6: 1683       	INCMS 0x83
- 3BB7: 0000       	NOP
- 3BB8: 2EE7       	B0MOV A, @YZ
- 3BB9: 2F4E       	B0MOV 0x4E, A
- 3BBA: 1683       	INCMS 0x83
- 3BBB: 0000       	NOP
- 3BBC: 2EE7       	B0MOV A, @YZ
- 3BBD: 2F4F       	B0MOV 0x4F, A
- 3BBE: 1683       	INCMS 0x83
- 3BBF: 0000       	NOP
- 3BC0: 2EE7       	B0MOV A, @YZ
- 3BC1: 2F50       	B0MOV 0x50, A
- 3BC2: 2E00       	B0MOV A, 0x00
- 3BC3: 0E00       	RET
+ 3BBD: 3700       	B0MOV 0x87, #00h
+ 3BBE: 2F00       	B0MOV 0x00, A
+ 3BBF: 2EE7       	B0MOV A, @YZ
+ 3BC0: 2F4D       	B0MOV 0x4D, A
+ 3BC1: 1683       	INCMS 0x83
+ 3BC2: 0000       	NOP
+ 3BC3: 2EE7       	B0MOV A, @YZ
+ 3BC4: 2F4E       	B0MOV 0x4E, A
+ 3BC5: 1683       	INCMS 0x83
+ 3BC6: 0000       	NOP
+ 3BC7: 2EE7       	B0MOV A, @YZ
+ 3BC8: 2F4F       	B0MOV 0x4F, A
+ 3BC9: 1683       	INCMS 0x83
+ 3BCA: 0000       	NOP
+ 3BCB: 2EE7       	B0MOV A, @YZ
+ 3BCC: 2F50       	B0MOV 0x50, A
+ 3BCD: 2E00       	B0MOV A, 0x00
+ 3BCE: 0E00       	RET
 __Get4ByteRomToLArg:
- 3BC4: 3700       	B0MOV 0x87, #00h
- 3BC5: 2F55       	B0MOV 0x55, A
- 3BC6: 2E82       	B0MOV A, R
- 3BC7: 2F56       	B0MOV 0x56, A
- 3BC8: 2B00       	CLR 0x00
- 3BC9: 0D00       	MOVC
- 3BCA: 2F4D       	B0MOV 0x4D, A
- 3BCB: 2E82       	B0MOV A, R
- 3BCC: 2F4E       	B0MOV 0x4E, A
- 3BCD: 2D01       	MOV A, #01h
- 3BCE: 0383       	B0ADD Z, A
- 3BCF: 2D00       	MOV A, #00h
- 3BD0: 1184       	ADC 0x84, A
- 3BD1: 1100       	ADC 0x00, A
- 3BD2: 0D00       	MOVC
- 3BD3: 2F4F       	B0MOV 0x4F, A
- 3BD4: 2E82       	B0MOV A, R
- 3BD5: 2F50       	B0MOV 0x50, A
- 3BD6: 2E56       	B0MOV A, 0x56
- 3BD7: 2F82       	B0MOV R, A
- 3BD8: 2E55       	B0MOV A, 0x55
- 3BD9: 0E00       	RET
+ 3BCF: 3700       	B0MOV 0x87, #00h
+ 3BD0: 2F55       	B0MOV 0x55, A
+ 3BD1: 2E82       	B0MOV A, R
+ 3BD2: 2F56       	B0MOV 0x56, A
+ 3BD3: 2B00       	CLR 0x00
+ 3BD4: 0D00       	MOVC
+ 3BD5: 2F4D       	B0MOV 0x4D, A
+ 3BD6: 2E82       	B0MOV A, R
+ 3BD7: 2F4E       	B0MOV 0x4E, A
+ 3BD8: 2D01       	MOV A, #01h
+ 3BD9: 0383       	B0ADD Z, A
+ 3BDA: 2D00       	MOV A, #00h
+ 3BDB: 1184       	ADC 0x84, A
+ 3BDC: 1100       	ADC 0x00, A
+ 3BDD: 0D00       	MOVC
+ 3BDE: 2F4F       	B0MOV 0x4F, A
+ 3BDF: 2E82       	B0MOV A, R
+ 3BE0: 2F50       	B0MOV 0x50, A
+ 3BE1: 2E56       	B0MOV A, 0x56
+ 3BE2: 2F82       	B0MOV R, A
+ 3BE3: 2E55       	B0MOV A, 0x55
+ 3BE4: 0E00       	RET
 __Get4ByteRamToRArg:
- 3BDA: 3700       	B0MOV 0x87, #00h
- 3BDB: 2F83       	B0MOV Z, A
- 3BDC: 2E82       	B0MOV A, R
- 3BDD: 2F84       	B0MOV Y, A
- 3BDE: FF66       	CALL 0x3F66
- 3BDF: 0E00       	RET
+ 3BE5: 3700       	B0MOV 0x87, #00h
+ 3BE6: 2F83       	B0MOV Z, A
+ 3BE7: 2E82       	B0MOV A, R
+ 3BE8: 2F84       	B0MOV Y, A
+ 3BE9: FF7A       	CALL 0x3F7A
+ 3BEA: 0E00       	RET
 __Get4ByteRomToRArg:
- 3BE0: 3700       	B0MOV 0x87, #00h
- 3BE1: 2F83       	B0MOV Z, A
- 3BE2: 2E82       	B0MOV A, R
- 3BE3: 2F84       	B0MOV Y, A
- 3BE4: FF20       	CALL 0x3F20
- 3BE5: 0E00       	RET
+ 3BEB: 3700       	B0MOV 0x87, #00h
+ 3BEC: 2F83       	B0MOV Z, A
+ 3BED: 2E82       	B0MOV A, R
+ 3BEE: 2F84       	B0MOV Y, A
+ 3BEF: FF34       	CALL 0x3F34
+ 3BF0: 0E00       	RET
 __Get4BytePara@RTL:
- 3BE6: FBB2       	CALL 0x3BB2
- 3BE7: 2F83       	B0MOV Z, A
- 3BE8: 2E82       	B0MOV A, R
- 3BE9: 2F84       	B0MOV Y, A
- 3BEA: FF66       	CALL 0x3F66
- 3BEB: 0E00       	RET
+ 3BF1: FBBD       	CALL 0x3BBD
+ 3BF2: 2F83       	B0MOV Z, A
+ 3BF3: 2E82       	B0MOV A, R
+ 3BF4: 2F84       	B0MOV Y, A
+ 3BF5: FF7A       	CALL 0x3F7A
+ 3BF6: 0E00       	RET
 __Get4ByteRamRom:
- 3BEC: FBB2       	CALL 0x3BB2
- 3BED: 2F83       	B0MOV Z, A
- 3BEE: 2E82       	B0MOV A, R
- 3BEF: 2F84       	B0MOV Y, A
- 3BF0: FF20       	CALL 0x3F20
- 3BF1: 0E00       	RET
+ 3BF7: FBBD       	CALL 0x3BBD
+ 3BF8: 2F83       	B0MOV Z, A
+ 3BF9: 2E82       	B0MOV A, R
+ 3BFA: 2F84       	B0MOV Y, A
+ 3BFB: FF34       	CALL 0x3F34
+ 3BFC: 0E00       	RET
 __Get4ByteRomRam:
- 3BF2: FBC4       	CALL 0x3BC4
- 3BF3: 2F83       	B0MOV Z, A
- 3BF4: 2E82       	B0MOV A, R
- 3BF5: 2F84       	B0MOV Y, A
- 3BF6: FF66       	CALL 0x3F66
- 3BF7: 0E00       	RET
+ 3BFD: FBCF       	CALL 0x3BCF
+ 3BFE: 2F83       	B0MOV Z, A
+ 3BFF: 2E82       	B0MOV A, R
+ 3C00: 2F84       	B0MOV Y, A
+ 3C01: FF7A       	CALL 0x3F7A
+ 3C02: 0E00       	RET
 __Get4ByteRomRom:
- 3BF8: FBC4       	CALL 0x3BC4
- 3BF9: 2F83       	B0MOV Z, A
- 3BFA: 2E82       	B0MOV A, R
- 3BFB: 2F84       	B0MOV Y, A
- 3BFC: FF20       	CALL 0x3F20
- 3BFD: 0E00       	RET
+ 3C03: FBCF       	CALL 0x3BCF
+ 3C04: 2F83       	B0MOV Z, A
+ 3C05: 2E82       	B0MOV A, R
+ 3C06: 2F84       	B0MOV Y, A
+ 3C07: FF34       	CALL 0x3F34
+ 3C08: 0E00       	RET
 __Get4ByteRamCst:
- 3BFE: 3700       	B0MOV 0x87, #00h
- 3BFF: 2F51       	B0MOV 0x51, A
- 3C00: 2E82       	B0MOV A, R
- 3C01: 2F52       	B0MOV 0x52, A
- 3C02: 2E83       	B0MOV A, Z
- 3C03: 2F53       	B0MOV 0x53, A
- 3C04: 2E84       	B0MOV A, Y
- 3C05: 2F54       	B0MOV 0x54, A
- 3C06: 0E00       	RET
+ 3C09: 3700       	B0MOV 0x87, #00h
+ 3C0A: 2F51       	B0MOV 0x51, A
+ 3C0B: 2E82       	B0MOV A, R
+ 3C0C: 2F52       	B0MOV 0x52, A
+ 3C0D: 2E83       	B0MOV A, Z
+ 3C0E: 2F53       	B0MOV 0x53, A
+ 3C0F: 2E84       	B0MOV A, Y
+ 3C10: 2F54       	B0MOV 0x54, A
+ 3C11: 0E00       	RET
 __Get4ByteRamCstCmp:
- 3C07: 3700       	B0MOV 0x87, #00h
- 3C08: 2F51       	B0MOV 0x51, A
- 3C09: 2E82       	B0MOV A, R
- 3C0A: 2F52       	B0MOV 0x52, A
- 3C0B: 2E80       	B0MOV A, L
- 3C0C: 2F53       	B0MOV 0x53, A
- 3C0D: 2E81       	B0MOV A, H
- 3C0E: 2F54       	B0MOV 0x54, A
- 3C0F: FBB2       	CALL 0x3BB2
- 3C10: 0E00       	RET
+ 3C12: 3700       	B0MOV 0x87, #00h
+ 3C13: 2F51       	B0MOV 0x51, A
+ 3C14: 2E82       	B0MOV A, R
+ 3C15: 2F52       	B0MOV 0x52, A
+ 3C16: 2E80       	B0MOV A, L
+ 3C17: 2F53       	B0MOV 0x53, A
+ 3C18: 2E81       	B0MOV A, H
+ 3C19: 2F54       	B0MOV 0x54, A
+ 3C1A: FBBD       	CALL 0x3BBD
+ 3C1B: 0E00       	RET
 __Store4ByteLArg2HL:
- 3C11: FBAB       	CALL 0x3BAB
+ 3C1C: FBAC       	CALL 0x3BAC
 __StoreHbyteLArg2HL:
- 3C12: 1680       	INCMS 0x80
- 3C13: 0000       	NOP
- 3C14: 2E4F       	B0MOV A, 0x4F
- 3C15: 2FE8       	B0MOV @HL, A
- 3C16: 1680       	INCMS 0x80
- 3C17: 0000       	NOP
- 3C18: 2E50       	B0MOV A, 0x50
- 3C19: 2FE8       	B0MOV @HL, A
- 3C1A: 0E00       	RET
+ 3C1D: 1680       	INCMS 0x80
+ 3C1E: 0000       	NOP
+ 3C1F: 2E4F       	B0MOV A, 0x4F
+ 3C20: 2FE8       	B0MOV @HL, A
+ 3C21: 1680       	INCMS 0x80
+ 3C22: 0000       	NOP
+ 3C23: 2E50       	B0MOV A, 0x50
+ 3C24: 2FE8       	B0MOV @HL, A
+ 3C25: 0E00       	RET
 _Function_Fever_alarm_code:
                   	                  	
                   	                  	
@@ -29442,115 +29456,115 @@ _Function_Fever_alarm_code:
                   	                  	void Fever_alarm(int16 Temp)
                   	                  	{
                   	                  	    LED_CloseAll();
- 3C1B: C871       	CALL 0x0871
+ 3C26: C871       	CALL 0x0871
 L70:
                   	                  	    uStaFlag.bits.Fever = 0;
- 3C1C: 3700       	B0MOV 0x87, #00h
- 3C1D: 4014       	BCLR 0x14.0
+ 3C27: 3700       	B0MOV 0x87, #00h
+ 3C28: 4014       	BCLR 0x14.0
 L71:
                   	                  	    //LED_White_Dis();
                   	                  	
                   	                  	#if Func_3color
                   	                  	    if (uSetFlag.bits.Unit)
- 3C1E: 587F       	BTS1 0x7F.0
- 3C1F: BC37       	JMP 0x3C37
+ 3C29: 587F       	BTS1 0x7F.0
+ 3C2A: BC42       	JMP 0x3C42
 L72:
                   	                  	    {
                   	                  	        //温度＜37.3显示绿光
                   	                  	        if ( Temp < (int16)SlightTempF )
- 3C20: 3403       	B0MOV 0x84, #03h
- 3C21: 3300       	B0MOV 0x83, #00h
- 3C22: 2DB6       	MOV A, #b6h
- 3C23: 3226       	B0MOV 0x82, #26h
- 3C24: FBA6       	CALL 0x3BA6
- 3C25: C18D       	CALL 0x018D
- 3C26: 7286       	B0BTS0 PFLAG.2
- 3C27: BC2A       	JMP 0x3C2A
+ 3C2B: 3403       	B0MOV 0x84, #03h
+ 3C2C: 3300       	B0MOV 0x83, #00h
+ 3C2D: 2DB6       	MOV A, #b6h
+ 3C2E: 3226       	B0MOV 0x82, #26h
+ 3C2F: FBA7       	CALL 0x3BA7
+ 3C30: C18D       	CALL 0x018D
+ 3C31: 7286       	B0BTS0 PFLAG.2
+ 3C32: BC35       	JMP 0x3C35
 L75:
                   	                  	        {
                   	                  	            LED_Green_En();
- 3C28: 65D5       	B0BCLR P5.5
+ 3C33: 65D5       	B0BCLR P5.5
 L80:
                   	                  	        }
- 3C29: BC4D       	JMP 0x3C4D
+ 3C34: BC58       	JMP 0x3C58
 L55:
                   	                  	        //温度>=37.8显示红光
                   	                  	        else if ( Temp >= (int16)FeverTempF )
- 3C2A: 3403       	B0MOV 0x84, #03h
- 3C2B: 3300       	B0MOV 0x83, #00h
- 3C2C: 2D10       	MOV A, #10h
- 3C2D: 3227       	B0MOV 0x82, #27h
- 3C2E: FBA6       	CALL 0x3BA6
- 3C2F: C18D       	CALL 0x018D
- 3C30: 7A86       	B0BTS1 PFLAG.2
- 3C31: BC35       	JMP 0x3C35
+ 3C35: 3403       	B0MOV 0x84, #03h
+ 3C36: 3300       	B0MOV 0x83, #00h
+ 3C37: 2D10       	MOV A, #10h
+ 3C38: 3227       	B0MOV 0x82, #27h
+ 3C39: FBA7       	CALL 0x3BA7
+ 3C3A: C18D       	CALL 0x018D
+ 3C3B: 7A86       	B0BTS1 PFLAG.2
+ 3C3C: BC40       	JMP 0x3C40
 L86:
                   	                  	        {
                   	                  	            LED_Red_En();
- 3C32: 66D5       	B0BCLR P5.6
+ 3C3D: 66D5       	B0BCLR P5.6
 L91:
                   	                  	            uStaFlag.bits.Fever = 1;
- 3C33: 4814       	BSET 0x14.0
+ 3C3E: 4814       	BSET 0x14.0
 L95:
                   	                  	        }
- 3C34: BC4D       	JMP 0x3C4D
+ 3C3F: BC58       	JMP 0x3C58
 L57:
                   	                  	        //其他显示黄光
                   	                  	        else
                   	                  	        {
                   	                  	            LED_Yellow_En();
- 3C35: 67D5       	B0BCLR P5.7
+ 3C40: 67D5       	B0BCLR P5.7
 L102:
                   	                  	        }
                   	                  	    }
- 3C36: BC4D       	JMP 0x3C4D
+ 3C41: BC58       	JMP 0x3C58
 L51:
                   	                  	    else
                   	                  	    {
                   	                  	        //温度＜37.3显示绿光
                   	                  	        if ( Temp < (int16)SlightTempC )
- 3C37: 3403       	B0MOV 0x84, #03h
- 3C38: 3300       	B0MOV 0x83, #00h
- 3C39: 2D92       	MOV A, #92h
- 3C3A: 320E       	B0MOV 0x82, #0Eh
- 3C3B: FBA6       	CALL 0x3BA6
- 3C3C: C18D       	CALL 0x018D
- 3C3D: 7286       	B0BTS0 PFLAG.2
- 3C3E: BC41       	JMP 0x3C41
+ 3C42: 3403       	B0MOV 0x84, #03h
+ 3C43: 3300       	B0MOV 0x83, #00h
+ 3C44: 2D92       	MOV A, #92h
+ 3C45: 320E       	B0MOV 0x82, #0Eh
+ 3C46: FBA7       	CALL 0x3BA7
+ 3C47: C18D       	CALL 0x018D
+ 3C48: 7286       	B0BTS0 PFLAG.2
+ 3C49: BC4C       	JMP 0x3C4C
 L112:
                   	                  	        {
                   	                  	            LED_Green_En();
- 3C3F: 65D5       	B0BCLR P5.5
+ 3C4A: 65D5       	B0BCLR P5.5
 L117:
                   	                  	        }
- 3C40: BC4D       	JMP 0x3C4D
+ 3C4B: BC58       	JMP 0x3C58
 L61:
                   	                  	        //温度>=37.8显示红光
                   	                  	        else if ( Temp >= (int16)FeverTempC )
- 3C41: 3403       	B0MOV 0x84, #03h
- 3C42: 3300       	B0MOV 0x83, #00h
- 3C43: 2DC4       	MOV A, #c4h
- 3C44: 320E       	B0MOV 0x82, #0Eh
- 3C45: FBA6       	CALL 0x3BA6
- 3C46: C18D       	CALL 0x018D
- 3C47: 7A86       	B0BTS1 PFLAG.2
- 3C48: BC4C       	JMP 0x3C4C
+ 3C4C: 3403       	B0MOV 0x84, #03h
+ 3C4D: 3300       	B0MOV 0x83, #00h
+ 3C4E: 2DC4       	MOV A, #c4h
+ 3C4F: 320E       	B0MOV 0x82, #0Eh
+ 3C50: FBA7       	CALL 0x3BA7
+ 3C51: C18D       	CALL 0x018D
+ 3C52: 7A86       	B0BTS1 PFLAG.2
+ 3C53: BC57       	JMP 0x3C57
 L123:
                   	                  	        {
                   	                  	            LED_Red_En();
- 3C49: 66D5       	B0BCLR P5.6
+ 3C54: 66D5       	B0BCLR P5.6
 L128:
                   	                  	            uStaFlag.bits.Fever = 1;
- 3C4A: 4814       	BSET 0x14.0
+ 3C55: 4814       	BSET 0x14.0
 L132:
                   	                  	        }
- 3C4B: BC4D       	JMP 0x3C4D
+ 3C56: BC58       	JMP 0x3C58
 L63:
                   	                  	        //其他显示黄光
                   	                  	        else
                   	                  	        {
                   	                  	            LED_Yellow_En();
- 3C4C: 67D5       	B0BCLR P5.7
+ 3C57: 67D5       	B0BCLR P5.7
 L139:
                   	                  	        }
                   	                  	    }
@@ -29584,7 +29598,7 @@ L139:
                   	                  	    }
                   	                  	#endif
                   	                  	}
- 3C4D: 0E00       	RET
+ 3C58: 0E00       	RET
 _Function_LeapYear_Judge_code:
                   	                  	
                   	                  	/**************************************************************************
@@ -29601,70 +29615,70 @@ _Function_LeapYear_Judge_code:
                   	                  	uint8 LeapYear_Judge( uint16 L_Buf )
                   	                  	{
                   	                  	    HexToBcd(L_Buf);
- 3C4E: 1E05       	MOV A, 0x05
- 3C4F: 1F00       	MOV 0x00, A
- 3C50: 1E06       	MOV A, 0x06
- 3C51: 1F01       	MOV 0x01, A
- 3C52: C310       	CALL 0x0310
+ 3C59: 1E05       	MOV A, 0x05
+ 3C5A: 1F00       	MOV 0x00, A
+ 3C5B: 1E06       	MOV A, 0x06
+ 3C5C: 1F01       	MOV 0x01, A
+ 3C5D: C310       	CALL 0x0310
 L159:
                   	                  	    if( Hex2Bcd[0] == 0 )
- 3C53: 3701       	B0MOV 0x87, #01h
- 3C54: 1E1F       	MOV A, 0x1F
- 3C55: 0600       	CMPRS A, #00h
- 3C56: BC67       	JMP 0x3C67
+ 3C5E: 3701       	B0MOV 0x87, #01h
+ 3C5F: 1E1F       	MOV A, 0x1F
+ 3C60: 0600       	CMPRS A, #00h
+ 3C61: BC72       	JMP 0x3C72
 L160:
                   	                  	    {
                   	                  	        if( (L_Buf & 0x000F) == 0)
- 3C57: 3100       	B0MOV 0x81, #00h
- 3C58: 3005       	B0MOV 0x80, #05h
- 3C59: 3403       	B0MOV 0x84, #03h
- 3C5A: 3305       	B0MOV 0x83, #05h
- 3C5B: 3200       	B0MOV 0x82, #00h
- 3C5C: 2D0F       	MOV A, #0fh
- 3C5D: FBA6       	CALL 0x3BA6
- 3C5E: F816       	CALL 0x3816
- 3C5F: 2E06       	B0MOV A, 0x06
- 3C60: 1805       	OR A, 0x05
- 3C61: 7886       	B0BTS1 0x86.0
- 3C62: BC65       	JMP 0x3C65
+ 3C62: 3100       	B0MOV 0x81, #00h
+ 3C63: 3005       	B0MOV 0x80, #05h
+ 3C64: 3403       	B0MOV 0x84, #03h
+ 3C65: 3305       	B0MOV 0x83, #05h
+ 3C66: 3200       	B0MOV 0x82, #00h
+ 3C67: 2D0F       	MOV A, #0fh
+ 3C68: FBA7       	CALL 0x3BA7
+ 3C69: F816       	CALL 0x3816
+ 3C6A: 2E06       	B0MOV A, 0x06
+ 3C6B: 1805       	OR A, 0x05
+ 3C6C: 7886       	B0BTS1 0x86.0
+ 3C6D: BC70       	JMP 0x3C70
 L163:
                   	                  	            return 1;
- 3C63: 2D01       	MOV A, #01h
- 3C64: BC76       	JMP 0x3C76
+ 3C6E: 2D01       	MOV A, #01h
+ 3C6F: BC81       	JMP 0x3C81
 L152:
                   	                  	        else
                   	                  	            return 0;
- 3C65: 2D00       	MOV A, #00h
- 3C66: BC76       	JMP 0x3C76
+ 3C70: 2D00       	MOV A, #00h
+ 3C71: BC81       	JMP 0x3C81
 L165:
                   	                  	    }
                   	                  	    else
                   	                  	    {
                   	                  	        if( (L_Buf & 0x0003) == 0)
- 3C67: 3100       	B0MOV 0x81, #00h
- 3C68: 3005       	B0MOV 0x80, #05h
- 3C69: 3403       	B0MOV 0x84, #03h
- 3C6A: 3305       	B0MOV 0x83, #05h
- 3C6B: 3200       	B0MOV 0x82, #00h
- 3C6C: 2D03       	MOV A, #03h
- 3C6D: FBA6       	CALL 0x3BA6
- 3C6E: F816       	CALL 0x3816
- 3C6F: 2E06       	B0MOV A, 0x06
- 3C70: 1805       	OR A, 0x05
- 3C71: 7886       	B0BTS1 0x86.0
- 3C72: BC75       	JMP 0x3C75
+ 3C72: 3100       	B0MOV 0x81, #00h
+ 3C73: 3005       	B0MOV 0x80, #05h
+ 3C74: 3403       	B0MOV 0x84, #03h
+ 3C75: 3305       	B0MOV 0x83, #05h
+ 3C76: 3200       	B0MOV 0x82, #00h
+ 3C77: 2D03       	MOV A, #03h
+ 3C78: FBA7       	CALL 0x3BA7
+ 3C79: F816       	CALL 0x3816
+ 3C7A: 2E06       	B0MOV A, 0x06
+ 3C7B: 1805       	OR A, 0x05
+ 3C7C: 7886       	B0BTS1 0x86.0
+ 3C7D: BC80       	JMP 0x3C80
 L170:
                   	                  	            return 1;
- 3C73: 2D01       	MOV A, #01h
- 3C74: BC76       	JMP 0x3C76
+ 3C7E: 2D01       	MOV A, #01h
+ 3C7F: BC81       	JMP 0x3C81
 L154:
                   	                  	        else
                   	                  	            return 0;
- 3C75: 2D00       	MOV A, #00h
+ 3C80: 2D00       	MOV A, #00h
 L172:
                   	                  	    }
                   	                  	}
- 3C76: 0E00       	RET
+ 3C81: 0E00       	RET
 _Function_CToF_code:
                   	                  	
                   	                  	/**************************************************************************
@@ -29699,242 +29713,252 @@ _Function_CToF_code:
                   	                  	int16 CToF(int16 L_Temp)
                   	                  	{
                   	                  	    if( uSetFlag.bits.Unit )
- 3C77: 3700       	B0MOV 0x87, #00h
- 3C78: 587F       	BTS1 0x7F.0
- 3C79: BCE5       	JMP 0x3CE5
+ 3C82: 3700       	B0MOV 0x87, #00h
+ 3C83: 587F       	BTS1 0x7F.0
+ 3C84: BCF0       	JMP 0x3CF0
 L186:
                   	                  	    {
                   	                  	        if( L_Temp < 0 )
- 3C7A: 3403       	B0MOV 0x84, #03h
- 3C7B: 3302       	B0MOV 0x83, #02h
- 3C7C: 2D00       	MOV A, #00h
- 3C7D: 3200       	B0MOV 0x82, #00h
- 3C7E: FBA6       	CALL 0x3BA6
- 3C7F: C18D       	CALL 0x018D
- 3C80: 7286       	B0BTS0 0x86.2
- 3C81: BCB8       	JMP 0x3CB8
+ 3C85: 3403       	B0MOV 0x84, #03h
+ 3C86: 3302       	B0MOV 0x83, #02h
+ 3C87: 2D00       	MOV A, #00h
+ 3C88: 3200       	B0MOV 0x82, #00h
+ 3C89: FBA7       	CALL 0x3BA7
+ 3C8A: C18D       	CALL 0x018D
+ 3C8B: 7286       	B0BTS0 0x86.2
+ 3C8C: BCC3       	JMP 0x3CC3
 L189:
                   	                  	        {
                   	                  	            L_Temp = labs(L_Temp);
- 3C82: 3703       	B0MOV 0x87, #03h
- 3C83: 1E02       	MOV A, 0x02
- 3C84: 1F00       	MOV 0x00, A
- 3C85: 1E03       	MOV A, 0x03
- 3C86: 1F01       	MOV 0x01, A
- 3C87: FE25       	CALL 0x3E25
- 3C88: 1F02       	MOV 0x02, A
- 3C89: 2E82       	B0MOV A, R
- 3C8A: 1F03       	MOV 0x03, A
+ 3C8D: 3703       	B0MOV 0x87, #03h
+ 3C8E: 1E02       	MOV A, 0x02
+ 3C8F: 1F00       	MOV 0x00, A
+ 3C90: 1E03       	MOV A, 0x03
+ 3C91: 1F01       	MOV 0x01, A
+ 3C92: FE39       	CALL 0x3E39
+ 3C93: 1F02       	MOV 0x02, A
+ 3C94: 2E82       	B0MOV A, R
+ 3C95: 1F03       	MOV 0x03, A
 L192:
                   	                  	            // L_Temp = L_Temp << 1;
                   	                  	            // L_Temp = L_Temp - L_Temp/10;
                   	                  	            L_Temp = L_Temp*1.8;
- 3C8B: 3100       	B0MOV 0x81, #00h
- 3C8C: 3005       	B0MOV 0x80, #05h
- 3C8D: 1E02       	MOV A, 0x02
- 3C8E: 3700       	B0MOV 0x87, #00h
- 3C8F: 1F4D       	MOV 0x4D, A
- 3C90: 3703       	B0MOV 0x87, #03h
- 3C91: 1E03       	MOV A, 0x03
- 3C92: 3700       	B0MOV 0x87, #00h
- 3C93: 1F4E       	MOV 0x4E, A
- 3C94: C211       	CALL 0x0211
- 3C95: 2E05       	B0MOV A, 0x05
- 3C96: 1F4D       	MOV 0x4D, A
- 3C97: 2E06       	B0MOV A, 0x06
- 3C98: 1F4E       	MOV 0x4E, A
- 3C99: 2E07       	B0MOV A, 0x07
- 3C9A: 1F4F       	MOV 0x4F, A
- 3C9B: 2E08       	B0MOV A, 0x08
- 3C9C: 1F50       	MOV 0x50, A
- 3C9D: 2D66       	MOV A, #66h
- 3C9E: 1F51       	MOV 0x51, A
- 3C9F: 1F52       	MOV 0x52, A
- 3CA0: 2DE6       	MOV A, #e6h
- 3CA1: 1F53       	MOV 0x53, A
- 3CA2: 2D3F       	MOV A, #3fh
- 3CA3: 1F54       	MOV 0x54, A
- 3CA4: 3100       	B0MOV 0x81, #00h
- 3CA5: 3005       	B0MOV 0x80, #05h
- 3CA6: C065       	CALL 0x0065
- 3CA7: 3103       	B0MOV 0x81, #03h
- 3CA8: 3002       	B0MOV 0x80, #02h
- 3CA9: 2E05       	B0MOV A, 0x05
- 3CAA: 1F4D       	MOV 0x4D, A
- 3CAB: 2E06       	B0MOV A, 0x06
- 3CAC: 1F4E       	MOV 0x4E, A
- 3CAD: 2E07       	B0MOV A, 0x07
- 3CAE: 1F4F       	MOV 0x4F, A
- 3CAF: 2E08       	B0MOV A, 0x08
- 3CB0: 1F50       	MOV 0x50, A
- 3CB1: C1B3       	CALL 0x01B3
+ 3C96: 3100       	B0MOV 0x81, #00h
+ 3C97: 3005       	B0MOV 0x80, #05h
+ 3C98: 1E02       	MOV A, 0x02
+ 3C99: 3700       	B0MOV 0x87, #00h
+ 3C9A: 1F4D       	MOV 0x4D, A
+ 3C9B: 3703       	B0MOV 0x87, #03h
+ 3C9C: 1E03       	MOV A, 0x03
+ 3C9D: 3700       	B0MOV 0x87, #00h
+ 3C9E: 1F4E       	MOV 0x4E, A
+ 3C9F: C211       	CALL 0x0211
+ 3CA0: 2E05       	B0MOV A, 0x05
+ 3CA1: 1F4D       	MOV 0x4D, A
+ 3CA2: 2E06       	B0MOV A, 0x06
+ 3CA3: 1F4E       	MOV 0x4E, A
+ 3CA4: 2E07       	B0MOV A, 0x07
+ 3CA5: 1F4F       	MOV 0x4F, A
+ 3CA6: 2E08       	B0MOV A, 0x08
+ 3CA7: 1F50       	MOV 0x50, A
+ 3CA8: 2D66       	MOV A, #66h
+ 3CA9: 1F51       	MOV 0x51, A
+ 3CAA: 1F52       	MOV 0x52, A
+ 3CAB: 2DE6       	MOV A, #e6h
+ 3CAC: 1F53       	MOV 0x53, A
+ 3CAD: 2D3F       	MOV A, #3fh
+ 3CAE: 1F54       	MOV 0x54, A
+ 3CAF: 3100       	B0MOV 0x81, #00h
+ 3CB0: 3005       	B0MOV 0x80, #05h
+ 3CB1: C065       	CALL 0x0065
+ 3CB2: 3103       	B0MOV 0x81, #03h
+ 3CB3: 3002       	B0MOV 0x80, #02h
+ 3CB4: 2E05       	B0MOV A, 0x05
+ 3CB5: 1F4D       	MOV 0x4D, A
+ 3CB6: 2E06       	B0MOV A, 0x06
+ 3CB7: 1F4E       	MOV 0x4E, A
+ 3CB8: 2E07       	B0MOV A, 0x07
+ 3CB9: 1F4F       	MOV 0x4F, A
+ 3CBA: 2E08       	B0MOV A, 0x08
+ 3CBB: 1F50       	MOV 0x50, A
+ 3CBC: C1B3       	CALL 0x01B3
 L193:
                   	                  	            L_Temp = 0x0C80 - L_Temp;
- 3CB2: 2D80       	MOV A, #80h
- 3CB3: 3703       	B0MOV 0x87, #03h
- 3CB4: 2302       	SUB 0x02, A
- 3CB5: 2D0C       	MOV A, #0ch
- 3CB6: 2103       	SBC 0x03, A
+ 3CBD: 2D80       	MOV A, #80h
+ 3CBE: 3703       	B0MOV 0x87, #03h
+ 3CBF: 2302       	SUB 0x02, A
+ 3CC0: 2D0C       	MOV A, #0ch
+ 3CC1: 2103       	SBC 0x03, A
 L194:
                   	                  	        }
- 3CB7: BCE5       	JMP 0x3CE5
+ 3CC2: BCF0       	JMP 0x3CF0
 L181:
                   	                  	        else
                   	                  	        {
                   	                  	            L_Temp = L_Temp*1.8;
- 3CB8: 3100       	B0MOV 0x81, #00h
- 3CB9: 3005       	B0MOV 0x80, #05h
- 3CBA: 3703       	B0MOV 0x87, #03h
- 3CBB: 1E02       	MOV A, 0x02
- 3CBC: 3700       	B0MOV 0x87, #00h
- 3CBD: 1F4D       	MOV 0x4D, A
- 3CBE: 3703       	B0MOV 0x87, #03h
- 3CBF: 1E03       	MOV A, 0x03
- 3CC0: 3700       	B0MOV 0x87, #00h
- 3CC1: 1F4E       	MOV 0x4E, A
- 3CC2: C211       	CALL 0x0211
- 3CC3: 2E05       	B0MOV A, 0x05
- 3CC4: 1F4D       	MOV 0x4D, A
- 3CC5: 2E06       	B0MOV A, 0x06
- 3CC6: 1F4E       	MOV 0x4E, A
- 3CC7: 2E07       	B0MOV A, 0x07
- 3CC8: 1F4F       	MOV 0x4F, A
- 3CC9: 2E08       	B0MOV A, 0x08
- 3CCA: 1F50       	MOV 0x50, A
- 3CCB: 2D66       	MOV A, #66h
- 3CCC: 1F51       	MOV 0x51, A
- 3CCD: 1F52       	MOV 0x52, A
- 3CCE: 2DE6       	MOV A, #e6h
- 3CCF: 1F53       	MOV 0x53, A
- 3CD0: 2D3F       	MOV A, #3fh
- 3CD1: 1F54       	MOV 0x54, A
- 3CD2: 3100       	B0MOV 0x81, #00h
- 3CD3: 3005       	B0MOV 0x80, #05h
- 3CD4: C065       	CALL 0x0065
- 3CD5: 3103       	B0MOV 0x81, #03h
- 3CD6: 3002       	B0MOV 0x80, #02h
- 3CD7: 2E05       	B0MOV A, 0x05
- 3CD8: 1F4D       	MOV 0x4D, A
- 3CD9: 2E06       	B0MOV A, 0x06
- 3CDA: 1F4E       	MOV 0x4E, A
- 3CDB: 2E07       	B0MOV A, 0x07
- 3CDC: 1F4F       	MOV 0x4F, A
- 3CDD: 2E08       	B0MOV A, 0x08
- 3CDE: 1F50       	MOV 0x50, A
- 3CDF: C1B3       	CALL 0x01B3
+ 3CC3: 3100       	B0MOV 0x81, #00h
+ 3CC4: 3005       	B0MOV 0x80, #05h
+ 3CC5: 3703       	B0MOV 0x87, #03h
+ 3CC6: 1E02       	MOV A, 0x02
+ 3CC7: 3700       	B0MOV 0x87, #00h
+ 3CC8: 1F4D       	MOV 0x4D, A
+ 3CC9: 3703       	B0MOV 0x87, #03h
+ 3CCA: 1E03       	MOV A, 0x03
+ 3CCB: 3700       	B0MOV 0x87, #00h
+ 3CCC: 1F4E       	MOV 0x4E, A
+ 3CCD: C211       	CALL 0x0211
+ 3CCE: 2E05       	B0MOV A, 0x05
+ 3CCF: 1F4D       	MOV 0x4D, A
+ 3CD0: 2E06       	B0MOV A, 0x06
+ 3CD1: 1F4E       	MOV 0x4E, A
+ 3CD2: 2E07       	B0MOV A, 0x07
+ 3CD3: 1F4F       	MOV 0x4F, A
+ 3CD4: 2E08       	B0MOV A, 0x08
+ 3CD5: 1F50       	MOV 0x50, A
+ 3CD6: 2D66       	MOV A, #66h
+ 3CD7: 1F51       	MOV 0x51, A
+ 3CD8: 1F52       	MOV 0x52, A
+ 3CD9: 2DE6       	MOV A, #e6h
+ 3CDA: 1F53       	MOV 0x53, A
+ 3CDB: 2D3F       	MOV A, #3fh
+ 3CDC: 1F54       	MOV 0x54, A
+ 3CDD: 3100       	B0MOV 0x81, #00h
+ 3CDE: 3005       	B0MOV 0x80, #05h
+ 3CDF: C065       	CALL 0x0065
+ 3CE0: 3103       	B0MOV 0x81, #03h
+ 3CE1: 3002       	B0MOV 0x80, #02h
+ 3CE2: 2E05       	B0MOV A, 0x05
+ 3CE3: 1F4D       	MOV 0x4D, A
+ 3CE4: 2E06       	B0MOV A, 0x06
+ 3CE5: 1F4E       	MOV 0x4E, A
+ 3CE6: 2E07       	B0MOV A, 0x07
+ 3CE7: 1F4F       	MOV 0x4F, A
+ 3CE8: 2E08       	B0MOV A, 0x08
+ 3CE9: 1F50       	MOV 0x50, A
+ 3CEA: C1B3       	CALL 0x01B3
 L199:
                   	                  	            // L_Temp = L_Temp << 1;
                   	                  	            // L_Temp = L_Temp - L_Temp/10;
                   	                  	            L_Temp += 0x0C80;
- 3CE0: 2D80       	MOV A, #80h
- 3CE1: 3703       	B0MOV 0x87, #03h
- 3CE2: 1302       	ADD 0x02, A
- 3CE3: 2D0C       	MOV A, #0ch
- 3CE4: 1103       	ADC 0x03, A
+ 3CEB: 2D80       	MOV A, #80h
+ 3CEC: 3703       	B0MOV 0x87, #03h
+ 3CED: 1302       	ADD 0x02, A
+ 3CEE: 2D0C       	MOV A, #0ch
+ 3CEF: 1103       	ADC 0x03, A
 L200:
                   	                  	        }
                   	                  	    }
                   	                  	    return L_Temp;
- 3CE5: 3703       	B0MOV 0x87, #03h
- 3CE6: 1E03       	MOV A, 0x03
- 3CE7: 2F82       	B0MOV R, A
- 3CE8: 1E02       	MOV A, 0x02
+ 3CF0: 3703       	B0MOV 0x87, #03h
+ 3CF1: 1E03       	MOV A, 0x03
+ 3CF2: 2F82       	B0MOV R, A
+ 3CF3: 1E02       	MOV A, 0x02
 L205:
                   	                  	}
- 3CE9: 0E00       	RET
+ 3CF4: 0E00       	RET
 __MovRomToReg@RTL:
- 3CEA: 3700       	B0MOV 0x87, #00h
- 3CEB: 2B00       	CLR 0x00
- 3CEC: 0A84       	RLC 0x84
- 3CED: 6784       	B0BCLR 0x84.7
- 3CEE: 0D00       	MOVC
- 3CEF: 7286       	B0BTS0 0x86.2
- 3CF0: 2E82       	B0MOV A, R
- 3CF1: 0E00       	RET
+ 3CF5: 3700       	B0MOV 0x87, #00h
+ 3CF6: 2B00       	CLR 0x00
+ 3CF7: 0A84       	RLC 0x84
+ 3CF8: 6784       	B0BCLR 0x84.7
+ 3CF9: 0D00       	MOVC
+ 3CFA: 7286       	B0BTS0 0x86.2
+ 3CFB: 2E82       	B0MOV A, R
+ 3CFC: 0E00       	RET
 __Mov4ByteRomToReg:
- 3CF2: 3700       	B0MOV 0x87, #00h
- 3CF3: 2B00       	CLR 0x00
- 3CF4: 0D00       	MOVC
- 3CF5: 2C80       	XCH A, 0x80
- 3CF6: 2E82       	B0MOV A, R
- 3CF7: 2C81       	XCH A, 0x81
- 3CF8: 2D01       	MOV A, #01h
- 3CF9: 0383       	B0ADD Z, A
- 3CFA: 2D00       	MOV A, #00h
- 3CFB: 1184       	ADC 0x84, A
- 3CFC: 1100       	ADC 0x00, A
- 3CFD: 0D00       	MOVC
- 3CFE: 2C80       	XCH A, 0x80
- 3CFF: 2F00       	B0MOV 0x00, A
- 3D00: 2E82       	B0MOV A, R
- 3D01: 2C81       	XCH A, 0x81
- 3D02: 2F82       	B0MOV R, A
- 3D03: 2E00       	B0MOV A, 0x00
- 3D04: 0E00       	RET
-__Mov4ByteRamToReg@RTL:
- 3D05: F995       	CALL 0x3995
- 3D06: 1683       	INCMS 0x83
- 3D07: 0000       	NOP
- 3D08: 2EE7       	B0MOV A, @YZ
- 3D09: 2F80       	B0MOV L, A
- 3D0A: 1683       	INCMS 0x83
- 3D0B: 0000       	NOP
- 3D0C: 2EE7       	B0MOV A, @YZ
- 3D0D: 2F81       	B0MOV H, A
+ 3CFD: 3700       	B0MOV 0x87, #00h
+ 3CFE: 2B00       	CLR 0x00
+ 3CFF: 0D00       	MOVC
+ 3D00: 2C80       	XCH A, 0x80
+ 3D01: 2E82       	B0MOV A, R
+ 3D02: 2C81       	XCH A, 0x81
+ 3D03: 2D01       	MOV A, #01h
+ 3D04: 0383       	B0ADD Z, A
+ 3D05: 2D00       	MOV A, #00h
+ 3D06: 1184       	ADC 0x84, A
+ 3D07: 1100       	ADC 0x00, A
+ 3D08: 0D00       	MOVC
+ 3D09: 2C80       	XCH A, 0x80
+ 3D0A: 2F00       	B0MOV 0x00, A
+ 3D0B: 2E82       	B0MOV A, R
+ 3D0C: 2C81       	XCH A, 0x81
+ 3D0D: 2F82       	B0MOV R, A
  3D0E: 2E00       	B0MOV A, 0x00
  3D0F: 0E00       	RET
-__Mov2ByteRamToRam@RTL:
+__Mov2ByteRamToReg@RTL:
  3D10: 3700       	B0MOV 0x87, #00h
  3D11: 2EE7       	B0MOV A, @YZ
- 3D12: 2FE8       	B0MOV @HL, A
+ 3D12: 2F00       	B0MOV 0x00, A
  3D13: 1683       	INCMS 0x83
  3D14: 0000       	NOP
- 3D15: 1680       	INCMS 0x80
- 3D16: 0000       	NOP
- 3D17: 2EE7       	B0MOV A, @YZ
- 3D18: 2FE8       	B0MOV @HL, A
- 3D19: 0E00       	RET
+ 3D15: 2EE7       	B0MOV A, @YZ
+ 3D16: 2F82       	B0MOV R, A
+ 3D17: 2E00       	B0MOV A, 0x00
+ 3D18: 0E00       	RET
+__Mov4ByteRamToReg@RTL:
+ 3D19: FD10       	CALL 0x3D10
+ 3D1A: 1683       	INCMS 0x83
+ 3D1B: 0000       	NOP
+ 3D1C: 2EE7       	B0MOV A, @YZ
+ 3D1D: 2F80       	B0MOV L, A
+ 3D1E: 1683       	INCMS 0x83
+ 3D1F: 0000       	NOP
+ 3D20: 2EE7       	B0MOV A, @YZ
+ 3D21: 2F81       	B0MOV H, A
+ 3D22: 2E00       	B0MOV A, 0x00
+ 3D23: 0E00       	RET
+__Mov2ByteRamToRam@RTL:
+ 3D24: 3700       	B0MOV 0x87, #00h
+ 3D25: 2EE7       	B0MOV A, @YZ
+ 3D26: 2FE8       	B0MOV @HL, A
+ 3D27: 1683       	INCMS 0x83
+ 3D28: 0000       	NOP
+ 3D29: 1680       	INCMS 0x80
+ 3D2A: 0000       	NOP
+ 3D2B: 2EE7       	B0MOV A, @YZ
+ 3D2C: 2FE8       	B0MOV @HL, A
+ 3D2D: 0E00       	RET
 __Mov4ByteRamToRam@RTL:
- 3D1A: FD10       	CALL 0x3D10
- 3D1B: 1683       	INCMS 0x83
- 3D1C: 0000       	NOP
- 3D1D: 1680       	INCMS 0x80
- 3D1E: 0000       	NOP
- 3D1F: FD10       	CALL 0x3D10
- 3D20: 0E00       	RET
+ 3D2E: FD24       	CALL 0x3D24
+ 3D2F: 1683       	INCMS 0x83
+ 3D30: 0000       	NOP
+ 3D31: 1680       	INCMS 0x80
+ 3D32: 0000       	NOP
+ 3D33: FD24       	CALL 0x3D24
+ 3D34: 0E00       	RET
 __MulDLong@RTL:
- 3D21: 2B83       	CLR 0x83
- 3D22: 2B84       	CLR 0x84
- 3D23: 2B55       	CLR 0x55
- 3D24: 2B56       	CLR 0x56
- 3D25: 3220       	B0MOV 0x82, #20h
+ 3D35: 2B83       	CLR 0x83
+ 3D36: 2B84       	CLR 0x84
+ 3D37: 2B55       	CLR 0x55
+ 3D38: 2B56       	CLR 0x56
+ 3D39: 3220       	B0MOV 0x82, #20h
 @@doMulDLong:
- 3D26: 784D       	B0BTS1 0x4D.0
- 3D27: BD31       	JMP 0x3D31
- 3D28: 2E51       	B0MOV A, 0x51
- 3D29: 1383       	ADD 0x83, A
- 3D2A: 2E52       	B0MOV A, 0x52
- 3D2B: 1184       	ADC 0x84, A
- 3D2C: 2E53       	B0MOV A, 0x53
- 3D2D: 1155       	ADC 0x55, A
- 3D2E: 2E54       	B0MOV A, 0x54
- 3D2F: 1156       	ADC 0x56, A
- 3D30: BD32       	JMP 0x3D32
+ 3D3A: 784D       	B0BTS1 0x4D.0
+ 3D3B: BD45       	JMP 0x3D45
+ 3D3C: 2E51       	B0MOV A, 0x51
+ 3D3D: 1383       	ADD 0x83, A
+ 3D3E: 2E52       	B0MOV A, 0x52
+ 3D3F: 1184       	ADC 0x84, A
+ 3D40: 2E53       	B0MOV A, 0x53
+ 3D41: 1155       	ADC 0x55, A
+ 3D42: 2E54       	B0MOV A, 0x54
+ 3D43: 1156       	ADC 0x56, A
+ 3D44: BD46       	JMP 0x3D46
 @@ClrFc:
- 3D31: 6286       	B0BCLR 0x86.2
+ 3D45: 6286       	B0BCLR 0x86.2
 @@doShiftRight:
- 3D32: 0956       	RRCM 0x56
- 3D33: 0955       	RRCM 0x55
- 3D34: 0984       	RRCM 0x84
- 3D35: 0983       	RRCM 0x83
- 3D36: 0950       	RRCM 0x50
- 3D37: 094F       	RRCM 0x4F
- 3D38: 094E       	RRCM 0x4E
- 3D39: 094D       	RRCM 0x4D
- 3D3A: 2682       	DECMS 0x82
- 3D3B: BD26       	JMP 0x3D26
- 3D3C: FC11       	CALL 0x3C11
- 3D3D: 0E00       	RET
+ 3D46: 0956       	RRCM 0x56
+ 3D47: 0955       	RRCM 0x55
+ 3D48: 0984       	RRCM 0x84
+ 3D49: 0983       	RRCM 0x83
+ 3D4A: 0950       	RRCM 0x50
+ 3D4B: 094F       	RRCM 0x4F
+ 3D4C: 094E       	RRCM 0x4E
+ 3D4D: 094D       	RRCM 0x4D
+ 3D4E: 2682       	DECMS 0x82
+ 3D4F: BD3A       	JMP 0x3D3A
+ 3D50: FC1C       	CALL 0x3C1C
+ 3D51: 0E00       	RET
 _Function_Temp_Resolution_Adjust_code:
                   	                  	/**************************************************************************
                   	                  	函数名称：	int16 Temp_Resolution_Adjust(int16 L_Temp)
@@ -29948,689 +29972,689 @@ _Function_Temp_Resolution_Adjust_code:
                   	                  	int16 Temp_Resolution_Adjust(int16 L_Temp)
                   	                  	{
                   	                  	    bit F_NegFlag = 0;
- 3D3E: 3701       	B0MOV 0x87, #01h
- 3D3F: 403B       	BCLR 0x3B.0
+ 3D52: 3701       	B0MOV 0x87, #01h
+ 3D53: 403B       	BCLR 0x3B.0
 L215:
                   	                  	
                   	                  	    if( L_Temp < 0)
- 3D40: 3403       	B0MOV 0x84, #03h
- 3D41: 3300       	B0MOV 0x83, #00h
- 3D42: 2D00       	MOV A, #00h
- 3D43: 3200       	B0MOV 0x82, #00h
- 3D44: FBA6       	CALL 0x3BA6
- 3D45: C18D       	CALL 0x018D
- 3D46: 7286       	B0BTS0 0x86.2
- 3D47: BD5B       	JMP 0x3D5B
+ 3D54: 3403       	B0MOV 0x84, #03h
+ 3D55: 3300       	B0MOV 0x83, #00h
+ 3D56: 2D00       	MOV A, #00h
+ 3D57: 3200       	B0MOV 0x82, #00h
+ 3D58: FBA7       	CALL 0x3BA7
+ 3D59: C18D       	CALL 0x018D
+ 3D5A: 7286       	B0BTS0 0x86.2
+ 3D5B: BD6F       	JMP 0x3D6F
 L216:
                   	                  	    {
                   	                  	        L_Temp = ~L_Temp + 1;
- 3D48: 2DFF       	MOV A, #ffh
- 3D49: 3703       	B0MOV 0x87, #03h
- 3D4A: 1B00       	XOR A, 0x00
- 3D4B: 2F05       	B0MOV 0x05, A
- 3D4C: 2DFF       	MOV A, #ffh
- 3D4D: 1B01       	XOR A, 0x01
- 3D4E: 2F06       	B0MOV 0x06, A
- 3D4F: 2D01       	MOV A, #01h
- 3D50: 3700       	B0MOV 0x87, #00h
- 3D51: 1205       	ADD A, 0x05
- 3D52: 3703       	B0MOV 0x87, #03h
- 3D53: 1F00       	MOV 0x00, A
- 3D54: 2D00       	MOV A, #00h
- 3D55: 3700       	B0MOV 0x87, #00h
- 3D56: 1006       	ADC A, 0x06
- 3D57: 3703       	B0MOV 0x87, #03h
- 3D58: 1F01       	MOV 0x01, A
+ 3D5C: 2DFF       	MOV A, #ffh
+ 3D5D: 3703       	B0MOV 0x87, #03h
+ 3D5E: 1B00       	XOR A, 0x00
+ 3D5F: 2F05       	B0MOV 0x05, A
+ 3D60: 2DFF       	MOV A, #ffh
+ 3D61: 1B01       	XOR A, 0x01
+ 3D62: 2F06       	B0MOV 0x06, A
+ 3D63: 2D01       	MOV A, #01h
+ 3D64: 3700       	B0MOV 0x87, #00h
+ 3D65: 1205       	ADD A, 0x05
+ 3D66: 3703       	B0MOV 0x87, #03h
+ 3D67: 1F00       	MOV 0x00, A
+ 3D68: 2D00       	MOV A, #00h
+ 3D69: 3700       	B0MOV 0x87, #00h
+ 3D6A: 1006       	ADC A, 0x06
+ 3D6B: 3703       	B0MOV 0x87, #03h
+ 3D6C: 1F01       	MOV 0x01, A
 L219:
                   	                  	        F_NegFlag = 1;
- 3D59: 3701       	B0MOV 0x87, #01h
- 3D5A: 483B       	BSET 0x3B.0
+ 3D6D: 3701       	B0MOV 0x87, #01h
+ 3D6E: 483B       	BSET 0x3B.0
 L220:
                   	                  	    }
                   	                  	
                   	                  	    L_Temp += 5;
- 3D5B: 2D05       	MOV A, #05h
- 3D5C: 3703       	B0MOV 0x87, #03h
- 3D5D: 1300       	ADD 0x00, A
- 3D5E: 2D00       	MOV A, #00h
- 3D5F: 1101       	ADC 0x01, A
+ 3D6F: 2D05       	MOV A, #05h
+ 3D70: 3703       	B0MOV 0x87, #03h
+ 3D71: 1300       	ADD 0x00, A
+ 3D72: 2D00       	MOV A, #00h
+ 3D73: 1101       	ADC 0x01, A
 L223:
                   	                  	    L_Temp = L_Temp/10;
- 3D60: 3103       	B0MOV 0x81, #03h
- 3D61: 3000       	B0MOV 0x80, #00h
- 3D62: 3403       	B0MOV 0x84, #03h
- 3D63: 3300       	B0MOV 0x83, #00h
- 3D64: 3200       	B0MOV 0x82, #00h
- 3D65: 2D0A       	MOV A, #0ah
- 3D66: FBA6       	CALL 0x3BA6
- 3D67: FAA2       	CALL 0x3AA2
+ 3D74: 3103       	B0MOV 0x81, #03h
+ 3D75: 3000       	B0MOV 0x80, #00h
+ 3D76: 3403       	B0MOV 0x84, #03h
+ 3D77: 3300       	B0MOV 0x83, #00h
+ 3D78: 3200       	B0MOV 0x82, #00h
+ 3D79: 2D0A       	MOV A, #0ah
+ 3D7A: FBA7       	CALL 0x3BA7
+ 3D7B: FA9E       	CALL 0x3A9E
 L224:
                   	                  	    L_Temp = L_Temp*10;
- 3D68: 3103       	B0MOV 0x81, #03h
- 3D69: 3000       	B0MOV 0x80, #00h
- 3D6A: 3403       	B0MOV 0x84, #03h
- 3D6B: 3300       	B0MOV 0x83, #00h
- 3D6C: 3200       	B0MOV 0x82, #00h
- 3D6D: 2D0A       	MOV A, #0ah
- 3D6E: FBA6       	CALL 0x3BA6
- 3D6F: FD89       	CALL 0x3D89
+ 3D7C: 3103       	B0MOV 0x81, #03h
+ 3D7D: 3000       	B0MOV 0x80, #00h
+ 3D7E: 3403       	B0MOV 0x84, #03h
+ 3D7F: 3300       	B0MOV 0x83, #00h
+ 3D80: 3200       	B0MOV 0x82, #00h
+ 3D81: 2D0A       	MOV A, #0ah
+ 3D82: FBA7       	CALL 0x3BA7
+ 3D83: FD9D       	CALL 0x3D9D
 L225:
                   	                  	
                   	                  	    if (F_NegFlag)
- 3D70: 3701       	B0MOV 0x87, #01h
- 3D71: 583B       	BTS1 0x3B.0
- 3D72: BD84       	JMP 0x3D84
+ 3D84: 3701       	B0MOV 0x87, #01h
+ 3D85: 583B       	BTS1 0x3B.0
+ 3D86: BD98       	JMP 0x3D98
 L226:
                   	                  	    {
                   	                  	        L_Temp = ~L_Temp + 1;
- 3D73: 2DFF       	MOV A, #ffh
- 3D74: 3703       	B0MOV 0x87, #03h
- 3D75: 1B00       	XOR A, 0x00
- 3D76: 2F05       	B0MOV 0x05, A
- 3D77: 2DFF       	MOV A, #ffh
- 3D78: 1B01       	XOR A, 0x01
- 3D79: 2F06       	B0MOV 0x06, A
- 3D7A: 2D01       	MOV A, #01h
- 3D7B: 3700       	B0MOV 0x87, #00h
- 3D7C: 1205       	ADD A, 0x05
- 3D7D: 3703       	B0MOV 0x87, #03h
- 3D7E: 1F00       	MOV 0x00, A
- 3D7F: 2D00       	MOV A, #00h
- 3D80: 3700       	B0MOV 0x87, #00h
- 3D81: 1006       	ADC A, 0x06
- 3D82: 3703       	B0MOV 0x87, #03h
- 3D83: 1F01       	MOV 0x01, A
+ 3D87: 2DFF       	MOV A, #ffh
+ 3D88: 3703       	B0MOV 0x87, #03h
+ 3D89: 1B00       	XOR A, 0x00
+ 3D8A: 2F05       	B0MOV 0x05, A
+ 3D8B: 2DFF       	MOV A, #ffh
+ 3D8C: 1B01       	XOR A, 0x01
+ 3D8D: 2F06       	B0MOV 0x06, A
+ 3D8E: 2D01       	MOV A, #01h
+ 3D8F: 3700       	B0MOV 0x87, #00h
+ 3D90: 1205       	ADD A, 0x05
+ 3D91: 3703       	B0MOV 0x87, #03h
+ 3D92: 1F00       	MOV 0x00, A
+ 3D93: 2D00       	MOV A, #00h
+ 3D94: 3700       	B0MOV 0x87, #00h
+ 3D95: 1006       	ADC A, 0x06
+ 3D96: 3703       	B0MOV 0x87, #03h
+ 3D97: 1F01       	MOV 0x01, A
 L229:
                   	                  	    }
                   	                  	    return L_Temp;
- 3D84: 3703       	B0MOV 0x87, #03h
- 3D85: 1E01       	MOV A, 0x01
- 3D86: 2F82       	B0MOV R, A
- 3D87: 1E00       	MOV A, 0x00
+ 3D98: 3703       	B0MOV 0x87, #03h
+ 3D99: 1E01       	MOV A, 0x01
+ 3D9A: 2F82       	B0MOV R, A
+ 3D9B: 1E00       	MOV A, 0x00
 L232:
                   	                  	}
- 3D88: 0E00       	RET
+ 3D9C: 0E00       	RET
 __MulLong@RTL:
- 3D89: 1E4D       	MOV A, 0x4D
- 3D8A: 3851       	MUL A, 0x51
- 3D8B: 2F83       	B0MOV Z, A
- 3D8C: 2E82       	B0MOV A, R
- 3D8D: 1F84       	MOV 0x84, A
- 3D8E: 1E4E       	MOV A, 0x4E
- 3D8F: 3851       	MUL A, 0x51
- 3D90: 1384       	ADD 0x84, A
- 3D91: 1E4D       	MOV A, 0x4D
- 3D92: 3852       	MUL A, 0x52
- 3D93: 1284       	ADD A, 0x84
- 3D94: 1F4E       	MOV 0x4E, A
- 3D95: 2E83       	B0MOV A, Z
- 3D96: 1F4D       	MOV 0x4D, A
- 3D97: FBAB       	CALL 0x3BAB
- 3D98: 0E00       	RET
+ 3D9D: 1E4D       	MOV A, 0x4D
+ 3D9E: 3851       	MUL A, 0x51
+ 3D9F: 2F83       	B0MOV Z, A
+ 3DA0: 2E82       	B0MOV A, R
+ 3DA1: 1F84       	MOV 0x84, A
+ 3DA2: 1E4E       	MOV A, 0x4E
+ 3DA3: 3851       	MUL A, 0x51
+ 3DA4: 1384       	ADD 0x84, A
+ 3DA5: 1E4D       	MOV A, 0x4D
+ 3DA6: 3852       	MUL A, 0x52
+ 3DA7: 1284       	ADD A, 0x84
+ 3DA8: 1F4E       	MOV 0x4E, A
+ 3DA9: 2E83       	B0MOV A, Z
+ 3DAA: 1F4D       	MOV 0x4D, A
+ 3DAB: FBAC       	CALL 0x3BAC
+ 3DAC: 0E00       	RET
 __SRDLong@RTL:
- 3D99: 2401       	SUB A, #01h
- 3D9A: 7A86       	B0BTS1 0x86.2
- 3D9B: BDA4       	JMP 0x3DA4
- 3D9C: 2F00       	B0MOV 0x00, A
- 3D9D: 0A50       	RLC 0x50
- 3D9E: 0950       	RRCM 0x50
- 3D9F: 094F       	RRCM 0x4F
- 3DA0: 094E       	RRCM 0x4E
- 3DA1: 094D       	RRCM 0x4D
- 3DA2: 2E00       	B0MOV A, 0x00
- 3DA3: BD99       	JMP 0x3D99
-@@RET:
- 3DA4: FC11       	CALL 0x3C11
- 3DA5: 0E00       	RET
-__SRLong@RTL:
- 3DA6: 2401       	SUB A, #01h
- 3DA7: 7A86       	B0BTS1 PFLAG.2
- 3DA8: BDAF       	JMP 0x3DAF
- 3DA9: 2F00       	B0MOV 0x00, A
- 3DAA: 0A4E       	RLC 0x4E
- 3DAB: 094E       	RRCM 0x4E
- 3DAC: 094D       	RRCM 0x4D
- 3DAD: 2E00       	B0MOV A, 0x00
- 3DAE: BDA6       	JMP 0x3DA6
-@@RET:
- 3DAF: FBAB       	CALL 0x3BAB
- 3DB0: 0E00       	RET
-__SRUInt@RTL:
- 3DB1: 2401       	SUB A, #01h
- 3DB2: 7A86       	B0BTS1 PFLAG.2
- 3DB3: BDB7       	JMP 0x3DB7
- 3DB4: 6286       	B0BCLR PFLAG.2
+ 3DAD: 2401       	SUB A, #01h
+ 3DAE: 7A86       	B0BTS1 0x86.2
+ 3DAF: BDB8       	JMP 0x3DB8
+ 3DB0: 2F00       	B0MOV 0x00, A
+ 3DB1: 0A50       	RLC 0x50
+ 3DB2: 0950       	RRCM 0x50
+ 3DB3: 094F       	RRCM 0x4F
+ 3DB4: 094E       	RRCM 0x4E
  3DB5: 094D       	RRCM 0x4D
- 3DB6: BDB1       	JMP 0x3DB1
-@@Ret:
- 3DB7: 2E4D       	B0MOV A, 0x4D
- 3DB8: 2FE8       	B0MOV @HL, A
+ 3DB6: 2E00       	B0MOV A, 0x00
+ 3DB7: BDAD       	JMP 0x3DAD
+@@RET:
+ 3DB8: FC1C       	CALL 0x3C1C
  3DB9: 0E00       	RET
-__SRULong@RTL:
+__SRLong@RTL:
  3DBA: 2401       	SUB A, #01h
  3DBB: 7A86       	B0BTS1 PFLAG.2
- 3DBC: BDC1       	JMP 0x3DC1
- 3DBD: 6286       	B0BCLR PFLAG.2
- 3DBE: 094E       	RRCM 0x4E
- 3DBF: 094D       	RRCM 0x4D
- 3DC0: BDBA       	JMP 0x3DBA
+ 3DBC: BDC3       	JMP 0x3DC3
+ 3DBD: 2F00       	B0MOV 0x00, A
+ 3DBE: 0A4E       	RLC 0x4E
+ 3DBF: 094E       	RRCM 0x4E
+ 3DC0: 094D       	RRCM 0x4D
+ 3DC1: 2E00       	B0MOV A, 0x00
+ 3DC2: BDBA       	JMP 0x3DBA
 @@RET:
- 3DC1: FBAB       	CALL 0x3BAB
- 3DC2: 0E00       	RET
+ 3DC3: FBAC       	CALL 0x3BAC
+ 3DC4: 0E00       	RET
+__SRUInt@RTL:
+ 3DC5: 2401       	SUB A, #01h
+ 3DC6: 7A86       	B0BTS1 PFLAG.2
+ 3DC7: BDCB       	JMP 0x3DCB
+ 3DC8: 6286       	B0BCLR PFLAG.2
+ 3DC9: 094D       	RRCM 0x4D
+ 3DCA: BDC5       	JMP 0x3DC5
+@@Ret:
+ 3DCB: 2E4D       	B0MOV A, 0x4D
+ 3DCC: 2FE8       	B0MOV @HL, A
+ 3DCD: 0E00       	RET
+__SRULong@RTL:
+ 3DCE: 2401       	SUB A, #01h
+ 3DCF: 7A86       	B0BTS1 PFLAG.2
+ 3DD0: BDD5       	JMP 0x3DD5
+ 3DD1: 6286       	B0BCLR PFLAG.2
+ 3DD2: 094E       	RRCM 0x4E
+ 3DD3: 094D       	RRCM 0x4D
+ 3DD4: BDCE       	JMP 0x3DCE
+@@RET:
+ 3DD5: FBAC       	CALL 0x3BAC
+ 3DD6: 0E00       	RET
 __SetRegToRam@RTL:
- 3DC3: 2FE7       	B0MOV @YZ, A
- 3DC4: 2D01       	MOV A, #01h
- 3DC5: 0383       	B0ADD Z, A
- 3DC6: 2E82       	B0MOV A, R
- 3DC7: 2FE7       	B0MOV @YZ, A
- 3DC8: 0E00       	RET
-__Get2ByteParaToDest@RTL_isr:
- 3DC9: 3700       	B0MOV 0x87, #00h
- 3DCA: 2F00       	B0MOV 0x00, A
- 3DCB: 2EE7       	B0MOV A, @YZ
- 3DCC: 2F41       	B0MOV 0x41, A
- 3DCD: 1683       	INCMS 0x83
- 3DCE: 0000       	NOP
- 3DCF: 2EE7       	B0MOV A, @YZ
- 3DD0: 2F42       	B0MOV 0x42, A
- 3DD1: 2E00       	B0MOV A, 0x00
- 3DD2: 0E00       	RET
-__Get2ByteRomToLArg_isr:
- 3DD3: 3700       	B0MOV 0x87, #00h
- 3DD4: 2F49       	B0MOV 0x49, A
- 3DD5: 2E82       	B0MOV A, R
- 3DD6: 2F4A       	B0MOV 0x4A, A
- 3DD7: 2B00       	CLR 0x00
- 3DD8: 0D00       	MOVC
- 3DD9: 2F41       	B0MOV 0x41, A
+ 3DD7: 2FE7       	B0MOV @YZ, A
+ 3DD8: 2D01       	MOV A, #01h
+ 3DD9: 0383       	B0ADD Z, A
  3DDA: 2E82       	B0MOV A, R
- 3DDB: 2F42       	B0MOV 0x42, A
- 3DDC: 2E4A       	B0MOV A, 0x4A
- 3DDD: 2F82       	B0MOV R, A
- 3DDE: 2E49       	B0MOV A, 0x49
- 3DDF: 0E00       	RET
+ 3DDB: 2FE7       	B0MOV @YZ, A
+ 3DDC: 0E00       	RET
+__Get2ByteParaToDest@RTL_isr:
+ 3DDD: 3700       	B0MOV 0x87, #00h
+ 3DDE: 2F00       	B0MOV 0x00, A
+ 3DDF: 2EE7       	B0MOV A, @YZ
+ 3DE0: 2F41       	B0MOV 0x41, A
+ 3DE1: 1683       	INCMS 0x83
+ 3DE2: 0000       	NOP
+ 3DE3: 2EE7       	B0MOV A, @YZ
+ 3DE4: 2F42       	B0MOV 0x42, A
+ 3DE5: 2E00       	B0MOV A, 0x00
+ 3DE6: 0E00       	RET
+__Get2ByteRomToLArg_isr:
+ 3DE7: 3700       	B0MOV 0x87, #00h
+ 3DE8: 2F49       	B0MOV 0x49, A
+ 3DE9: 2E82       	B0MOV A, R
+ 3DEA: 2F4A       	B0MOV 0x4A, A
+ 3DEB: 2B00       	CLR 0x00
+ 3DEC: 0D00       	MOVC
+ 3DED: 2F41       	B0MOV 0x41, A
+ 3DEE: 2E82       	B0MOV A, R
+ 3DEF: 2F42       	B0MOV 0x42, A
+ 3DF0: 2E4A       	B0MOV A, 0x4A
+ 3DF1: 2F82       	B0MOV R, A
+ 3DF2: 2E49       	B0MOV A, 0x49
+ 3DF3: 0E00       	RET
 __Get2ByteRamToRArg_isr:
- 3DE0: 3700       	B0MOV 0x87, #00h
- 3DE1: 2F83       	B0MOV Z, A
- 3DE2: 2E82       	B0MOV A, R
- 3DE3: 2F84       	B0MOV Y, A
- 3DE4: FF70       	CALL 0x3F70
- 3DE5: 0E00       	RET
+ 3DF4: 3700       	B0MOV 0x87, #00h
+ 3DF5: 2F83       	B0MOV Z, A
+ 3DF6: 2E82       	B0MOV A, R
+ 3DF7: 2F84       	B0MOV Y, A
+ 3DF8: FF84       	CALL 0x3F84
+ 3DF9: 0E00       	RET
 __Get2ByteRomToRArg_isr:
- 3DE6: 3700       	B0MOV 0x87, #00h
- 3DE7: 2F83       	B0MOV Z, A
- 3DE8: 2E82       	B0MOV A, R
- 3DE9: 2F84       	B0MOV Y, A
- 3DEA: 2B00       	CLR 0x00
- 3DEB: 0D00       	MOVC
+ 3DFA: 3700       	B0MOV 0x87, #00h
+ 3DFB: 2F83       	B0MOV Z, A
+ 3DFC: 2E82       	B0MOV A, R
+ 3DFD: 2F84       	B0MOV Y, A
+ 3DFE: 2B00       	CLR 0x00
+ 3DFF: 0D00       	MOVC
 @@Mov2ByteToRArg:
- 3DEC: 2F45       	B0MOV 0x45, A
- 3DED: 2E82       	B0MOV A, R
- 3DEE: 2F46       	B0MOV 0x46, A
- 3DEF: 0E00       	RET
+ 3E00: 2F45       	B0MOV 0x45, A
+ 3E01: 2E82       	B0MOV A, R
+ 3E02: 2F46       	B0MOV 0x46, A
+ 3E03: 0E00       	RET
 __Get2BytePara@RTL_isr:
- 3DF0: FDC9       	CALL 0x3DC9
- 3DF1: 2F83       	B0MOV Z, A
- 3DF2: 2E82       	B0MOV A, R
- 3DF3: 2F84       	B0MOV Y, A
- 3DF4: FF70       	CALL 0x3F70
- 3DF5: 0E00       	RET
+ 3E04: FDDD       	CALL 0x3DDD
+ 3E05: 2F83       	B0MOV Z, A
+ 3E06: 2E82       	B0MOV A, R
+ 3E07: 2F84       	B0MOV Y, A
+ 3E08: FF84       	CALL 0x3F84
+ 3E09: 0E00       	RET
 __Get2ByteRamRom_isr:
- 3DF6: FDC9       	CALL 0x3DC9
- 3DF7: 2F83       	B0MOV Z, A
- 3DF8: 2E82       	B0MOV A, R
- 3DF9: 2F84       	B0MOV Y, A
- 3DFA: 2B00       	CLR 0x00
- 3DFB: 0D00       	MOVC
- 3DFC: 2F45       	B0MOV 0x45, A
- 3DFD: 2E82       	B0MOV A, R
- 3DFE: 2F46       	B0MOV 0x46, A
- 3DFF: 0E00       	RET
+ 3E0A: FDDD       	CALL 0x3DDD
+ 3E0B: 2F83       	B0MOV Z, A
+ 3E0C: 2E82       	B0MOV A, R
+ 3E0D: 2F84       	B0MOV Y, A
+ 3E0E: 2B00       	CLR 0x00
+ 3E0F: 0D00       	MOVC
+ 3E10: 2F45       	B0MOV 0x45, A
+ 3E11: 2E82       	B0MOV A, R
+ 3E12: 2F46       	B0MOV 0x46, A
+ 3E13: 0E00       	RET
 __Get2ByteRomRam_isr:
- 3E00: FDD3       	CALL 0x3DD3
- 3E01: 2F83       	B0MOV Z, A
- 3E02: 2E82       	B0MOV A, R
- 3E03: 2F84       	B0MOV Y, A
- 3E04: FF70       	CALL 0x3F70
- 3E05: 0E00       	RET
+ 3E14: FDE7       	CALL 0x3DE7
+ 3E15: 2F83       	B0MOV Z, A
+ 3E16: 2E82       	B0MOV A, R
+ 3E17: 2F84       	B0MOV Y, A
+ 3E18: FF84       	CALL 0x3F84
+ 3E19: 0E00       	RET
 __Get2ByteRomRom_isr:
- 3E06: FDD3       	CALL 0x3DD3
- 3E07: 2F83       	B0MOV Z, A
- 3E08: 2E82       	B0MOV A, R
- 3E09: 2F84       	B0MOV Y, A
- 3E0A: 2B00       	CLR 0x00
- 3E0B: 0D00       	MOVC
- 3E0C: 2F45       	B0MOV 0x45, A
- 3E0D: 2E82       	B0MOV A, R
- 3E0E: 2F46       	B0MOV 0x46, A
- 3E0F: 0E00       	RET
+ 3E1A: FDE7       	CALL 0x3DE7
+ 3E1B: 2F83       	B0MOV Z, A
+ 3E1C: 2E82       	B0MOV A, R
+ 3E1D: 2F84       	B0MOV Y, A
+ 3E1E: 2B00       	CLR 0x00
+ 3E1F: 0D00       	MOVC
+ 3E20: 2F45       	B0MOV 0x45, A
+ 3E21: 2E82       	B0MOV A, R
+ 3E22: 2F46       	B0MOV 0x46, A
+ 3E23: 0E00       	RET
 __Get2ByteRamCst_isr:
- 3E10: FDC9       	CALL 0x3DC9
- 3E11: 2F45       	B0MOV 0x45, A
- 3E12: 2E82       	B0MOV A, R
- 3E13: 2F46       	B0MOV 0x46, A
- 3E14: 0E00       	RET
+ 3E24: FDDD       	CALL 0x3DDD
+ 3E25: 2F45       	B0MOV 0x45, A
+ 3E26: 2E82       	B0MOV A, R
+ 3E27: 2F46       	B0MOV 0x46, A
+ 3E28: 0E00       	RET
 __Store2ByteLArg2HL_isr:
- 3E15: 3700       	B0MOV 0x87, #00h
- 3E16: 2E41       	B0MOV A, 0x41
- 3E17: 2FE8       	B0MOV @HL, A
- 3E18: 1680       	INCMS 0x80
- 3E19: 0000       	NOP
- 3E1A: 2E42       	B0MOV A, 0x42
- 3E1B: 2FE8       	B0MOV @HL, A
- 3E1C: 0E00       	RET
+ 3E29: 3700       	B0MOV 0x87, #00h
+ 3E2A: 2E41       	B0MOV A, 0x41
+ 3E2B: 2FE8       	B0MOV @HL, A
+ 3E2C: 1680       	INCMS 0x80
+ 3E2D: 0000       	NOP
+ 3E2E: 2E42       	B0MOV A, 0x42
+ 3E2F: 2FE8       	B0MOV @HL, A
+ 3E30: 0E00       	RET
 __SubLong@RTL:
- 3E1D: 2E4D       	B0MOV A, 0x4D
- 3E1E: 2251       	SUB A, 0x51
- 3E1F: 2F4D       	B0MOV 0x4D, A
- 3E20: 2E4E       	B0MOV A, 0x4E
- 3E21: 2052       	SBC A, 0x52
- 3E22: 2F4E       	B0MOV 0x4E, A
- 3E23: FBAB       	CALL 0x3BAB
- 3E24: 0E00       	RET
+ 3E31: 2E4D       	B0MOV A, 0x4D
+ 3E32: 2251       	SUB A, 0x51
+ 3E33: 2F4D       	B0MOV 0x4D, A
+ 3E34: 2E4E       	B0MOV A, 0x4E
+ 3E35: 2052       	SBC A, 0x52
+ 3E36: 2F4E       	B0MOV 0x4E, A
+ 3E37: FBAC       	CALL 0x3BAC
+ 3E38: 0E00       	RET
 _Function_labs_code:
- 3E25: 5F01       	BTS1 0x01.7
- 3E26: BE2A       	JMP 0x3E2A
- 3E27: 2D00       	MOV A, #00h
- 3E28: 2300       	SUB 0x00, A
- 3E29: 2101       	SBC 0x01, A
+ 3E39: 5F01       	BTS1 0x01.7
+ 3E3A: BE3E       	JMP 0x3E3E
+ 3E3B: 2D00       	MOV A, #00h
+ 3E3C: 2300       	SUB 0x00, A
+ 3E3D: 2101       	SBC 0x01, A
 _labsLabel1:
- 3E2A: 1E01       	MOV A, 0x01
- 3E2B: 2F82       	B0MOV R, A
- 3E2C: 1E00       	MOV A, 0x00
+ 3E3E: 1E01       	MOV A, 0x01
+ 3E3F: 2F82       	B0MOV R, A
+ 3E40: 1E00       	MOV A, 0x00
 L1:
- 3E2D: 0E00       	RET
+ 3E41: 0E00       	RET
 __DivUDLongKernel@RTL:
- 3E2E: 2E51       	B0MOV A, 0x51
- 3E2F: 1852       	OR A, 0x52
- 3E30: 1853       	OR A, 0x53
- 3E31: 1854       	OR A, 0x54
- 3E32: 0600       	CMPRS A, #00h
- 3E33: BE36       	JMP 0x3E36
- 3E34: 2DFF       	MOV A, #ffh
- 3E35: BE3D       	JMP 0x3E3D
+ 3E42: 2E51       	B0MOV A, 0x51
+ 3E43: 1852       	OR A, 0x52
+ 3E44: 1853       	OR A, 0x53
+ 3E45: 1854       	OR A, 0x54
+ 3E46: 0600       	CMPRS A, #00h
+ 3E47: BE4A       	JMP 0x3E4A
+ 3E48: 2DFF       	MOV A, #ffh
+ 3E49: BE51       	JMP 0x3E51
 @@doNextCheck:
- 3E36: 2E4D       	B0MOV A, 0x4D
- 3E37: 184E       	OR A, 0x4E
- 3E38: 184F       	OR A, 0x4F
- 3E39: 1850       	OR A, 0x50
- 3E3A: 0600       	CMPRS A, #00h
- 3E3B: BE46       	JMP 0x3E46
- 3E3C: 2D00       	MOV A, #00h
+ 3E4A: 2E4D       	B0MOV A, 0x4D
+ 3E4B: 184E       	OR A, 0x4E
+ 3E4C: 184F       	OR A, 0x4F
+ 3E4D: 1850       	OR A, 0x50
+ 3E4E: 0600       	CMPRS A, #00h
+ 3E4F: BE5A       	JMP 0x3E5A
+ 3E50: 2D00       	MOV A, #00h
 @@checkEnd:
- 3E3D: 2F83       	B0MOV Z, A
- 3E3E: 2F84       	B0MOV Y, A
- 3E3F: 2F55       	B0MOV 0x55, A
- 3E40: 2F56       	B0MOV 0x56, A
- 3E41: 2B58       	CLR 0x58
- 3E42: 2B59       	CLR 0x59
- 3E43: 2B5A       	CLR 0x5A
- 3E44: 2B5B       	CLR 0x5B
- 3E45: BE80       	JMP 0x3E80
+ 3E51: 2F83       	B0MOV Z, A
+ 3E52: 2F84       	B0MOV Y, A
+ 3E53: 2F55       	B0MOV 0x55, A
+ 3E54: 2F56       	B0MOV 0x56, A
+ 3E55: 2B58       	CLR 0x58
+ 3E56: 2B59       	CLR 0x59
+ 3E57: 2B5A       	CLR 0x5A
+ 3E58: 2B5B       	CLR 0x5B
+ 3E59: BE94       	JMP 0x3E94
 @@doDivStart:
- 3E46: 2B83       	CLR 0x83
- 3E47: 2B84       	CLR 0x84
- 3E48: 2B55       	CLR 0x55
- 3E49: 2B56       	CLR 0x56
- 3E4A: 2B58       	CLR 0x58
- 3E4B: 2B59       	CLR 0x59
- 3E4C: 2B5A       	CLR 0x5A
- 3E4D: 2B5B       	CLR 0x5B
- 3E4E: 3220       	B0MOV 0x82, #20h
+ 3E5A: 2B83       	CLR 0x83
+ 3E5B: 2B84       	CLR 0x84
+ 3E5C: 2B55       	CLR 0x55
+ 3E5D: 2B56       	CLR 0x56
+ 3E5E: 2B58       	CLR 0x58
+ 3E5F: 2B59       	CLR 0x59
+ 3E60: 2B5A       	CLR 0x5A
+ 3E61: 2B5B       	CLR 0x5B
+ 3E62: 3220       	B0MOV 0x82, #20h
 @@doNextBit:
- 3E4F: 6286       	B0BCLR 0x86.2
- 3E50: 0B83       	RLCM 0x83
- 3E51: 0B84       	RLCM 0x84
- 3E52: 0B55       	RLCM 0x55
- 3E53: 0B56       	RLCM 0x56
- 3E54: 6286       	B0BCLR 0x86.2
- 3E55: 0B4D       	RLCM 0x4D
- 3E56: 0B4E       	RLCM 0x4E
- 3E57: 0B4F       	RLCM 0x4F
- 3E58: 0B50       	RLCM 0x50
- 3E59: 0B58       	RLCM 0x58
- 3E5A: 0B59       	RLCM 0x59
- 3E5B: 0B5A       	RLCM 0x5A
- 3E5C: 0B5B       	RLCM 0x5B
- 3E5D: 2E58       	B0MOV A, 0x58
- 3E5E: 2251       	SUB A, 0x51
- 3E5F: 2FE8       	B0MOV @HL, A
- 3E60: 1680       	INCMS 0x80
- 3E61: 0000       	NOP
- 3E62: 2E59       	B0MOV A, 0x59
- 3E63: 2052       	SBC A, 0x52
- 3E64: 2FE8       	B0MOV @HL, A
- 3E65: 1680       	INCMS 0x80
- 3E66: 0000       	NOP
- 3E67: 2E5A       	B0MOV A, 0x5A
- 3E68: 2053       	SBC A, 0x53
- 3E69: 2FE8       	B0MOV @HL, A
- 3E6A: 2E5B       	B0MOV A, 0x5B
- 3E6B: 2054       	SBC A, 0x54
- 3E6C: 7A86       	B0BTS1 0x86.2
- 3E6D: BE7B       	JMP 0x3E7B
- 3E6E: 2F5B       	B0MOV 0x5B, A
- 3E6F: 2EE8       	B0MOV A, @HL
- 3E70: 2F5A       	B0MOV 0x5A, A
- 3E71: 2680       	DECMS 0x80
- 3E72: 0000       	NOP
- 3E73: 2EE8       	B0MOV A, @HL
- 3E74: 2F59       	B0MOV 0x59, A
- 3E75: 2680       	DECMS 0x80
- 3E76: 0000       	NOP
- 3E77: 2EE8       	B0MOV A, @HL
- 3E78: 2F58       	B0MOV 0x58, A
- 3E79: 6883       	B0BSET Z.0
- 3E7A: BE7E       	JMP 0x3E7E
+ 3E63: 6286       	B0BCLR 0x86.2
+ 3E64: 0B83       	RLCM 0x83
+ 3E65: 0B84       	RLCM 0x84
+ 3E66: 0B55       	RLCM 0x55
+ 3E67: 0B56       	RLCM 0x56
+ 3E68: 6286       	B0BCLR 0x86.2
+ 3E69: 0B4D       	RLCM 0x4D
+ 3E6A: 0B4E       	RLCM 0x4E
+ 3E6B: 0B4F       	RLCM 0x4F
+ 3E6C: 0B50       	RLCM 0x50
+ 3E6D: 0B58       	RLCM 0x58
+ 3E6E: 0B59       	RLCM 0x59
+ 3E6F: 0B5A       	RLCM 0x5A
+ 3E70: 0B5B       	RLCM 0x5B
+ 3E71: 2E58       	B0MOV A, 0x58
+ 3E72: 2251       	SUB A, 0x51
+ 3E73: 2FE8       	B0MOV @HL, A
+ 3E74: 1680       	INCMS 0x80
+ 3E75: 0000       	NOP
+ 3E76: 2E59       	B0MOV A, 0x59
+ 3E77: 2052       	SBC A, 0x52
+ 3E78: 2FE8       	B0MOV @HL, A
+ 3E79: 1680       	INCMS 0x80
+ 3E7A: 0000       	NOP
+ 3E7B: 2E5A       	B0MOV A, 0x5A
+ 3E7C: 2053       	SBC A, 0x53
+ 3E7D: 2FE8       	B0MOV @HL, A
+ 3E7E: 2E5B       	B0MOV A, 0x5B
+ 3E7F: 2054       	SBC A, 0x54
+ 3E80: 7A86       	B0BTS1 0x86.2
+ 3E81: BE8F       	JMP 0x3E8F
+ 3E82: 2F5B       	B0MOV 0x5B, A
+ 3E83: 2EE8       	B0MOV A, @HL
+ 3E84: 2F5A       	B0MOV 0x5A, A
+ 3E85: 2680       	DECMS 0x80
+ 3E86: 0000       	NOP
+ 3E87: 2EE8       	B0MOV A, @HL
+ 3E88: 2F59       	B0MOV 0x59, A
+ 3E89: 2680       	DECMS 0x80
+ 3E8A: 0000       	NOP
+ 3E8B: 2EE8       	B0MOV A, @HL
+ 3E8C: 2F58       	B0MOV 0x58, A
+ 3E8D: 6883       	B0BSET Z.0
+ 3E8E: BE92       	JMP 0x3E92
 @@dec_L:
- 3E7B: 2E80       	B0MOV A, L
- 3E7C: 2402       	SUB A, #02h
- 3E7D: 2F80       	B0MOV L, A
+ 3E8F: 2E80       	B0MOV A, L
+ 3E90: 2402       	SUB A, #02h
+ 3E91: 2F80       	B0MOV L, A
 @@dec_num:
- 3E7E: 2682       	DECMS 0x82
- 3E7F: BE4F       	JMP 0x3E4F
+ 3E92: 2682       	DECMS 0x82
+ 3E93: BE63       	JMP 0x3E63
 @@Ret:
- 3E80: 2E83       	B0MOV A, Z
- 3E81: 2FE8       	B0MOV @HL, A
- 3E82: 1680       	INCMS 0x80
- 3E83: 0000       	NOP
- 3E84: 2E84       	B0MOV A, Y
- 3E85: 2FE8       	B0MOV @HL, A
- 3E86: 1680       	INCMS 0x80
- 3E87: 0000       	NOP
- 3E88: 2E55       	B0MOV A, 0x55
- 3E89: 2FE8       	B0MOV @HL, A
- 3E8A: 1680       	INCMS 0x80
- 3E8B: 0000       	NOP
- 3E8C: 2E56       	B0MOV A, 0x56
- 3E8D: 2FE8       	B0MOV @HL, A
- 3E8E: 7857       	B0BTS1 0x57.0
- 3E8F: BE9E       	JMP 0x3E9E
- 3E90: 2E5B       	B0MOV A, 0x5B
- 3E91: 2FE8       	B0MOV @HL, A
- 3E92: 2680       	DECMS 0x80
- 3E93: 0000       	NOP
- 3E94: 2E5A       	B0MOV A, 0x5A
+ 3E94: 2E83       	B0MOV A, Z
  3E95: 2FE8       	B0MOV @HL, A
- 3E96: 2680       	DECMS 0x80
+ 3E96: 1680       	INCMS 0x80
  3E97: 0000       	NOP
- 3E98: 2E59       	B0MOV A, 0x59
+ 3E98: 2E84       	B0MOV A, Y
  3E99: 2FE8       	B0MOV @HL, A
- 3E9A: 2680       	DECMS 0x80
+ 3E9A: 1680       	INCMS 0x80
  3E9B: 0000       	NOP
- 3E9C: 2E58       	B0MOV A, 0x58
+ 3E9C: 2E55       	B0MOV A, 0x55
  3E9D: 2FE8       	B0MOV @HL, A
+ 3E9E: 1680       	INCMS 0x80
+ 3E9F: 0000       	NOP
+ 3EA0: 2E56       	B0MOV A, 0x56
+ 3EA1: 2FE8       	B0MOV @HL, A
+ 3EA2: 7857       	B0BTS1 0x57.0
+ 3EA3: BEB2       	JMP 0x3EB2
+ 3EA4: 2E5B       	B0MOV A, 0x5B
+ 3EA5: 2FE8       	B0MOV @HL, A
+ 3EA6: 2680       	DECMS 0x80
+ 3EA7: 0000       	NOP
+ 3EA8: 2E5A       	B0MOV A, 0x5A
+ 3EA9: 2FE8       	B0MOV @HL, A
+ 3EAA: 2680       	DECMS 0x80
+ 3EAB: 0000       	NOP
+ 3EAC: 2E59       	B0MOV A, 0x59
+ 3EAD: 2FE8       	B0MOV @HL, A
+ 3EAE: 2680       	DECMS 0x80
+ 3EAF: 0000       	NOP
+ 3EB0: 2E58       	B0MOV A, 0x58
+ 3EB1: 2FE8       	B0MOV @HL, A
 @@RetResult:
- 3E9E: 0E00       	RET
+ 3EB2: 0E00       	RET
 __DivUIntKernel@RTL:
- 3E9F: 2E51       	B0MOV A, 0x51
- 3EA0: 0600       	CMPRS A, #00h
- 3EA1: BEA5       	JMP 0x3EA5
- 3EA2: 34FF       	B0MOV 0x84, #FFh
- 3EA3: 3300       	B0MOV 0x83, #00h
- 3EA4: BEBB       	JMP 0x3EBB
+ 3EB3: 2E51       	B0MOV A, 0x51
+ 3EB4: 0600       	CMPRS A, #00h
+ 3EB5: BEB9       	JMP 0x3EB9
+ 3EB6: 34FF       	B0MOV 0x84, #FFh
+ 3EB7: 3300       	B0MOV 0x83, #00h
+ 3EB8: BECF       	JMP 0x3ECF
 @@doNextCheck:
- 3EA5: 2E4D       	B0MOV A, 0x4D
- 3EA6: 0600       	CMPRS A, #00h
- 3EA7: BEAB       	JMP 0x3EAB
- 3EA8: 3400       	B0MOV 0x84, #00h
- 3EA9: 3300       	B0MOV 0x83, #00h
- 3EAA: BEBB       	JMP 0x3EBB
+ 3EB9: 2E4D       	B0MOV A, 0x4D
+ 3EBA: 0600       	CMPRS A, #00h
+ 3EBB: BEBF       	JMP 0x3EBF
+ 3EBC: 3400       	B0MOV 0x84, #00h
+ 3EBD: 3300       	B0MOV 0x83, #00h
+ 3EBE: BECF       	JMP 0x3ECF
 @@doDivStart:
- 3EAB: 3400       	B0MOV 0x84, #00h
- 3EAC: 3300       	B0MOV 0x83, #00h
- 3EAD: 3208       	B0MOV 0x82, #08h
+ 3EBF: 3400       	B0MOV 0x84, #00h
+ 3EC0: 3300       	B0MOV 0x83, #00h
+ 3EC1: 3208       	B0MOV 0x82, #08h
 @@doNextBit:
- 3EAE: 6286       	B0BCLR PFLAG.2
- 3EAF: 0B84       	RLCM 0x84
- 3EB0: 6286       	B0BCLR 0x86.2
- 3EB1: 0B4D       	RLCM 0x4D
- 3EB2: 0B83       	RLCM 0x83
- 3EB3: 2E83       	B0MOV A, Z
- 3EB4: 2251       	SUB A, 0x51
- 3EB5: 7A86       	B0BTS1 0x86.2
- 3EB6: BEB9       	JMP 0x3EB9
- 3EB7: 2F83       	B0MOV Z, A
- 3EB8: 6884       	B0BSET Y.0
+ 3EC2: 6286       	B0BCLR PFLAG.2
+ 3EC3: 0B84       	RLCM 0x84
+ 3EC4: 6286       	B0BCLR 0x86.2
+ 3EC5: 0B4D       	RLCM 0x4D
+ 3EC6: 0B83       	RLCM 0x83
+ 3EC7: 2E83       	B0MOV A, Z
+ 3EC8: 2251       	SUB A, 0x51
+ 3EC9: 7A86       	B0BTS1 0x86.2
+ 3ECA: BECD       	JMP 0x3ECD
+ 3ECB: 2F83       	B0MOV Z, A
+ 3ECC: 6884       	B0BSET Y.0
 @@dec_num:
- 3EB9: 2682       	DECMS 0x82
- 3EBA: BEAE       	JMP 0x3EAE
+ 3ECD: 2682       	DECMS 0x82
+ 3ECE: BEC2       	JMP 0x3EC2
 @@Ret:
- 3EBB: 2E84       	B0MOV A, Y
- 3EBC: 2FE8       	B0MOV @HL, A
- 3EBD: 7857       	B0BTS1 0x57.0
- 3EBE: BEC1       	JMP 0x3EC1
- 3EBF: 2E83       	B0MOV A, Z
- 3EC0: 2FE8       	B0MOV @HL, A
+ 3ECF: 2E84       	B0MOV A, Y
+ 3ED0: 2FE8       	B0MOV @HL, A
+ 3ED1: 7857       	B0BTS1 0x57.0
+ 3ED2: BED5       	JMP 0x3ED5
+ 3ED3: 2E83       	B0MOV A, Z
+ 3ED4: 2FE8       	B0MOV @HL, A
 @@RetResult:
- 3EC1: 0E00       	RET
+ 3ED5: 0E00       	RET
 __DivULongKernel@RTL:
- 3EC2: 2E51       	B0MOV A, 0x51
- 3EC3: 1852       	OR A, 0x52
- 3EC4: 0600       	CMPRS A, #00h
- 3EC5: BEC9       	JMP 0x3EC9
- 3EC6: 34FF       	B0MOV 0x84, #FFh
- 3EC7: 33FF       	B0MOV 0x83, #FFh
- 3EC8: BECF       	JMP 0x3ECF
+ 3ED6: 2E51       	B0MOV A, 0x51
+ 3ED7: 1852       	OR A, 0x52
+ 3ED8: 0600       	CMPRS A, #00h
+ 3ED9: BEDD       	JMP 0x3EDD
+ 3EDA: 34FF       	B0MOV 0x84, #FFh
+ 3EDB: 33FF       	B0MOV 0x83, #FFh
+ 3EDC: BEE3       	JMP 0x3EE3
 @@doNextCheck:
- 3EC9: 2E4D       	B0MOV A, 0x4D
- 3ECA: 184E       	OR A, 0x4E
- 3ECB: 0600       	CMPRS A, #00h
- 3ECC: BED2       	JMP 0x3ED2
- 3ECD: 2B84       	CLR 0x84
- 3ECE: 2B83       	CLR 0x83
+ 3EDD: 2E4D       	B0MOV A, 0x4D
+ 3EDE: 184E       	OR A, 0x4E
+ 3EDF: 0600       	CMPRS A, #00h
+ 3EE0: BEE6       	JMP 0x3EE6
+ 3EE1: 2B84       	CLR 0x84
+ 3EE2: 2B83       	CLR 0x83
 @@checkEnd:
- 3ECF: 2B55       	CLR 0x55
- 3ED0: 2B56       	CLR 0x56
- 3ED1: BEEC       	JMP 0x3EEC
+ 3EE3: 2B55       	CLR 0x55
+ 3EE4: 2B56       	CLR 0x56
+ 3EE5: BF00       	JMP 0x3F00
 @@doDivStart:
- 3ED2: 2B84       	CLR 0x84
- 3ED3: 2B83       	CLR 0x83
- 3ED4: 2B56       	CLR 0x56
- 3ED5: 2B55       	CLR 0x55
- 3ED6: 3210       	B0MOV 0x82, #10h
+ 3EE6: 2B84       	CLR 0x84
+ 3EE7: 2B83       	CLR 0x83
+ 3EE8: 2B56       	CLR 0x56
+ 3EE9: 2B55       	CLR 0x55
+ 3EEA: 3210       	B0MOV 0x82, #10h
 @doNextBit:
- 3ED7: 6286       	B0BCLR 0x86.2
- 3ED8: 0B83       	RLCM 0x83
- 3ED9: 0B84       	RLCM 0x84
- 3EDA: 6286       	B0BCLR 0x86.2
- 3EDB: 0B4D       	RLCM 0x4D
- 3EDC: 0B4E       	RLCM 0x4E
- 3EDD: 0B55       	RLCM 0x55
- 3EDE: 0B56       	RLCM 0x56
- 3EDF: 2E55       	B0MOV A, 0x55
- 3EE0: 2251       	SUB A, 0x51
- 3EE1: 2FE8       	B0MOV @HL, A
- 3EE2: 2E56       	B0MOV A, 0x56
- 3EE3: 2052       	SBC A, 0x52
- 3EE4: 7A86       	B0BTS1 0x86.2
- 3EE5: BEEA       	JMP 0x3EEA
- 3EE6: 2F56       	B0MOV 0x56, A
- 3EE7: 2EE8       	B0MOV A, @HL
- 3EE8: 2F55       	B0MOV 0x55, A
- 3EE9: 6883       	B0BSET Z.0
-@@dec_num:
- 3EEA: 2682       	DECMS 0x82
- 3EEB: BED7       	JMP 0x3ED7
-@@Ret:
- 3EEC: 2E83       	B0MOV A, Z
- 3EED: 2FE8       	B0MOV @HL, A
- 3EEE: 1680       	INCMS 0x80
- 3EEF: 0000       	NOP
- 3EF0: 2E84       	B0MOV A, Y
- 3EF1: 2FE8       	B0MOV @HL, A
- 3EF2: 7857       	B0BTS1 0x57.0
- 3EF3: BEFA       	JMP 0x3EFA
- 3EF4: 2E56       	B0MOV A, 0x56
+ 3EEB: 6286       	B0BCLR 0x86.2
+ 3EEC: 0B83       	RLCM 0x83
+ 3EED: 0B84       	RLCM 0x84
+ 3EEE: 6286       	B0BCLR 0x86.2
+ 3EEF: 0B4D       	RLCM 0x4D
+ 3EF0: 0B4E       	RLCM 0x4E
+ 3EF1: 0B55       	RLCM 0x55
+ 3EF2: 0B56       	RLCM 0x56
+ 3EF3: 2E55       	B0MOV A, 0x55
+ 3EF4: 2251       	SUB A, 0x51
  3EF5: 2FE8       	B0MOV @HL, A
- 3EF6: 2680       	DECMS 0x80
- 3EF7: 0000       	NOP
- 3EF8: 2E55       	B0MOV A, 0x55
- 3EF9: 2FE8       	B0MOV @HL, A
+ 3EF6: 2E56       	B0MOV A, 0x56
+ 3EF7: 2052       	SBC A, 0x52
+ 3EF8: 7A86       	B0BTS1 0x86.2
+ 3EF9: BEFE       	JMP 0x3EFE
+ 3EFA: 2F56       	B0MOV 0x56, A
+ 3EFB: 2EE8       	B0MOV A, @HL
+ 3EFC: 2F55       	B0MOV 0x55, A
+ 3EFD: 6883       	B0BSET Z.0
+@@dec_num:
+ 3EFE: 2682       	DECMS 0x82
+ 3EFF: BEEB       	JMP 0x3EEB
+@@Ret:
+ 3F00: 2E83       	B0MOV A, Z
+ 3F01: 2FE8       	B0MOV @HL, A
+ 3F02: 1680       	INCMS 0x80
+ 3F03: 0000       	NOP
+ 3F04: 2E84       	B0MOV A, Y
+ 3F05: 2FE8       	B0MOV @HL, A
+ 3F06: 7857       	B0BTS1 0x57.0
+ 3F07: BF0E       	JMP 0x3F0E
+ 3F08: 2E56       	B0MOV A, 0x56
+ 3F09: 2FE8       	B0MOV @HL, A
+ 3F0A: 2680       	DECMS 0x80
+ 3F0B: 0000       	NOP
+ 3F0C: 2E55       	B0MOV A, 0x55
+ 3F0D: 2FE8       	B0MOV @HL, A
 @@RetResult:
- 3EFA: 0E00       	RET
+ 3F0E: 0E00       	RET
 __Extend@RTL:
- 3EFB: 3280       	B0MOV 0x82, #80h
- 3EFC: 2982       	AND 0x82, A
- 3EFD: 7886       	B0BTS1 0x86.0
- 3EFE: 32FF       	B0MOV 0x82, #FFh
- 3EFF: 0E00       	RET
+ 3F0F: 3280       	B0MOV 0x82, #80h
+ 3F10: 2982       	AND 0x82, A
+ 3F11: 7886       	B0BTS1 0x86.0
+ 3F12: 32FF       	B0MOV 0x82, #FFh
+ 3F13: 0E00       	RET
 __ExtA2HLR:
- 3F00: 2A80       	AND A, #80h
- 3F01: 7886       	B0BTS1 0x86.0
- 3F02: 2DFF       	MOV A, #ffh
- 3F03: 2F82       	B0MOV R, A
+ 3F14: 2A80       	AND A, #80h
+ 3F15: 7886       	B0BTS1 0x86.0
+ 3F16: 2DFF       	MOV A, #ffh
+ 3F17: 2F82       	B0MOV R, A
 __ExtR2HL:
- 3F04: 2D00       	MOV A, #00h
- 3F05: 7782       	B0BTS0 R.7
- 3F06: 2DFF       	MOV A, #ffh
- 3F07: 2F81       	B0MOV H, A
- 3F08: 2F80       	B0MOV L, A
- 3F09: 0E00       	RET
+ 3F18: 2D00       	MOV A, #00h
+ 3F19: 7782       	B0BTS0 R.7
+ 3F1A: 2DFF       	MOV A, #ffh
+ 3F1B: 2F81       	B0MOV H, A
+ 3F1C: 2F80       	B0MOV L, A
+ 3F1D: 0E00       	RET
 __MovRomToLArg@RTL:
- 3F0A: FCEA       	CALL 0x3CEA
- 3F0B: 2F4D       	B0MOV 0x4D, A
- 3F0C: 0E00       	RET
+ 3F1E: FCF5       	CALL 0x3CF5
+ 3F1F: 2F4D       	B0MOV 0x4D, A
+ 3F20: 0E00       	RET
 __Mov4ByteRomToLArg:
- 3F0D: 3700       	B0MOV 0x87, #00h
- 3F0E: 2B00       	CLR 0x00
- 3F0F: 0D00       	MOVC
- 3F10: 2F4D       	B0MOV 0x4D, A
- 3F11: 2E82       	B0MOV A, R
- 3F12: 2F4E       	B0MOV 0x4E, A
- 3F13: 2D01       	MOV A, #01h
- 3F14: 0383       	B0ADD Z, A
- 3F15: 2D00       	MOV A, #00h
- 3F16: 1184       	ADC 0x84, A
- 3F17: 1100       	ADC 0x00, A
- 3F18: 0D00       	MOVC
- 3F19: 2F4F       	B0MOV 0x4F, A
- 3F1A: 2E82       	B0MOV A, R
- 3F1B: 2F50       	B0MOV 0x50, A
- 3F1C: 0E00       	RET
+ 3F21: 3700       	B0MOV 0x87, #00h
+ 3F22: 2B00       	CLR 0x00
+ 3F23: 0D00       	MOVC
+ 3F24: 2F4D       	B0MOV 0x4D, A
+ 3F25: 2E82       	B0MOV A, R
+ 3F26: 2F4E       	B0MOV 0x4E, A
+ 3F27: 2D01       	MOV A, #01h
+ 3F28: 0383       	B0ADD Z, A
+ 3F29: 2D00       	MOV A, #00h
+ 3F2A: 1184       	ADC 0x84, A
+ 3F2B: 1100       	ADC 0x00, A
+ 3F2C: 0D00       	MOVC
+ 3F2D: 2F4F       	B0MOV 0x4F, A
+ 3F2E: 2E82       	B0MOV A, R
+ 3F2F: 2F50       	B0MOV 0x50, A
+ 3F30: 0E00       	RET
 __MovRomToRArg@RTL:
- 3F1D: FCEA       	CALL 0x3CEA
- 3F1E: 2F51       	B0MOV 0x51, A
- 3F1F: 0E00       	RET
+ 3F31: FCF5       	CALL 0x3CF5
+ 3F32: 2F51       	B0MOV 0x51, A
+ 3F33: 0E00       	RET
 __Mov4ByteRomToRArg:
- 3F20: 2B00       	CLR 0x00
- 3F21: 0D00       	MOVC
- 3F22: 2F51       	B0MOV 0x51, A
- 3F23: 2E82       	B0MOV A, R
- 3F24: 2F52       	B0MOV 0x52, A
- 3F25: 2D01       	MOV A, #01h
- 3F26: 0383       	B0ADD Z, A
- 3F27: 2D00       	MOV A, #00h
- 3F28: 1184       	ADC 0x84, A
- 3F29: 1100       	ADC 0x00, A
- 3F2A: 0D00       	MOVC
- 3F2B: 2F53       	B0MOV 0x53, A
- 3F2C: 2E82       	B0MOV A, R
- 3F2D: 2F54       	B0MOV 0x54, A
- 3F2E: 0E00       	RET
+ 3F34: 2B00       	CLR 0x00
+ 3F35: 0D00       	MOVC
+ 3F36: 2F51       	B0MOV 0x51, A
+ 3F37: 2E82       	B0MOV A, R
+ 3F38: 2F52       	B0MOV 0x52, A
+ 3F39: 2D01       	MOV A, #01h
+ 3F3A: 0383       	B0ADD Z, A
+ 3F3B: 2D00       	MOV A, #00h
+ 3F3C: 1184       	ADC 0x84, A
+ 3F3D: 1100       	ADC 0x00, A
+ 3F3E: 0D00       	MOVC
+ 3F3F: 2F53       	B0MOV 0x53, A
+ 3F40: 2E82       	B0MOV A, R
+ 3F41: 2F54       	B0MOV 0x54, A
+ 3F42: 0E00       	RET
 __Mov2ByteRamToLArg@RTL:
- 3F2F: 3700       	B0MOV 0x87, #00h
- 3F30: 2EE7       	B0MOV A, @YZ
- 3F31: 2F4D       	B0MOV 0x4D, A
- 3F32: 1683       	INCMS 0x83
- 3F33: 0000       	NOP
- 3F34: 2EE7       	B0MOV A, @YZ
- 3F35: 2F4E       	B0MOV 0x4E, A
- 3F36: 0E00       	RET
-__Mov4ByteRamToLArg@RTL:
- 3F37: 3700       	B0MOV 0x87, #00h
- 3F38: 2EE7       	B0MOV A, @YZ
- 3F39: 2F4D       	B0MOV 0x4D, A
- 3F3A: 1683       	INCMS 0x83
- 3F3B: 0000       	NOP
- 3F3C: 2EE7       	B0MOV A, @YZ
- 3F3D: 2F4E       	B0MOV 0x4E, A
- 3F3E: 1683       	INCMS 0x83
- 3F3F: 0000       	NOP
- 3F40: 2EE7       	B0MOV A, @YZ
- 3F41: 2F4F       	B0MOV 0x4F, A
- 3F42: 1683       	INCMS 0x83
- 3F43: 0000       	NOP
+ 3F43: 3700       	B0MOV 0x87, #00h
  3F44: 2EE7       	B0MOV A, @YZ
- 3F45: 2F50       	B0MOV 0x50, A
- 3F46: 0E00       	RET
-__Mov2ByteRamToLArg@RTL_isr:
- 3F47: 3700       	B0MOV 0x87, #00h
+ 3F45: 2F4D       	B0MOV 0x4D, A
+ 3F46: 1683       	INCMS 0x83
+ 3F47: 0000       	NOP
  3F48: 2EE7       	B0MOV A, @YZ
- 3F49: 2F41       	B0MOV 0x41, A
- 3F4A: 1683       	INCMS 0x83
- 3F4B: 0000       	NOP
+ 3F49: 2F4E       	B0MOV 0x4E, A
+ 3F4A: 0E00       	RET
+__Mov4ByteRamToLArg@RTL:
+ 3F4B: 3700       	B0MOV 0x87, #00h
  3F4C: 2EE7       	B0MOV A, @YZ
- 3F4D: 2F42       	B0MOV 0x42, A
- 3F4E: 0E00       	RET
-__Mov4ByteRamToLArg@RTL_isr:
- 3F4F: 3700       	B0MOV 0x87, #00h
+ 3F4D: 2F4D       	B0MOV 0x4D, A
+ 3F4E: 1683       	INCMS 0x83
+ 3F4F: 0000       	NOP
  3F50: 2EE7       	B0MOV A, @YZ
- 3F51: 2F41       	B0MOV 0x41, A
+ 3F51: 2F4E       	B0MOV 0x4E, A
  3F52: 1683       	INCMS 0x83
  3F53: 0000       	NOP
  3F54: 2EE7       	B0MOV A, @YZ
- 3F55: 2F42       	B0MOV 0x42, A
+ 3F55: 2F4F       	B0MOV 0x4F, A
  3F56: 1683       	INCMS 0x83
  3F57: 0000       	NOP
  3F58: 2EE7       	B0MOV A, @YZ
- 3F59: 2F43       	B0MOV 0x43, A
- 3F5A: 1683       	INCMS 0x83
- 3F5B: 0000       	NOP
+ 3F59: 2F50       	B0MOV 0x50, A
+ 3F5A: 0E00       	RET
+__Mov2ByteRamToLArg@RTL_isr:
+ 3F5B: 3700       	B0MOV 0x87, #00h
  3F5C: 2EE7       	B0MOV A, @YZ
- 3F5D: 2F44       	B0MOV 0x44, A
- 3F5E: 0E00       	RET
+ 3F5D: 2F41       	B0MOV 0x41, A
+ 3F5E: 1683       	INCMS 0x83
+ 3F5F: 0000       	NOP
+ 3F60: 2EE7       	B0MOV A, @YZ
+ 3F61: 2F42       	B0MOV 0x42, A
+ 3F62: 0E00       	RET
+__Mov4ByteRamToLArg@RTL_isr:
+ 3F63: 3700       	B0MOV 0x87, #00h
+ 3F64: 2EE7       	B0MOV A, @YZ
+ 3F65: 2F41       	B0MOV 0x41, A
+ 3F66: 1683       	INCMS 0x83
+ 3F67: 0000       	NOP
+ 3F68: 2EE7       	B0MOV A, @YZ
+ 3F69: 2F42       	B0MOV 0x42, A
+ 3F6A: 1683       	INCMS 0x83
+ 3F6B: 0000       	NOP
+ 3F6C: 2EE7       	B0MOV A, @YZ
+ 3F6D: 2F43       	B0MOV 0x43, A
+ 3F6E: 1683       	INCMS 0x83
+ 3F6F: 0000       	NOP
+ 3F70: 2EE7       	B0MOV A, @YZ
+ 3F71: 2F44       	B0MOV 0x44, A
+ 3F72: 0E00       	RET
 __Mov2ByteRamToRArg@RTL:
- 3F5F: 2EE7       	B0MOV A, @YZ
- 3F60: 2F51       	B0MOV 0x51, A
- 3F61: 1683       	INCMS 0x83
- 3F62: 0000       	NOP
- 3F63: 2EE7       	B0MOV A, @YZ
- 3F64: 2F52       	B0MOV 0x52, A
- 3F65: 0E00       	RET
+ 3F73: 2EE7       	B0MOV A, @YZ
+ 3F74: 2F51       	B0MOV 0x51, A
+ 3F75: 1683       	INCMS 0x83
+ 3F76: 0000       	NOP
+ 3F77: 2EE7       	B0MOV A, @YZ
+ 3F78: 2F52       	B0MOV 0x52, A
+ 3F79: 0E00       	RET
 __Mov4ByteRamToRArg@RTL:
- 3F66: FF5F       	CALL 0x3F5F
- 3F67: 1683       	INCMS 0x83
- 3F68: 0000       	NOP
- 3F69: 2EE7       	B0MOV A, @YZ
- 3F6A: 2F53       	B0MOV 0x53, A
- 3F6B: 1683       	INCMS 0x83
- 3F6C: 0000       	NOP
- 3F6D: 2EE7       	B0MOV A, @YZ
- 3F6E: 2F54       	B0MOV 0x54, A
- 3F6F: 0E00       	RET
+ 3F7A: FF73       	CALL 0x3F73
+ 3F7B: 1683       	INCMS 0x83
+ 3F7C: 0000       	NOP
+ 3F7D: 2EE7       	B0MOV A, @YZ
+ 3F7E: 2F53       	B0MOV 0x53, A
+ 3F7F: 1683       	INCMS 0x83
+ 3F80: 0000       	NOP
+ 3F81: 2EE7       	B0MOV A, @YZ
+ 3F82: 2F54       	B0MOV 0x54, A
+ 3F83: 0E00       	RET
 __Mov2ByteRamToRArg@RTL_isr:
- 3F70: 3700       	B0MOV 0x87, #00h
- 3F71: 2EE7       	B0MOV A, @YZ
- 3F72: 2F45       	B0MOV 0x45, A
- 3F73: 1683       	INCMS 0x83
- 3F74: 0000       	NOP
- 3F75: 2EE7       	B0MOV A, @YZ
- 3F76: 2F46       	B0MOV 0x46, A
- 3F77: 0E00       	RET
+ 3F84: 3700       	B0MOV 0x87, #00h
+ 3F85: 2EE7       	B0MOV A, @YZ
+ 3F86: 2F45       	B0MOV 0x45, A
+ 3F87: 1683       	INCMS 0x83
+ 3F88: 0000       	NOP
+ 3F89: 2EE7       	B0MOV A, @YZ
+ 3F8A: 2F46       	B0MOV 0x46, A
+ 3F8B: 0E00       	RET
 __Mov4ByteRamToRArg@RTL_isr:
- 3F78: FF70       	CALL 0x3F70
- 3F79: 1683       	INCMS 0x83
- 3F7A: 0000       	NOP
- 3F7B: 2EE7       	B0MOV A, @YZ
- 3F7C: 2F47       	B0MOV 0x47, A
- 3F7D: 1683       	INCMS 0x83
- 3F7E: 0000       	NOP
- 3F7F: 2EE7       	B0MOV A, @YZ
- 3F80: 2F48       	B0MOV 0x48, A
- 3F81: 0E00       	RET
+ 3F8C: FF84       	CALL 0x3F84
+ 3F8D: 1683       	INCMS 0x83
+ 3F8E: 0000       	NOP
+ 3F8F: 2EE7       	B0MOV A, @YZ
+ 3F90: 2F47       	B0MOV 0x47, A
+ 3F91: 1683       	INCMS 0x83
+ 3F92: 0000       	NOP
+ 3F93: 2EE7       	B0MOV A, @YZ
+ 3F94: 2F48       	B0MOV 0x48, A
+ 3F95: 0E00       	RET
 __MovYZRAToHL@RTL:
- 3F82: 2FE8       	B0MOV @HL, A
- 3F83: 2E82       	B0MOV A, R
- 3F84: 1680       	INCMS 0x80
- 3F85: 0000       	NOP
- 3F86: 2FE8       	B0MOV @HL, A
- 3F87: 2E83       	B0MOV A, Z
- 3F88: 1680       	INCMS 0x80
- 3F89: 0000       	NOP
- 3F8A: 2FE8       	B0MOV @HL, A
- 3F8B: 2E84       	B0MOV A, Y
- 3F8C: 1680       	INCMS 0x80
- 3F8D: 0000       	NOP
- 3F8E: 2FE8       	B0MOV @HL, A
- 3F8F: 0E00       	RET
+ 3F96: 2FE8       	B0MOV @HL, A
+ 3F97: 2E82       	B0MOV A, R
+ 3F98: 1680       	INCMS 0x80
+ 3F99: 0000       	NOP
+ 3F9A: 2FE8       	B0MOV @HL, A
+ 3F9B: 2E83       	B0MOV A, Z
+ 3F9C: 1680       	INCMS 0x80
+ 3F9D: 0000       	NOP
+ 3F9E: 2FE8       	B0MOV @HL, A
+ 3F9F: 2E84       	B0MOV A, Y
+ 3FA0: 1680       	INCMS 0x80
+ 3FA1: 0000       	NOP
+ 3FA2: 2FE8       	B0MOV @HL, A
+ 3FA3: 0E00       	RET

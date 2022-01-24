@@ -7,3 +7,5 @@
 *.sn8
 /Bin/*.out
 /Bin/ETTest.out
+*.dep
+/Obj/*.dmp
