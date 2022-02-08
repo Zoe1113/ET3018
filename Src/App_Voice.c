@@ -303,7 +303,7 @@ void AM5BA_SPI_Stop(void)
 {
     SCK(0);
     MOSI(0);
-    Delayus(20);
+    Delayus(100);
 }
 
 /**************************************************************************
@@ -336,18 +336,18 @@ void AM5BA_SPI_Send_Byte(uint8 L_data)
     for( i=0; i<8; i++ )
     {
         SCK(0);   //SCK低电平200us
-        Delayus(40);
+        Delayus(200);
         if( L_data & 0x80 )
             MOSI(1);
         else
             MOSI(0);
         L_data = L_data << 1;
-        Delayus(20);   //数据维持100us
+        Delayus(100);   //数据维持100us
         SCK(1);
-        Delayus(40);   //SCK高电平200us
+        Delayus(200);   //SCK高电平200us
     }
     SCK(0);
-    Delayus(20);   //SCK低电平100us
+    Delayus(100);   //SCK低电平100us
 }
 
 /**************************************************************************

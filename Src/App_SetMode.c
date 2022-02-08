@@ -373,7 +373,8 @@ void App_SetMode(void)
 
                 //还原变量，保证下次进入首先初始化起始设置项
                 F_FirstEnter_SetMode = 0;
-
+                Port_Ble_En = 1;  //蓝牙断电，失能
+                
                 //进入关机
                 eMain_Task = Task_Sleepmode;
                 break;

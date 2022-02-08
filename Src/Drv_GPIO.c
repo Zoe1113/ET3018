@@ -113,7 +113,7 @@ void GPIO_Init(void)
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P1UR = 0x40;		//0b0100 0000
 	//0: low level, 1: hFFigh level
-	P1 = 0xFF;			//0b1111 1111
+	P1 = 0xBF;			//0b1011 1111
 #else
 	//橙色不上拉输出0,MISO输入不上拉高电平,MOSI输出不上拉高电平,SCK输出不上拉高电平,TX输入不上拉高电平（防止向BLE供电）,RX输入不上拉,触摸输入上拉高电平,BLE_Busy输入不上拉
 	//0: input mode, 1: output mode
@@ -123,7 +123,7 @@ void GPIO_Init(void)
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P1UR = 0x40;		//0b0100 0000
 	//0: low level, 1: high lDevel
-	P1 = 0xFD;			//0b1111 11101
+	P1 = 0xBD;			//0b1011 11101    //P16低电平语音使能
 #endif
 
 	//LVD输入不上拉低电平,CF/C/F/CAL/Debug输入上拉高电平,RGB输出不上拉高电平
@@ -188,7 +188,7 @@ void GPIO_PowerDown( void )
 #if !Func_Ble
 	//BLE_BUSY输出0,BZ不上拉输出0,MISO/MOSI/SCK/TX均输出不上拉低电平,CE输出上拉高电平
 	//0: input mode, 1: output mode
-	P1M = 0x5E;			//0b10111111
+	P1M = 0x5E;			//0b01011110
 	//0: LCD functon pin, 1: IO pin
 	P1SEG = 0xFF;		//均为普通IO口
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
@@ -204,7 +204,7 @@ void GPIO_PowerDown( void )
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P2UR = 0x00;		//0b00000011
 	//0: low level, 1: high level
-	P2 = 0x00;			//0b00000011
+	P2 = 0x00;			//0b00000000
 #else
 	//BLE_BUSY输出0,BZ不上拉输出0,MISO/MOSI/SCK/TX均输出不上拉低电平,CE输出上拉高电平
 	//0: input mode, 1: output mode
@@ -214,7 +214,7 @@ void GPIO_PowerDown( void )
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P1UR = 0x41;		//0b 0100 0001
 	//0: low level, 1: high level
-	P1 = 0xF1;			//0b 1111 0001
+	P1 = 0x41;			//0b 0100 0001
 
 	//P23-P27为seg口，BLE_Link、BLE_EN、MOTOR均输出低电平,其他均为输入上拉高电平
 	//0: input mode, 1: output mode
@@ -224,7 +224,7 @@ void GPIO_PowerDown( void )
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P2UR = 0x00;		//0b 0000 0000
 	//0: low level, 1: high level
-	P2 = 0x02;			//0b 0000 0010
+	P2 = 0x00;			//0b 0000 0000
 #endif
 
     //LVD输入不上拉低电平,CF/C/F输出不上拉0，CAL/Debug输入上拉高电平,RGB输入上拉高

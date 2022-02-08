@@ -927,7 +927,7 @@ void TpTable_Find(void)
 
 		if( i == TpTable_Max )
 		{
-			g_TpStep = (i - 1 - TpTable_Offset) * (int8)100;
+			g_TpStep = ((int16)i - 1 - TpTable_Offset) * (int8)100;
 		}
 		else
 		{
@@ -939,7 +939,7 @@ void TpTable_Find(void)
 			a = a/b;
 			//TP表格是从-20开始的；
 			i = i + 1 - TpTable_Offset;
-			g_TpStep = i * (int8)100 - a;
+			g_TpStep = (int16)i * (int8)100 - a;
 		}
 	}
 }

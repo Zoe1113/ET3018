@@ -139,7 +139,7 @@ void App_Sleep(void)
 
             //无按键按下
             l_buf = 1;
-
+            Port_Ble_En = 1;  //蓝牙断电，失能
             while(l_buf)
             {
                 #if Nation
@@ -153,7 +153,7 @@ void App_Sleep(void)
                             NOP(2);
                         }
                     }
-                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    Delayus(200);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Mode || !Port_Test)
                     {
                         l_buf = 0;
@@ -169,7 +169,7 @@ void App_Sleep(void)
                             NOP(2);
                         }
                     }
-                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    Delayus(200);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Test)
                     {
                         l_buf = 0;
