@@ -153,7 +153,7 @@ void App_Sleep(void)
                             NOP(2);
                         }
                     }
-                    Delayus(200);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Mode || !Port_Test)
                     {
                         l_buf = 0;
@@ -169,7 +169,7 @@ void App_Sleep(void)
                             NOP(2);
                         }
                     }
-                    Delayus(200);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Test)
                     {
                         l_buf = 0;

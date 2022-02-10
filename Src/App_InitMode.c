@@ -90,7 +90,8 @@ void App_InitMode(void)
                 {
                     #if Have_Voice_Func
                     PlayStatueParam(2 , 0 , 0);
-                        PlayStatueParam(1 , Play_Di,0);
+                    PlayStatueParam(1 , Play_VolumeMax,0);
+                    PlayStatueParam(1 , Play_Di,0);
                         //eAMK_PlayStatus = Play_Di;
                     #else
                         BZ_Beep125();

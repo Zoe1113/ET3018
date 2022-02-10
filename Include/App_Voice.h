@@ -38,7 +38,8 @@
 #define SS_Errmsg   0x16    //错误__N__，请查看说明书
 #define SS_Lowbat   0x18    //电池电量低
 #define SS_Stop     0x00    //停止命令
-#define SS_VolumeMax   0x0F    //最大音量
+//#define SS_VolumeMax   0x0F    //最大音量
+#define SS_VolumeMax   0x05    //最适音量
 
 #define Nodata  0x0000  //表示无数据(要特别小心物温0摄氏度怎么办？)
 
