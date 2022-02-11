@@ -255,6 +255,15 @@ void App_KeyProcess(void)
                             #endif						
                         }
                     }
+                #else
+                    uKeyHold.bits.MKeyHold = 0;
+                    //切换模式，各标志位初始化                  
+                    F_MemoryMode = 0;	//退出记忆模式（可能）
+                    F_ReadyOk = 0;		//置未准备好标志位
+                    F_Disp_Ready = 1;	//置刷新_ _._标志位
+                    F_ReadyWait = 1;	//置立即进入Readywait标志位
+                    uErrFlag.g_ErrFlag = 0;	//清除所有错误
+                    LED_CloseAll();
                 #endif	
                 KEY_Mode_Save =0;
             }
