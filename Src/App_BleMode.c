@@ -86,6 +86,7 @@ void App_BleMode(void)
             if( Port_Ble_Link )
             {
                 eBle_Sta = Ble_LinkErr;
+                //Port_Power = 1;             //¿∂—¿ÀØ√ﬂ÷ÿ∆Ù
             }
             //ø’œ–¡¢º¥∑¢ÀÕ ±º‰
             if( !Port_Ble_Busy )
@@ -116,6 +117,7 @@ void App_BleMode(void)
             if( Port_Ble_Link )
             {
                 eBle_Sta = Ble_LinkErr;
+                //Port_Power = 1;             //¿∂—¿ÀØ√ﬂ÷ÿ∆Ù
             }
             break;
 
@@ -152,6 +154,7 @@ void App_BleMode(void)
         //∂œœﬂ¥ÌŒÛ
         case Ble_LinkErr:
             //Port_Ble_En = Disable;	//¿∂—¿ÀØ√ﬂ÷ÿ∆Ù
+            //Port_Power = 1;             //¿∂—¿ÀØ√ﬂ÷ÿ∆Ù
             F_Ble_En = Enable;		//“¿»ª‘ –Ìø™∆Ù¿∂—¿
             eBle_Sta = Ble_Standby;
             break;
@@ -163,6 +166,7 @@ void App_BleMode(void)
             Drv_UartTX_Disable();
             Drv_UartRX_Disable();
             //Port_Ble_En = Disable;	//¿∂—¿ÀØ√ﬂ÷ÿ∆Ù
+            Port_Power = 1;             //¿∂—¿ÀØ√ﬂ÷ÿ∆Ù
 
             F_Uart_Receive = 0; 	//Ω˚”√UARTΩ” ’
 //			if(Port_Ble_Link)
@@ -176,6 +180,7 @@ void App_BleMode(void)
         //ble≥˝ƒ‹ƒ£ Ω
         case Ble_Disable:
             //Port_Ble_En = 0;		//¿∂—¿ÀØ√ﬂ
+            Port_Power = 1;
             F_Ble_En = Disable;
             F_Ble_Blink = Disable;	//πÿ…¡À∏
              lcd_ble_clr();			//«Â¿∂—¿∑˚∫≈

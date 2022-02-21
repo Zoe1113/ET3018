@@ -59,6 +59,7 @@ void App_BondTestMode(void)
 
         //œ‘ æ≤‚ ‘ª≠√Ê1
         case BondTest_Disp1:
+            LED_White_Dis();
             Disp_Debug1();
             LED_Green_En();
             Delay10ms(30);

@@ -14,8 +14,8 @@
 //#define I2C_Add_PcRatio 		0x16	  	//I2C耳套系数存储地址
 //#define I2C_Add_PcStatus 		0x17	 	//I2C耳套状态存储地址
 #define I2C_Add_EarMem 			0x18		//I2C耳温模式记忆总记录数存储地址
-#define I2C_Add_ForeMem 		0x19		//I2C额温模式记忆总记录数存储地址
-#define I2C_Add_ObjMem 			0x1A		//I2C物温模式记忆总记录数存储地址
+//#define I2C_Add_ForeMem 		0x19		//I2C额温模式记忆总记录数存储地址
+//#define I2C_Add_ObjMem 			0x1A		//I2C物温模式记忆总记录数存储地址
 #define I2C_Add_CheckSum 		0x1E	 	//I2C校准值的校验和存储地址(校验和一定识别码之前写入，地址不一定要在前面)
 #define I2C_Add_IdentifyCode 	0x1F 		//I2C识别码存储地址
 

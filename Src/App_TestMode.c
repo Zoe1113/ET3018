@@ -265,7 +265,14 @@ void App_TestingMode(void)
                         g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
                         LED_Orange_Dis();
                         //LED_White_Dis();
-                        LED_Green_En();
+                        #if Func_LED_White
+                            LED_White_En();
+                        #elif Func_3color
+                            LED_Green_En();
+                        #else
+                            LED_White_Dis();
+                            LED_Green_Dis();
+                        #endif
                         eTestTask_Sta = Test_Disp;
                     }
                     #else
@@ -280,7 +287,14 @@ void App_TestingMode(void)
                     g_TpStep_Disp = CToF(g_TpStep);
                     g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
                     //LED_White_Dis();
-                    LED_Green_En();
+                    #if Func_LED_White
+                        LED_White_En();
+                    #elif Func_3color
+                        LED_Green_En();
+                    #else
+                        LED_White_Dis();
+                        LED_Green_Dis();
+                    #endif
                     eTestTask_Sta = Test_Disp;
                     #endif
                     /************************************/
@@ -310,7 +324,14 @@ void App_TestingMode(void)
                         g_TpStep_Disp = CToF(g_TpStep);
                         g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
                         //LED_White_Dis();
-                        LED_Green_En();
+                        #if Func_LED_White
+                            LED_White_En();
+                        #elif Func_3color
+                            LED_Green_En();
+                        #else
+                            LED_White_Dis();
+                            LED_Green_Dis();
+                        #endif
                         eTestTask_Sta = Test_Disp;
                     }
                     /***********************************/
@@ -323,7 +344,14 @@ void App_TestingMode(void)
                     g_TpStep_Disp = CToF(g_TpStep);
                     g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
                     LED_CloseAll();
-                    LED_Green_En();
+                    #if Func_LED_White
+                        LED_White_En();
+                    #elif Func_3color
+                        LED_Green_En();
+                    #else
+                        LED_White_Dis();
+                        LED_Green_Dis();
+                    #endif
                     break;
                 case Insptectmode:
                     Obj_MeasureRange_Check();

@@ -26,10 +26,10 @@
 /***********************************************/
 #define Soft_Internal_Version 10 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
-#define Ble_Name 3010	//型号名（不可超过4字节）
+#define Ble_Name 3018	//型号名（不可超过4字节）
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 715
+#define Soft_Code 406
 
 //#if Soft_Code == 713   //四色背光/测距
 //    #define Focus_Distance 0			//1:汇聚灯	0:测距款
