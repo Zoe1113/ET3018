@@ -81,7 +81,7 @@ void Forehead_Compensate(void)
 	}
 	else
 	{
-		R_FTSection = g_TpStep / 50 - 52;
+		R_FTSection = g_TpStep / 50 - 52;			//目标起始温度26，步长0.5, 26除以0.5
 
 		//插值法计算当前R_NtcStep对应的R_FTSection修正值
 		value1 = S_NtcFTValue(R_NtcSection,R_FTSection);
@@ -136,14 +136,14 @@ uint16 S_NtcFTValue(uint8 R_NtcSection, uint8 R_FTSection)
 	a = FTOffsetTable[i];
 
 	//如果R_NtcSection正好是40度，则b为0
-	if ( R_NtcSection != 6 )
+	if ( R_NtcSection != 8 )			//目标温度最该40 减去起始温度0，除以步长5
 	{
 		i = (uint16)(R_NtcSection + 1) * 31 + R_FTSection;
 		b = FTOffsetTable[i];
 		//此处a一定大于b;
 		a = a - b;
 		//计算Value
-		c = (uint16)(R_NtcSection + 1) * 500 + 1000;
+		c = (uint16)(R_NtcSection + 1) * 500;			//环温起始温度为0， 不加值
 		value = ( c - g_NtcStep ) * a / 500 ;
 		value +=  b;
 	}
