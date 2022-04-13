@@ -29,7 +29,7 @@
 #define Ble_Name 3018	//型号名（不可超过4字节）
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 406
+#define Soft_Code 405
 
 //#if Soft_Code == 713   //四色背光/测距
 //    #define Focus_Distance 0			//1:汇聚灯	0:测距款
@@ -81,6 +81,7 @@
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
     #define Vibration 0				    //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 716   //四色背光/汇聚灯
@@ -99,6 +100,7 @@
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
     #define Vibration 0				    //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 717   //四色背光/测距/振动/语音/蓝牙
@@ -116,6 +118,7 @@
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
     #define Vibration 1				    //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 718   //四色背光/汇聚灯/振动/语音/蓝牙
@@ -133,6 +136,7 @@
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
     #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 403   //国外/四色背光/汇聚灯/振动/语音
@@ -150,6 +154,7 @@
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
     #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 404   //国外/四色背光/测距/振动/语音
@@ -167,6 +172,7 @@
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
     #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 405   //国外/四色背光/汇聚灯/振动/语音/蓝牙
@@ -184,6 +190,7 @@
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
     #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 406   //国外/四色背光/测距/振动/语音/蓝牙
@@ -201,6 +208,7 @@
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
     #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 #if Soft_Code == 414   //国外/三色背光/汇聚灯
@@ -218,6 +226,7 @@
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
     #define Vibration 0			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
 

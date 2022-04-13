@@ -75,6 +75,7 @@ void App_BleMode(void)
                  lcd_ble_en();
                 g_ble_timeout = 0;
                 g_ble_ack_timeout = 0;
+                if( !Port_Ble_Busy )
                 g_AutoTurnOff_Count = CountDown_1min;   //此处可能为OTA时候造成的断线，然他保持至少一分钟在线的时间完成OTA
                 eBle_Sta = BLE_UpdateTime;
             }
@@ -162,11 +163,11 @@ void App_BleMode(void)
         //busy超时错误
         case Ble_TimeoutErr:
             F_Ble_En = Enable;		//依然允许开启蓝牙
-            F_Ble_Blink = Enable;	//关闪烁
+            F_Ble_Blink = Enable;	//开闪烁
             Drv_UartTX_Disable();
             Drv_UartRX_Disable();
             //Port_Ble_En = Disable;	//蓝牙睡眠重启
-            Port_Power = 1;             //蓝牙睡眠重启
+            //Port_Power = 1;             //蓝牙睡眠重启                //不可加，加上会影响语音播报
 
             F_Uart_Receive = 0; 	//禁用UART接收
 //			if(Port_Ble_Link)

@@ -54,11 +54,18 @@ void Cal_Inspect_Detect(void)
 void CF_Check(void)
 {
 	//单位状态检测
-	uSetFlag.bits.Unit = Unit_C;
-	if( !Port_CF )
-	{
+//	uSetFlag.bits.Unit = Unit_C;
+//	if( !Port_CF )
+//	{
+//		uSetFlag.bits.Unit = Unit_F;
+//	}
+
+	//2022.0307修改：王琪；LCD闪烁增加电荷泵，IO口不够用，去除CF口，改为绑定
+	#if( !Func_unit )
+		uSetFlag.bits.Unit = Unit_C;
+	#else
 		uSetFlag.bits.Unit = Unit_F;
-	}
+	#endif
 
 	//单位可切换状态检测
 	uSetFlag.bits.Unit_Change = Unit_Change_En;
@@ -142,7 +149,7 @@ void GPIO_Init(void)
 	//0: LCD functon pin, 1: IO pin
 	P2SEG = 0x07;		//0b0000 0111,P23-P27均为LCD口
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
-	P2UR = 0x00;		//0b0000 0000
+	P2UR = 0x00;		//0b0000 0010
 	//0: low level, 1: high level
 	P2 = 0x03;			//0b0000 0011
 
