@@ -119,7 +119,7 @@ void GPIO_Init(void)
 	P1SEG = 0xFF;		//均为普通IO口
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P1UR = 0x40;		//0b0100 0000
-	//0: low level, 1: hFFigh level
+	//0: low level, 1: high level
 	P1 = 0xBF;			//0b1011 1111
 #else
 	//橙色不上拉输出0,MISO输入不上拉高电平,MOSI输出不上拉高电平,SCK输出不上拉高电平,TX输入不上拉高电平（防止向BLE供电）,RX输入不上拉,触摸输入上拉高电平,BLE_Busy输入不上拉
@@ -129,19 +129,19 @@ void GPIO_Init(void)
 	P1SEG = 0xFF;		//均为普通IO口
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P1UR = 0x40;		//0b0100 0000
-	//0: low level, 1: high lDevel
+	//0: low level, 1: high level
 	P1 = 0xBD;			//0b1011 11101    //P16低电平语音使能
 #endif
 
 	//LVD输入不上拉低电平,CF/C/F/CAL/Debug输入上拉高电平,RGB输出不上拉高电平
 	//0: input mode, 1: output mode
-	P5M = 0xE0;			//0b11100000
+	P5M = 0xE4;			//0b11100100
 	//0: LCD functon pin, 1: IO pin
 	P5SEG = 0xFF;		//0b11111111
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
-	P5UR = 0x1E;		//0b00011110
+	P5UR = 0x1A;		//0b00011010
 	//0: low level, 1: high level
-	P5 = 0xFE;			//0b11111110
+	P5 = 0xFA;			//0b11111010
 
 	//P23-P27为seg口，LINK脚输入 不上拉 高,EN输出 上拉 低，MOTOR脚输出 不上拉 低
 	//0: input mode, 1: output mode

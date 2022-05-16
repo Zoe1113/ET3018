@@ -4,7 +4,7 @@
 #define Port_MISO FP11   //spi miso
 #define Port_MOSI FP12   //spi mosi
 #define Port_SCK  FP13   //spi sck
-#define Port_Power  FP16   //spi ce（power使能脚）
+#define Port_Power  FP16   //spi ce（语音power使能脚）(低电平有效)
 
 /******* AM5BA084语音协议 ********
 1、LL（1byte） + SS（1byte） + D1D0（2字节，BCD码，故最大4个数字） + Checksum（1byte）

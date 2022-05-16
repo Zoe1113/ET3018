@@ -107,10 +107,10 @@ void App_BondTestMode(void)
                 //    lcd_voice_en();
                 //}
 //
-                if( !Port_CF)
-                {
-                    lcd_forehead_en();
-                }
+                //if( !Port_CF)
+                //{
+                //    lcd_forehead_en();
+                //}
                 if( !Port_Change_CF)
                 {
                     lcd_obj_en();

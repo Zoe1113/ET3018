@@ -91,7 +91,8 @@ void App_Sleep(void)
             {
                 L_TestPressTime =0;
                 eSleepTask_Sta = Sleep_true;
-                Port_Ble_En = 1;  //蓝牙断电，失能
+                //Port_Ble_En = 1;  //蓝牙断电，失能
+                Port_Power = 1;  //蓝牙断电，失能
             }
 #else
             eSleepTask_Sta = Sleep_true;
@@ -139,7 +140,8 @@ void App_Sleep(void)
 
             //无按键按下
             l_buf = 1;
-            Port_Ble_En = 1;  //蓝牙断电，失能
+            //Port_Ble_En = 1;  //蓝牙断电，失能
+            Port_Power = 1;   //蓝牙断电，失能
             while(l_buf)
             {
                 #if Nation
@@ -264,6 +266,7 @@ void App_Sleep(void)
             eSleepTask_Sta = Sleep_false;
             eMain_Task = Task_InitMode;
             eTestmode_num = Foreheadmode;	//开机进入额温模式
+            Port_Ble_En = 0;  //蓝牙使能准备
             HalKey_Set_KeyMode(Func_Short_Long, &sTestKey);	//测量键设为短长按
             HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
             #if Have_Voice_Func
