@@ -200,8 +200,10 @@ static void Disp_MemNo(void)
     //有几组显示几组的方法，当完全为空时，就只显示---
     if(F_MemNull)
     {
+        Clr_Disp();
         Disp_Null();
-        lcd_unit_c_clr();
+        //lcd_unit_c_clr();
+        //lcd_unit_f_clr();
         if(  uSetFlag.bits.Voiceflag ==1 )
         {
             #if Have_Voice_Func

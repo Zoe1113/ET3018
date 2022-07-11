@@ -64,7 +64,7 @@ void App_KeyProcess(void)
     if(( eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Testingmode ))						//在ready模式下
     {
 //------------------------------------测量键功能-------------------------------------	
-        if( Port_Test==0 && uKeyPress.bits.MKeyPress == 0)					//测量键处理部分,单次测量
+        if( Port_Test==0 && uKeyPress.bits.MKeyPress == 0 && eMain_Task == Task_ReadyMode )					//测量键处理部分,单次测量
         {
             #if Focus_Distance
                 if( F_ReadyOk && sTKey_Time_Count==0)				//如果已经准备好了
@@ -79,7 +79,7 @@ void App_KeyProcess(void)
                     sTKey_Time_Count =0;
                 }
             #else
-                if( F_ReadyOk && sTKey_Time_Count==0)				//如果已经准备好了
+                if( F_ReadyOk && sTKey_Time_Count==0 && g_MotorSystick == 0 )				//如果已经准备好了
                 {
                     {
                         #if Distence_En==1								//带距离功能
@@ -259,9 +259,9 @@ void App_KeyProcess(void)
                     uKeyHold.bits.MKeyHold = 0;
                     //切换模式，各标志位初始化                  
                     F_MemoryMode = 0;	//退出记忆模式（可能）
-                    F_ReadyOk = 0;		//置未准备好标志位
-                    F_Disp_Ready = 1;	//置刷新_ _._标志位
-                    F_ReadyWait = 1;	//置立即进入Readywait标志位
+                    //F_ReadyOk = 0;		//置未准备好标志位
+                    //F_Disp_Ready = 1;	//置刷新_ _._标志位
+                    //F_ReadyWait = 1;	//置立即进入Readywait标志位
                     uErrFlag.g_ErrFlag = 0;	//清除所有错误
                     LED_CloseAll();
                 #endif	
