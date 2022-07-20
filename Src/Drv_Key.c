@@ -64,7 +64,7 @@ void App_KeyProcess(void)
     if(( eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Testingmode ))						//在ready模式下
     {
 //------------------------------------测量键功能-------------------------------------	
-        if( Port_Test==0 && uKeyPress.bits.MKeyPress == 0 && eMain_Task == Task_ReadyMode )					//测量键处理部分,单次测量
+        if( Port_Test==0 && uKeyPress.bits.MKeyPress == 0 && (( eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Testingmode )) )					//测量键处理部分,单次测量
         {
             #if Focus_Distance
                 if( F_ReadyOk && sTKey_Time_Count==0)				//如果已经准备好了

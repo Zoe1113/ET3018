@@ -212,6 +212,7 @@ void App_ReadyMode(void)
                             LCD_Location_Hints_Show();
                             lcd_unit_c_clr();
                             lcd_unit_f_clr();
+                            lcd_forehead_en();
                         }
                     }	
                 }
