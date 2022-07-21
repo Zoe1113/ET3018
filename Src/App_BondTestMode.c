@@ -35,23 +35,23 @@ void App_BondTestMode(void)
             Drv_Adc_Init();
             Drv_Adc_Channel_Set(ACM_ACM);
 
-                #if Have_Voice_Func
-                    AM5BA_SPI_Init();
-                    AM5BA_Power_Enable();
-                    PlayStatueParam(1 , Play_Stop,0);
-                    PlayStatueParam(1 , Play_VolumeMax,0);
-                    PlayStatueParam(1 , Play_Di,0);
-                    /*eAMK_PlayStatus = Play_Stop;
-                    App_PlayVoice3();
-                    Delay10ms(1);
-                    eAMK_PlayStatus = Play_VolumeMax;
-                    App_PlayVoice3();
-                    Delay10ms(1);
-                    eAMK_PlayStatus = Play_Di;
-                    App_PlayVoice3();*/
-                #else
-                    BZ_Beep125();
-                #endif				
+                //#if Have_Voice_Func
+                //    AM5BA_SPI_Init();
+                //    AM5BA_Power_Enable();
+                //    PlayStatueParam(1 , Play_Stop,0);
+                //    PlayStatueParam(1 , Play_VolumeMax,0);
+                //    PlayStatueParam(1 , Play_Di,0);
+                //    /*eAMK_PlayStatus = Play_Stop;
+                //    App_PlayVoice3();
+                //    Delay10ms(1);
+                //    eAMK_PlayStatus = Play_VolumeMax;
+                //    App_PlayVoice3();
+                //    Delay10ms(1);
+                //    eAMK_PlayStatus = Play_Di;
+                //    App_PlayVoice3();*/
+                //#else
+                //    BZ_Beep125();
+                //#endif				
 
 
             eBondTestTask = BondTest_Disp1;
@@ -63,9 +63,29 @@ void App_BondTestMode(void)
             Disp_Debug1();
             LED_Green_En();
             Delay10ms(30);
-            while( !Get_Adc_Avg() );
+                #if Have_Voice_Func
+					AM5BA_SPI_Init();
+					AM5BA_Power_Enable();
+                    PlayStatueParam(2 , 0 , 0);
+                    PlayStatueParam(1 , Play_VolumeMax,0);
+                    PlayStatueParam(1 , Play_Di,0);
+				#else
+					BZ_Beep125();
+				#endif
+
+            while( !Get_Adc_Avg() )
+            {
+				#if Have_Voice_Func
+					App_PlayVoice3();
+				#endif;
+			}
             g_AdcDoff = g_AdcSum;
-            while( Port_Test );
+            while( Port_Test )
+            {
+				#if Have_Voice_Func
+					App_PlayVoice3();
+				#endif;
+			}
             eBondTestTask = BondTest_Disp2;
             break;
 
@@ -76,9 +96,12 @@ void App_BondTestMode(void)
             #if Func_3color
                 LED_Yellow_En();
             #endif
+            g_MotorSystick =Vibration_time;
             F_Enter_Get_Ntc = 0;
-            while( !Get_Ntc_Count() );
-            while( Port_Test );
+            while( !Get_Ntc_Count() )
+            Motor_Run();
+            while( Port_Test )
+            Motor_Run();
             Ntc_Caculate();
             eBondTestTask = BondTest_Ntc;
             break;

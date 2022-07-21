@@ -46,7 +46,7 @@ void main(void)
 	#if Electricity_poweroff==0
 		eMain_Task = Task_Setmode;
 	#elif Electricity_poweroff==1
-	    eMain_Task = Task_Sleepmode;
+		eMain_Task = Task_Sleepmode;
 	#endif
 	eTestmode_num = Foreheadmode;	//默认额温模式
 
@@ -104,7 +104,15 @@ void main(void)
 
     uSetFlag.bits.PowerFirst = 1;
 	#if Electricity_poweroff==1
-        uSetFlag.bits.PowerFirst = 0;
+	{
+		uSetFlag.bits.PowerFirst = 0;
+		if( !Port_Debug && Port_Cal )
+		{
+			eSetTask = Set_Unit;		//设置态恢复状态
+			F_FirstEnter_SetMode = 0;
+			eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
+		}
+	}       
 	#endif
 
 

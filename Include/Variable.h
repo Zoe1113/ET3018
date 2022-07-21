@@ -29,7 +29,8 @@
 #define Ble_Name 3018	//型号名（不可超过4字节）
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 406
+#define Soft_Code 414
+
 
 //#if Soft_Code == 713   //四色背光/测距
 //    #define Focus_Distance 0			//1:汇聚灯	0:测距款
