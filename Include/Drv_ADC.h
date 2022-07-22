@@ -46,7 +46,7 @@ void Drv_PGA_Init( eAdcPGAGainSel PGA_Gain ) ;
 int8 Get_Adc_SingleRead( void ) ;		//µ¥´ÎRead the ADC Data
 uint8 Get_Adc_Avg(void);
 uint8 Get_Ntc_Count(void);
-void Drv_Adc_Offset_Set( eAdcOffsetSel eOffSel );
+//void Drv_Adc_Offset_Set( eAdcOffsetSel eOffSel );
 
 #endif
 /*************************************************************************/

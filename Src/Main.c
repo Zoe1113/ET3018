@@ -39,7 +39,7 @@ void main(void)
 
 	GPIO_Init();//IO口设置
 	Lcd_Init();	//Lcd设置
-	LVD_Init();	//低电压设置
+	//LVD_Init();	//低电压设置
 	CF_Check();	//单位状态确认
 
 	
@@ -51,7 +51,8 @@ void main(void)
 	eTestmode_num = Foreheadmode;	//默认额温模式
 
 	//低电压检测
-	LVD_Chk();
+	//LVD_Chk();
+	LBD_Chk();
 	if( uStaFlag.bits.LowBat )
 	{
 		Clr_Disp();
@@ -204,6 +205,27 @@ void main(void)
 			//开机全显外都可以使能闪烁
 			if( F_DispNtc_Time_Date_En )
 				Disp_Colon();
+
+			//低电压闪烁
+			if( eMain_Task==Task_InitMode )//避免全显时闪烁
+			{
+			}
+			else if( eMain_Task==Task_Setmode || eMain_Task==Task_Sleepmode)//设置和关机时不显示
+			{
+				lcd_bat_clr();
+			}
+			else
+			{
+				if(uStaFlag.bits.midBat != 1 && uStaFlag.bits.LowBat != 1)
+				{//正常电压
+					lcd_fullbat_en();
+					lcd_bat_en();
+				}
+				else if(uStaFlag.bits.LowBat != 1 && uStaFlag.bits.midBat == 1)
+				{
+					lcd_bat_xor();
+				}
+			}
 
 			#if Func_Ble
 				//蓝牙超时时间累加

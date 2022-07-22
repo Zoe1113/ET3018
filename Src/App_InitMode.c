@@ -18,7 +18,8 @@ void App_InitMode(void)
         //初始化设置
         case Init_Set:
             F_MemoryMode =0;
-            LVD_Init();		//低电压设置
+            //LVD_Init();		//低电压设置
+
             Drv_Adc_Init();	//AD设置
             Drv_Adc_Channel_Set(ACM_ACM);
             Delay1ms(5);
@@ -62,7 +63,8 @@ void App_InitMode(void)
         //全显蜂鸣，并读取参数（实测500ms）
         case Init_Disp:
             //低电压检测
-            LVD_Chk();
+            //LVD_Chk();
+            LBD_Chk();
             if( uStaFlag.bits.LowBat )
             {
                 Clr_Disp();

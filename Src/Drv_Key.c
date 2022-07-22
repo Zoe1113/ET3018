@@ -119,7 +119,7 @@ void App_KeyProcess(void)
                 }
                 uSetFlag.bits.Voiceflag = 1;
                 lcd_voice_en();				//显示喇叭
-                lcd_voiceban_clr();			//熄灭语音关闭标志
+                //lcd_voiceban_clr();			//熄灭语音关闭标志
             }
             else
             {
@@ -133,7 +133,7 @@ void App_KeyProcess(void)
                 }
                 uSetFlag.bits.Voiceflag = 0;
                 lcd_voice_en();				//显示喇叭
-                lcd_voiceban_en();
+                //lcd_voiceban_en();
             }
 
             /************ 模式键 ***********************/           

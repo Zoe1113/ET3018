@@ -33,26 +33,7 @@ void App_BondTestMode(void)
                 Drv_UartTX_Init();
             #endif
             Drv_Adc_Init();
-            Drv_Adc_Channel_Set(ACM_ACM);
-
-                //#if Have_Voice_Func
-                //    AM5BA_SPI_Init();
-                //    AM5BA_Power_Enable();
-                //    PlayStatueParam(1 , Play_Stop,0);
-                //    PlayStatueParam(1 , Play_VolumeMax,0);
-                //    PlayStatueParam(1 , Play_Di,0);
-                //    /*eAMK_PlayStatus = Play_Stop;
-                //    App_PlayVoice3();
-                //    Delay10ms(1);
-                //    eAMK_PlayStatus = Play_VolumeMax;
-                //    App_PlayVoice3();
-                //    Delay10ms(1);
-                //    eAMK_PlayStatus = Play_Di;
-                //    App_PlayVoice3();*/
-                //#else
-                //    BZ_Beep125();
-                //#endif				
-
+            Drv_Adc_Channel_Set(ACM_ACM);				
 
             eBondTestTask = BondTest_Disp1;
             break;
@@ -121,19 +102,6 @@ void App_BondTestMode(void)
                     Disp_ErN(2);
                 }
 
-                //将无法测试的IO口全部放这里测试（IO口配置要正确），显示内容与绑定文件统一
-                //if( !Port_CF && !Port_Change_CF && !Port_Mode )
-                //{
-                //    lcd_forehead_en();
-                //    lcd_obj_en();
-//				//	lcd_smileface_en();
-                //    lcd_voice_en();
-                //}
-//
-                //if( !Port_CF)
-                //{
-                //    lcd_forehead_en();
-                //}
                 if( !Port_Change_CF)
                 {                 
                     lcd_voice_en();

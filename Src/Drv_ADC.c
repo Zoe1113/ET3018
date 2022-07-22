@@ -86,11 +86,11 @@ void Drv_PGA_Init( eAdcPGAGainSel PGA_Gain )
 占用空间：	TBD
 备    注：	无
 **************************************************************************/
-void Drv_Adc_Offset_Set( eAdcOffsetSel eOffSel )
-{
-    ADCM2 |= eOffSel;		//设置输入电压偏移量
-    Delayus( 300 ) ;
-}
+//void Drv_Adc_Offset_Set( eAdcOffsetSel eOffSel )
+//{
+//    ADCM2 |= eOffSel;		//设置输入电压偏移量
+//    Delayus( 300 ) ;
+//}
 
 /**************************************************************************
 函数名称：	Get_Adc_SingleRead()

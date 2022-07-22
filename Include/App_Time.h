@@ -2,9 +2,9 @@
 #define _App_Time_H
 
 //倒计时参数
-#define CountDown_5s	250		//g_5ms_Count=5s/20ms=250;（20ms时基）
+//#define CountDown_5s	250		//g_5ms_Count=5s/20ms=250;（20ms时基）
 #define CountDown_3s	150		//g_5ms_Count=3s/20ms=150;（20ms时基）
-#define CountDown_500ms	5		//g_5ms_Count=100ms/20ms=5;（20ms时基）
+//#define CountDown_500ms	5		//g_5ms_Count=100ms/20ms=5;（20ms时基）
 #define CountDown_6min 	18000	//6min自动关机计时器（20ms时基）
 #define CountDown_1min 	3000	//1min自动关机计时器（20ms时基）
 #define CountDown_30sec 1500	//1min自动关机计时器（20ms时基）

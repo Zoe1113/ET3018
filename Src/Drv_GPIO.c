@@ -240,9 +240,9 @@ void GPIO_PowerDown( void )
     //0: LCD functon pin, 1: IO pin
     P5SEG = 0xFF;		//0b11111111
     //0: disable pullup, 1: enable pullup, pull resistor = 200k
-    P5UR = 0xF8;		//0b11111000
+    P5UR = 0xF9;		//0b11111001
     //0: low level, 1: high level
-    P5 = 0xF8;			//0b11111000
+    P5 = 0xF9;			//0b11111001
 	
 
 	//0: input mode, 1: output mode

@@ -4,7 +4,7 @@
 //各种按键功能去抖计数器（20ms基准时间）
 #define CNT_Invalid 	(0xFE)	//无效设定
 #define CNT_Dither 		(1)		//去抖计数器40ms(20ms去抖+20ms程序状态切换)
-#define CNT_ShortPress 	(2)  	//40ms
+//#define CNT_ShortPress 	(2)  	//40ms
 #define CNT_ShortLong	(50)	//长按1s
 #define CNT_LongPress 	(150) 	//长按3s
 #define CNT_CPInterval 	(12) 	//加速按间隔240ms
@@ -15,7 +15,7 @@
 #define Func_Short_Long (0x01)	 	//短按和长按
 #define Func_Long		(0x02)		//长按
 #define Func_Short_Continue (0x03) 	//短按和连续按
-#define Func_Super_Long	(0x04)		//超长按
+//#define Func_Super_Long	(0x04)		//超长按
 
 //连续按使能码
 #define En_Cp	0x01		//使能加速按标志位

@@ -12,7 +12,7 @@ extern const uint16 g_NtcTableUp1;		//40℃NTC表格值
 extern const uint16 g_NtcTableDown2;		//0℃NTC表格值
 extern const uint16 g_NtcTableUp2;		//50℃NTC表格值
 
-void S_SensorInitial_J11(void);
+//void S_SensorInitial_J11(void);
 void BlackBodyOffset(void);
 void NtcTable_Find(void);
 void Tp_Caculate(void);

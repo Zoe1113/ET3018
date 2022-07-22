@@ -33,7 +33,7 @@ int16 g_Cali41Data;		//41.0℃黑体校准值
 uint16 g_Distance;      //5cm的距离传感器矫正数值
 int16 g_AdcDoff;		//ADC通道DOFF的高字节
 int16 g_OpDoff;			//PGA Doff
-int16 g_OpOffsetDoff;	//PGA Offset Doff
+//int16 g_OpOffsetDoff;	//PGA Offset Doff
 uint16 g_AIN1Count;		//AIN1→ACM通道ADC COUNT
 uint16 g_AIN2Count;		//AIN2→ACM通道ADC COUNT
 uint16 g_NtcCount;		//NTC ADC COUNT

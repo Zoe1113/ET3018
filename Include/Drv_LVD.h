@@ -5,8 +5,9 @@
 #ifndef _Drv_LVD_H
 #define _Drv_LVD_H
 
-void LVD_Init( void ) ;				//Vdd low-voltage detect initialize
-void LVD_Chk( void ) ;				//low-voltage detect
+//void LVD_Init( void ) ;				//Vdd low-voltage detect initialize
+//void LVD_Chk( void ) ;				//low-voltage detect
+void LBD_Chk( void ) ;				//low-voltage detect
 
 #endif
 /*************************************************************************/

@@ -16,56 +16,21 @@
 #define STP11DF55 4		//放大倍数32倍
 
 //传感器放大倍数设定
-#if ( (Sensor == STP9CF55) || (Sensor == J11) || (Sensor == STP10DF55) )
+#if ( (Sensor == STP9CF55) || (Sensor == J11) || (Sensor == STP10DF55) ) //
     #define Adc_PGA_Gain	PGA_x64
 #endif
 
-#if ( (Sensor == ZXH) || (Sensor == STP11DF55) )
+#if ((Sensor == ZXH) || (Sensor == STP11DF55) ) // 
     #define Adc_PGA_Gain	PGA_x32
 #endif
+
 /***********************************************/
 #define Soft_Internal_Version 10 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
 #define Ble_Name 3018	//型号名（不可超过4字节）
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 414
-
-
-//#if Soft_Code == 713   //四色背光/测距
-//    #define Focus_Distance 0			//1:汇聚灯	0:测距款
-//    #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
-//    #define Nation     0				//0"国内  1"国外
-//    #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-//    #define Electricity_poweroff     1	//1"上电直接自动关机  0"上电进入设置
-//    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
-//    #define Func_Obj 0					//0:无物温功能，1:有物温功能
-//    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
-//    #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-//    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
-//    #define Have_Voice_Func 0   		//是否开启语音功能
-//    #define Voice_Lang 0				//1:英文，0:中文
-//    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
-//    #define Vibration 0				    //1:开启振动功能   0:关闭振动功能
-//#endif
-//
-//#if Soft_Code == 714   //四色背光/汇聚灯
-//    #define Focus_Distance 1			//1:汇聚灯	0:测距款
-//    #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
-//    #define Nation     0				//0"国内  1"国外
-//    #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-//    #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-//    #define Electricity_poweroff     1	//1"上电直接自动关机  0"上电进入设置
-//    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
-//    #define Func_Obj 0					//0:无物温功能，1:有物温功能
-//    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
-//    #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-//    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
-//    #define Have_Voice_Func 0   		//是否开启语音功能
-//    #define Voice_Lang 0				//1:英文，0:中文
-//    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
-//    #define Vibration 0				    //1:开启振动功能   0:关闭振动功能
-//#endif
+#define Soft_Code 406
 
 #if Soft_Code == 715   //四色背光/测距
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
@@ -77,7 +42,7 @@
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 0   		//是否开启语音功能
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -96,7 +61,7 @@
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 0   		//是否开启语音功能
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -114,7 +79,7 @@
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -132,7 +97,7 @@
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -150,7 +115,7 @@
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
@@ -168,7 +133,7 @@
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
@@ -186,7 +151,7 @@
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
@@ -204,7 +169,7 @@
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
@@ -222,7 +187,7 @@
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
-    #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 0   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -270,7 +235,7 @@ extern int16 g_Cali41Data;		//41.0℃黑体校准值
 extern uint16 g_Distance;      //5cm的距离传感器矫正数值
 extern int16 g_AdcDoff;			//ADC通道DOFF的高字节
 extern int16 g_OpDoff;			//PGA Doff
-extern int16 g_OpOffsetDoff;	//PGA Offset Doff
+//extern int16 g_OpOffsetDoff;	//PGA Offset Doff
 extern uint16 g_AIN1Count;		//AIN1→ACM通道ADC COUNT
 extern uint16 g_AIN2Count;		//AIN2→ACM通道ADC COUNT
 extern uint16 g_NtcCount;		//NTC ADC COUNT
@@ -325,7 +290,7 @@ typedef union
         unsigned TableNum:1;	//用于表示黑体表格序号标志位，0:表格1，1:表格2；
         unsigned Identify:1;	//用户表示EEPROM识别码，0:相等，1:不相等
         unsigned ProbeCover:1;	//用于表示耳套标志位，0:不带耳套，1:带耳套
-        unsigned CAP:1;			//
+        unsigned midBat:1;			//
         unsigned Er7:1;			//用于表示Er7错误标志位(表示校准时37和41校准值均为负数异常)
         unsigned Er8:1;			//用于表示Er8错误标志位(表示校准时ADC抖动厉害不稳)
     }bits;

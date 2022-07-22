@@ -23,6 +23,7 @@ sfr lcd16 = 0xf10 ;
 //常用lcd符号宏定义
 #define lcd_mem 0x08        //记忆符号
 #define lcd_bat 0x04        //低电压标志
+#define lcd_full_bat 0x08       //电池内部显示
 #define lcd_colon 0x08      //时间的冒号
 #define lcd_dash 0x02       //- (数字8中间的一横)
 #define lcd_am  0x08        //AM标志
@@ -32,7 +33,7 @@ sfr lcd16 = 0xf10 ;
 #define lcd_forehead 0x08   //额温标志
 #define lcd_obj 0x01        //物温标志
 #define lcd_voice 0x04      //语音标志
-#define lcd_voiceban 0x08   //禁止标志（语音）
+//#define lcd_voiceban 0x08   //禁止标志（语音）
 #define lcd_ble 0x02        //蓝牙标志
 #define lcd_c 0x02          //摄氏度标志
 #define lcd_f 0x01          //华氏度标志
@@ -41,6 +42,7 @@ sfr lcd16 = 0xf10 ;
 //显示指定lcd图标
 #define lcd_mem_en()        { lcd9 |= lcd_mem; }	            //记忆符号点亮
 #define lcd_bat_en()        { lcd1|= lcd_bat; }                 //低电压符号点亮
+#define lcd_fullbat_en()        { lcd0|= lcd_full_bat; }                 //电池内部符号点亮
 #define lcd_colon_en()      { lcd11 |= lcd_colon; }             //点亮时间值的冒号
 #define lcd_am_en()         { lcd15 |= lcd_am; }                //AM
 #define lcd_pm_en()         { lcd1 |= lcd_pm; }                 //PM
@@ -49,7 +51,7 @@ sfr lcd16 = 0xf10 ;
 #define lcd_forehead_en()   { lcd2 |= lcd_forehead; }           //点亮额温标志
 #define lcd_obj_en()        { lcd0|= lcd_obj; }                 //点亮物温标志
 #define lcd_voice_en()      { lcd0|= lcd_voice; }               //语音标志显示     
-#define lcd_voiceban_en()   { lcd0|= lcd_voiceban; }            //点亮语音禁止符号  
+//#define lcd_voiceban_en()   { lcd0|= lcd_voiceban; }            //点亮语音禁止符号  
 #define lcd_ble_en()        { lcd0 |= lcd_ble; }                //显示蓝牙符号
 #define lcd_unit_c_en()     { lcd1 |= lcd_c; }                  //显示摄氏度
 #define lcd_unit_f_en()     { lcd1 |= lcd_f; }                  //显示华氏度
@@ -57,6 +59,7 @@ sfr lcd16 = 0xf10 ;
 //清除指定lcd图标
 #define lcd_mem_clr() 	    { lcd9 &= ~lcd_mem; }	            //记忆符号熄灭
 #define lcd_bat_clr()       { lcd1 &= ~lcd_bat; }               //低电压符号关闭
+#define lcd_fullbat_clr()        { lcd0 &= ~lcd_full_bat; }                 //电池内部符号关闭
 #define lcd_colon_clr()     { lcd11 &= ~lcd_colon; }            //清除时间的冒号
 #define lcd_am_clr()        { lcd15 &= ~lcd_am; }               //AM标志清除
 #define lcd_pm_clr()        { lcd1 &= ~lcd_pm; }                //PM标志清除
@@ -65,7 +68,7 @@ sfr lcd16 = 0xf10 ;
 #define lcd_forehead_clr()  { lcd2 &= ~lcd_forehead; }          //额温标志
 #define lcd_obj_clr()       { lcd0 &= ~lcd_obj; }               //物温标志
 #define lcd_voice_clr()     { lcd0 &= ~lcd_voice; }             //语音标志
-#define lcd_voiceban_clr()  { lcd0 &= ~lcd_voiceban; }          //熄灭语音关闭符号     
+//#define lcd_voiceban_clr()  { lcd0 &= ~lcd_voiceban; }          //熄灭语音关闭符号     
 #define lcd_ble_clr()       { lcd0 &= ~lcd_ble; }               //关闭蓝牙
 #define lcd_unit_c_clr()    { lcd1 &= ~lcd_c;}                  //清除摄氏度标志
 #define lcd_unit_f_clr()    { lcd1 &= ~lcd_f; }                 //清除华氏度标志
@@ -75,6 +78,7 @@ sfr lcd16 = 0xf10 ;
 //消隐指定lcd图标
 #define lcd_colon_xor()     { lcd11 ^= lcd_colon; }
 #define lcd_ble_xor()       { lcd0 ^= lcd_ble; }
+#define lcd_bat_xor()        { lcd1 ^= lcd_bat; } 
 
 extern uint16 	DispTable[];
 extern int16 High_Precision,High_Precision_Flag;

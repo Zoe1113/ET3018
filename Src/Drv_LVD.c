@@ -17,20 +17,20 @@
 占用空间：	TBD
 备    注：	无
 **************************************************************************/
-void LVD_Init(void)
-{
-	#if Func_Lvd
-		//external lvd
-		LBTM = 0x20 ;		//external lvd
-		Delayus(50) ;
-		FLBTEN = 1 ;		//enable low-voltage detect
-	#else
-		//internal lvd
-		LBTM = 0x10 ;		//低电压<2.6V，内部电压检测
-		Delayus(50) ;
-		FLBTEN = 1 ;		//enable low-voltage detect
-	#endif
-}
+//void LVD_Init(void)
+//{
+//	#if Func_Lvd
+//		//external lvd
+//		LBTM = 0x20 ;		//external lvd
+//		Delayus(50) ;
+//		FLBTEN = 1 ;		//enable low-voltage detect
+//	#else
+//		//internal lvd
+//		LBTM = 0x10 ;		//低电压<2.6V，内部电压检测
+//		Delayus(50) ;
+//		FLBTEN = 1 ;		//enable low-voltage detect
+//	#endif
+//}
 
 /**************************************************************************
 函数名称：	void LVD_Chk(void)
@@ -41,9 +41,63 @@ void LVD_Init(void)
 占用空间：	TBD
 备    注：	100ms（Fcup=2M）
 **************************************************************************/
-void LVD_Chk(void)
+//void LVD_Chk(void)
+//{
+//	uint8 i ;		//count with low-voltage
+//
+//	for( i=0; i<10; i++ )	//若低电压连续有十次，则置低电压标志F_Lo为1，清低电压计数
+//	{
+//		Delay10ms(1) ;		//延迟10ms稳定
+//		if( FLBTO )			//FLBTO 1:低电压 0：正常电压
+//		{
+//			uStaFlag.bits.LowBat = 1 ;
+//		}
+//		else
+//		{
+//			uStaFlag.bits.LowBat = 0 ;
+//			break;
+//		}
+//	}
+//}
+/*************************************************************************/
+
+
+/**************************************************************************
+函数名称：	void LBD_Chk(void)
+函数功能：	low voltage检测
+输入参数：	无
+输出参数：	uStaFlag.bits.LowBat\uStaFlag.bits.midBat
+返回值  ：	无
+占用空间：	TBD
+备    注：	100ms（Fcup=2M）
+**************************************************************************/
+void LBD_Chk(void)
 {
 	uint8 i ;		//count with low-voltage
+
+	LBTM = 0x10 ;		//低电压<2.6V，内部电压检测
+	Delayus(50) ;
+	FLBTEN = 1 ;		//enable low-voltage detect
+
+	for( i=0; i<10; i++ )	//若低电压连续有十次，则置低电压标志F_Lo为1，清低电压计数
+	{
+		Delay10ms(1) ;		//延迟10ms稳定
+		if( FLBTO )			//FLBTO 1:低电压 0：正常电压
+		{
+			//uStaFlag.bits.LowBat = 0 ;
+			uStaFlag.bits.midBat = 1 ;
+		}
+		else
+		{
+			uStaFlag.bits.LowBat = 0 ;
+			uStaFlag.bits.midBat = 0 ;
+			return;
+		}
+	}
+
+	LBTM = 0x0C ;		//低电压<2.5V，内部电压检测
+	Delayus(50) ;
+	FLBTEN = 1 ;		//enable low-voltage detect
 
 	for( i=0; i<10; i++ )	//若低电压连续有十次，则置低电压标志F_Lo为1，清低电压计数
 	{
@@ -55,8 +109,13 @@ void LVD_Chk(void)
 		else
 		{
 			uStaFlag.bits.LowBat = 0 ;
-			break;
+			return;
 		}
 	}
+
+	if( uStaFlag.bits.LowBat == 1  )	
+	{
+		uStaFlag.bits.midBat = 0 ;
+	}
+	return;
 }
-/*************************************************************************/

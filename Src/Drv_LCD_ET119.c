@@ -69,7 +69,7 @@ void Lcd_Init( void )
 **************************************************************************/
 void Disp_Time( bit F_time, bit F_Format, uint8 left, uint8 right)
 {
-    uint16 R_LCD1,R_LCD2,R_LCD3,R_LCD4;
+    uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4;
 
     //如果是时间且12小时制则进行转换
     if( F_Format )
@@ -141,7 +141,7 @@ void Disp_Time( bit F_time, bit F_Format, uint8 left, uint8 right)
 **************************************************************************/
 void Disp_Year(uint16 L_buf)
 {
-    uint16 R_LCD1,R_LCD2;
+    uint8 R_LCD1,R_LCD2;
 
     L_buf -= 2000;
 
@@ -226,7 +226,7 @@ void Disp_JLI(void)
 **************************************************************************/
 void Disp_Temp(bit Point, bit High, bit Unit, int16 Temp)
 {
-    uint16 R_LCD1,R_LCD2,R_LCD3,R_LCD4,R_LCD5;
+    uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4,R_LCD5;
     bit F_NegFlag = 0;
 
     //如果为负数转出正数，同时-20.00禁止显示高精度
@@ -325,7 +325,7 @@ void Disp_High_Precision(bit Unit, int16 Temp)
 {
     if(High_Precision_Flag)
     {
-        uint16 R_LCD1,R_LCD2,R_LCD3,R_LCD4,R_LCD5;
+        uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4,R_LCD5;
         static bit FrameFlag = 0;
 
         //如果是华氏且大于199.99则禁止高精度显示
@@ -414,7 +414,7 @@ void Disp_High_Precision(bit Unit, int16 Temp)
 **************************************************************************/
 void Disp_Code(uint16 num)
 {
-    uint16 R_LCD1,R_LCD2,R_LCD3;
+    uint8 R_LCD1,R_LCD2,R_LCD3;
 
     //取百位
     R_LCD1 = num / 100;
@@ -445,7 +445,7 @@ void Disp_Code(uint16 num)
 **************************************************************************/
 void Disp_Version(uint16 num)
 {
-    uint16 R_LCD1,R_LCD2;
+    uint8 R_LCD1,R_LCD2;
 
     //取十位
     R_LCD1 = num / 10;

@@ -236,6 +236,13 @@ static void Disp_MemNo(void)
         if( !Port_Ble_Link && (eTestmode_num == Foreheadmode || eTestmode_num == Objectmode))
             lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
         #endif
+
+        if(uStaFlag.bits.midBat!=1 && uStaFlag.bits.LowBat!=1)
+        {//正常电压
+            lcd_fullbat_en();
+            lcd_bat_en();
+        }
+
         j = i/10;
         if( j )
         {
