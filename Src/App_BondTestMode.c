@@ -168,17 +168,18 @@ void App_BondTestMode(void)
         case BondTest_Version:
             Clr_Disp();
             Disp_Code(Soft_Code);
+            #if Screen_Time
+            Disp_Version(Soft_Internal_Version);
+            #endif
+            Delay10ms(50);
+            while( Port_Test );
+
+            #if !Screen_Time
             Disp_Version(Soft_Internal_Version);
             Delay10ms(50);
-            while( Port_Test )
-            {
-                #if !Screen_Time
-                Disp_Code(Soft_Code);
-                Delay10ms(30);
-                Disp_Version(Soft_Internal_Version);
-                Delay10ms(30);
-                #endif
-            }            
+            while( Port_Test );
+            #endif
+          
             eBondTestTask = BondTest_Sensor;
             break;
 
