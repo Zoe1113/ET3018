@@ -74,7 +74,7 @@ void App_InitMode(void)
                 if(  uSetFlag.bits.Voiceflag ==1 )
                 {
                     #if Have_Voice_Func
-                    PlayStatueParam(2 , 0 , 0);
+                        PlayStatueParam(2 , 0 , 0);
                         PlayStatueParam(1 , Play_Lowbat,0);
                         //eAMK_PlayStatus = Play_Lowbat;
                     #endif					
@@ -205,10 +205,12 @@ void App_InitMode(void)
 #if Distence_En==1								//´ø¾àÀë¹¦ÄÜ
             LTR553_DisInit();	
 #endif
-            if(uSetFlag.bits.Voiceflag == 0)
-                g_MotorSystick =Vibration_time;
-            else
-                g_MotorSystick =0;
+            #if Vibration
+                if(uSetFlag.bits.Voiceflag == 0)                
+			        g_MotorSystick =Vibration_time;                
+                else
+                    g_MotorSystick =0;
+            #endif
             
             break;
 

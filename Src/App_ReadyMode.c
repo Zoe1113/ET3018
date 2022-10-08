@@ -115,15 +115,15 @@ void App_ReadyMode(void)
                                 PlayStatueParam(1 , Play_Errmsg,0);
                                 //eAMK_PlayStatus = Play_Errmsg;
                             #else
-                                g_beep_time = 14;
-                                g_beep_loop = 4;
-                                eBeep_Status = Enable_beep;
+                                BZ_Beep125();
+                                BZ_Beep125();
+                                BZ_Beep125();
+                                BZ_Beep125();
                             #endif
 
                         }
                     Disp_ErrMsg();		//œ‘ æ¥ÌŒÛ¥˙¬Î
                     }
-
                 }
                 else
                 {

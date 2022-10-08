@@ -48,24 +48,24 @@ void App_BondTestMode(void)
 					AM5BA_SPI_Init();
 					AM5BA_Power_Enable();
                     PlayStatueParam(2 , 0 , 0);
+                    App_PlayVoice3();
                     PlayStatueParam(1 , Play_VolumeMax,0);
+                    App_PlayVoice3();
                     PlayStatueParam(1 , Play_Di,0);
+                    App_PlayVoice3();
 				#else
 					BZ_Beep125();
 				#endif
 
             while( !Get_Adc_Avg() )
             {
-				#if Have_Voice_Func
-					App_PlayVoice3();
-				#endif;
 			}
             g_AdcDoff = g_AdcSum;
             while( Port_Test )
             {
 				#if Have_Voice_Func
 					App_PlayVoice3();
-				#endif;
+				#endif
 			}
             eBondTestTask = BondTest_Disp2;
             break;
@@ -202,6 +202,8 @@ void App_BondTestMode(void)
                 }
             }
             eBondTestTask = BondTest_End;
+            Disp_OFF();
+            Delay10ms(100);
             break;
 
         //关机，并还原任务状态

@@ -372,10 +372,12 @@ void App_TestingMode(void)
             }
             else
             {
-                if(uSetFlag.bits.Voiceflag == 0)
-                    g_MotorSystick =Vibration_time;
-                else
-                    g_MotorSystick =0;
+                #if Vibration
+                    if(uSetFlag.bits.Voiceflag == 0)                    
+			            g_MotorSystick = Vibration_time;                    
+                    else
+                        g_MotorSystick =0;
+                #endif
 
                 if( eTestmode_num == Insptectmode )
                 {
@@ -415,15 +417,19 @@ void App_TestingMode(void)
                         //eAMK_PlayStatus = Play_Temp;
                     }
                 #else
-                    if( uErrFlag.bits.Hi || uStaFlag.bits.Fever ||uErrFlag.bits.Lo)
+                    if( uErrFlag.bits.Hi || uStaFlag.bits.Fever)
                     {
+                        BZ_Beep400();
+                        BZ_Beep125();
+                        BZ_Beep125();
                         BZ_Beep125();	
                     }
                     else if( uErrFlag.g_ErrFlag )
                     {
-                        g_beep_time = 14;
-                        g_beep_loop = 4;
-                        eBeep_Status = Enable_beep;
+                        BZ_Beep125();
+                        BZ_Beep125();
+                        BZ_Beep125();
+                        BZ_Beep125();
                     }
                     else
                     {

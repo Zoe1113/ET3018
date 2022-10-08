@@ -116,6 +116,7 @@ void App_KeyProcess(void)
                     #else
                         BZ_Beep125();
                     #endif
+                    Auto_TurnOff_Time_Sel();
                 }
                 uSetFlag.bits.Voiceflag = 1;
                 lcd_voice_en();				//显示喇叭
@@ -130,6 +131,7 @@ void App_KeyProcess(void)
                         PlayStatueParam(1 , Play_Stop,0);
                         App_PlayVoice3();
                     #endif
+                    Auto_TurnOff_Time_Sel();
                 }
                 uSetFlag.bits.Voiceflag = 0;
                 lcd_voice_en();				//显示喇叭
@@ -180,6 +182,12 @@ void App_KeyProcess(void)
                             BZ_Beep400();
                             BZ_Beep400();
                             BZ_Beep400();
+                        #endif
+                    }
+                    else
+                    {
+                        #if Vibration
+			                g_MotorSystick =Vibration_time;
                         #endif
                     }
                     while( !Port_Mode );	//等待释放进入

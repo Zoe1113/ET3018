@@ -149,7 +149,7 @@ void GPIO_Init(void)
 	//0: LCD functon pin, 1: IO pin
 	P2SEG = 0x07;		//0b0000 0111,P23-P27¾ùÎªLCD¿Ú
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
-	P2UR = 0x00;		//0b0000 0010
+	P2UR = 0x00;		//0b0000 0000
 	//0: low level, 1: high level
 	P2 = 0x03;			//0b0000 0011
 
