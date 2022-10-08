@@ -6,12 +6,14 @@
 #define ASCII_Dash 45
 #define ASCII_Point 46
 #define ASCII_B 66
+#define ASCII_C 67
 #define ASCII_D 68
 #define ASCII_E 69
 #define ASCII_G 71
 #define ASCII_M 77
 #define ASCII_T 84
 #define ASCII_b 98
+#define ASCII_c 99
 #define ASCII_0 48
 #define ASCII_1 49
 #define ASCII_2 50

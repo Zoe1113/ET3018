@@ -415,8 +415,14 @@ void App_Upload_DeviceInfo(void)
     L_Checksum += Ble_Name>>8;
     g_Ble_TxData[L_lenth++] = Ble_Name;
     L_Checksum += Ble_Name;
+
     g_Ble_TxData[L_lenth++] = ASCII_b;
     L_Checksum += ASCII_b;
+    #if Focus_Distance
+    g_Ble_TxData[L_lenth++] = ASCII_c;
+    L_Checksum += ASCII_c;
+    #endif
+    
     //·¢ËÍ³ÌÐò±àÂë
     g_Ble_TxData[L_lenth++] = Soft_Code >> 8;
     L_Checksum += Soft_Code >> 8;

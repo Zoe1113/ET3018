@@ -202,6 +202,10 @@ void App_KeyProcess(void)
                     Disp_Code(Soft_Code);	//显示程序编码
                     Disp_Version(Soft_External_Version);	//显示对外程序版本
                     Delay10ms(100);
+                    #if !Screen_Time //国内屏增加版本显示
+                    Disp_Version(Soft_External_Version);	//显示对外程序版本
+                    Delay10ms(100);
+                    #endif
                     HalKey_KeyClr();
                     #if Func_Ble
                     eBle_Sta = Ble_Disable;	

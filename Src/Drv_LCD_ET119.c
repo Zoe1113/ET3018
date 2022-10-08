@@ -452,15 +452,24 @@ void Disp_Version(uint16 num)
     //È¡¸öÎ»
     R_LCD2 = num % 10;
 
-    lcd9 = 0x05;
-    lcd10 = 0x0E;
-    lcd11 = DispTable[ R_LCD1 ] >> 8;
-    lcd12 = DispTable[ R_LCD1 ];
-    lcd13 = DispTable[ R_LCD2 ] >> 8;
-    lcd14 = DispTable[ R_LCD2 ];
-    lcd15 = 0X00;
-//	lcd6 = 0x08;
-    lcd16 = 0x00;
+    #if Screen_Time
+        lcd9 = 0x05;
+        lcd10 = 0x0E;
+        lcd11 = DispTable[ R_LCD1 ] >> 8;
+        lcd12 = DispTable[ R_LCD1 ];
+        lcd13 = DispTable[ R_LCD2 ] >> 8;
+        lcd14 = DispTable[ R_LCD2 ];
+        lcd15 = 0X00;
+        lcd16 = 0x00;
+    #else
+        lcd3 = 0x05;
+        lcd4 = 0x0E;
+        lcd5 = DispTable[ R_LCD1 ] >> 8;
+        lcd6 = DispTable[ R_LCD1 ];
+        lcd7 = DispTable[ R_LCD2 ] >> 8;
+        lcd8 = DispTable[ R_LCD2 ];
+        lcd5 |= 0x08;
+    #endif
 }
 
 

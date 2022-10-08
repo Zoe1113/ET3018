@@ -379,13 +379,21 @@ void App_TestingMode(void)
                         g_MotorSystick =0;
                 #endif
 
-                if( eTestmode_num == Insptectmode )
-                {
-                    High_Precision = g_TpStep_Disp;
-                    High_Precision_Flag = 1;    //显示温度
-                }	
-                else
-                    Disp_Temp(1,0,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度
+                #if Screen_Time
+                    if( eTestmode_num == Insptectmode )                   
+                        Disp_Temp(1,1,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度                       
+                    else
+                        Disp_Temp(1,0,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度
+                #else
+                    if( eTestmode_num == Insptectmode )
+                    {                    
+                        High_Precision = g_TpStep_Disp;
+                        High_Precision_Flag = 1;    //显示温度	//显示温度                       
+                    }	
+                    else
+                        Disp_Temp(1,0,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度                   
+                #endif
+
                 Mem_Store(g_TpStep);	//存放的是0.01精度的
 
                 //只有有测量结果时才会上传记忆

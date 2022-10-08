@@ -199,8 +199,10 @@ void main(void)
 			//系统时间更新
 			Update_SysTime();
 
-			if(High_Precision_Flag)
-			Disp_High_Precision(uSetFlag.bits.Unit,High_Precision);
+			#if !Screen_Time
+				if(High_Precision_Flag)
+				Disp_High_Precision(uSetFlag.bits.Unit,High_Precision);
+			#endif
 
 			//开机全显外都可以使能闪烁
 			if( F_DispNtc_Time_Date_En )

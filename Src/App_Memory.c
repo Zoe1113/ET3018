@@ -332,16 +332,30 @@ static int16 Disp_Mem(void)
             F_DispNtc_Time_Date_En = Enable;
         }
         L_Temp = CToF(L_Temp);
-        if( eTestmode_num == Insptectmode )
-        {
-            High_Precision = L_Temp;
-			High_Precision_Flag = 1;	//显示温度
-        }		
-        else
-        {
-            L_Temp = Temp_Resolution_Adjust(L_Temp);
-            Disp_Temp(1,0,uSetFlag.bits.Unit,L_Temp);	//显示温度
-        }
+
+        #if Screen_Time
+            if( eTestmode_num == Insptectmode )
+            {               
+                Disp_Temp(1,1,uSetFlag.bits.Unit,L_Temp);	//显示温度               
+            }		
+            else
+            {
+                L_Temp = Temp_Resolution_Adjust(L_Temp);
+                Disp_Temp(1,0,uSetFlag.bits.Unit,L_Temp);	//显示温度
+            }
+        #else
+            if( eTestmode_num == Insptectmode )
+            {               
+                High_Precision = L_Temp;
+                High_Precision_Flag = 1;    //显示温度	//显示温度               
+            }		
+            else
+            {
+                L_Temp = Temp_Resolution_Adjust(L_Temp);
+                Disp_Temp(1,0,uSetFlag.bits.Unit,L_Temp);	//显示温度
+            }                   
+        #endif
+
         lcd_mem_en();	//M点亮
         Disp_Unit();
 //		Disp_ModeSign();	//显示模式符号
