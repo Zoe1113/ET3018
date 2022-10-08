@@ -8,7 +8,7 @@ HideCount=0
 Radix=16
 ShowCharacter=0
 [Watch_Window_1]
-Count=13
+Count=14
 Item0=eBle_Sta
 Radix=10
 ShowCharacter=0
@@ -24,7 +24,7 @@ Item9=Port_Mode
 Item10=g_Cali25TP
 Item11=g_CheckSum
 Item12=g_Cali37Data
-Item13=eSleepTask_Sta
+Item13=g_voicenum
 Item14=eBle_Sta
 Item15=F_Uart_Receive
 Item16=F_Ble_En

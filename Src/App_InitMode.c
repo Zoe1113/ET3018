@@ -17,6 +17,7 @@ void App_InitMode(void)
     {
         //初始化设置
         case Init_Set:
+            g_voicenum = 0 ;
             F_MemoryMode =0;
             //LVD_Init();		//低电压设置
 
@@ -189,6 +190,16 @@ void App_InitMode(void)
                     uSetFlag.bits.Unit = Unit_C;	//进入检验态默认C
                     eTestmode_num = Insptectmode;	//非任务切换，仅改变测量模式而已		
                 }
+                #if !Focus_Distance
+                    else if( g_voicenum >= 2)
+                    {
+                        g_voicenum = 0 ;
+                        Clr_Disp();
+			            Disp_JLI();
+			            Cail_Dis_Set();
+			            eMain_Task = Task_Calimode;	
+                    }
+                #endif
             }
             else
                 eInitTask_Sta = Init_End;

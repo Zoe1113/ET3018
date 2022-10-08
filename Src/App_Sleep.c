@@ -71,32 +71,32 @@ void App_Sleep(void)
 
         //等待按键释放
         case Sleep_waitkey:     	//如果关机时长按测量键，进入黑体
-#if !Focus_Distance
-            if ( uKeyPress.bits.TKeyPress )
-            {
-                L_TestPressTime++;
-                if( L_TestPressTime>700 )
-                {
-                    uKeyPress.bits.TKeyPress = 0;
-                    L_TestPressTime = 0;
-                    Clr_Disp();
-					Disp_JLI();
-					Cail_Dis_Set();
-					eMain_Task = Task_Calimode;	
-                    eSleepTask_Sta = Sleep_false;
-                    while(!Port_Test);
-                }
-            }
-            else
-            {
-                L_TestPressTime =0;
-                eSleepTask_Sta = Sleep_true;
-                //Port_Ble_En = 1;  //蓝牙断电，失能
-                Port_Power = 1;  //蓝牙断电，失能
-            }
-#else
+//#if !Focus_Distance
+//            if ( uKeyPress.bits.TKeyPress )
+//            {
+//                L_TestPressTime++;
+//                if( L_TestPressTime>700 )
+//                {
+//                    uKeyPress.bits.TKeyPress = 0;
+//                    L_TestPressTime = 0;
+//                    Clr_Disp();
+//					Disp_JLI();
+//					Cail_Dis_Set();
+//					eMain_Task = Task_Calimode;	
+//                    eSleepTask_Sta = Sleep_false;
+//                    while(!Port_Test);
+//                }
+//            }
+//            else
+//            {
+//                L_TestPressTime =0;
+//                eSleepTask_Sta = Sleep_true;
+//                //Port_Ble_En = 1;  //蓝牙断电，失能
+//                Port_Power = 1;  //蓝牙断电，失能
+//            }
+//#else
             eSleepTask_Sta = Sleep_true;
-#endif
+//#endif
             break;
 
 
@@ -206,35 +206,26 @@ void App_Sleep(void)
                 {
                     if( uKeyHold.bits.MKeyHold )
                     {
-                        //#if Have_Voice_Func
-                        //    AM5BA_SPI_Init();
-                        //    AM5BA_Power_Enable();
-                        //    PlayStatueParam(2 , 0 , 0);
-                        //    PlayStatueParam(1 , Play_VolumeMax,0);
-                        //    //eAMK_PlayStatus = Play_VolumeMax;
-                        ////#else
-
-                        //#endif
                         eSleepTask_Sta = Sleep_false;	//还原当前任务状态
                         eMain_Task = Task_Setmode;
-#if !Nation
-                        if( uSetFlag.bits.Unit_Change == Unit_Change_En)
-                        {
-                            Disp_Unit();
-                        }
-    #if Have_VoiceLang_Change
-                        else
-                        {
-                            if( g_LLCode == lang_En)
-                                Disp_En();
-                            else
-                                Disp_Ch();
-                        }
-    #else
-                        else
-                            eMain_Task = Task_Sleepmode;
-    #endif
-#endif
+                        #if !Nation
+                            if( uSetFlag.bits.Unit_Change == Unit_Change_En)
+                            {
+                                Disp_Unit();
+                            }
+                            #if Have_VoiceLang_Change
+                                else
+                                {
+                                    if( g_LLCode == lang_En)
+                                        Disp_En();
+                                    else
+                                        Disp_Ch();
+                                }
+                            #else
+                                else
+                                    eMain_Task = Task_Sleepmode;
+                            #endif
+                        #endif
                         //进入设置态和快进为同一按键适用（当然非同一个按键也适用这样的写法）
                         HalKey_KeyClr();	//清除所有按键信息
                         if( uSetFlag.bits.Unit_Change == Unit_Change_En)

@@ -106,6 +106,8 @@ extern uKey4 uKeyContinue;
 
 extern strKey  sTestKey,  sModeKey;   //sOnKey,sSetKey,
 
+extern uint8 g_voicenum;
+
 void App_KeyProcess(void);
 
 uint8 HalKey_ReadKeyVal(void);

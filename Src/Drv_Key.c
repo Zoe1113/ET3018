@@ -35,7 +35,7 @@ uKey4 uKeyContinue;
 
 strKey  sTestKey, sModeKey;  //sOnKey,sSetKey,
 
-
+uint8 g_voicenum;	
 /**************************************************************************
 函数名称：	void App_KeyProcess(void)
 函数功能：	按键功能组合处理子程序（应用层）
@@ -81,14 +81,20 @@ void App_KeyProcess(void)
             #else
                 if( F_ReadyOk && sTKey_Time_Count==0 && g_MotorSystick == 0 )				//如果已经准备好了
                 {
+
+                    #if Distence_En==1								//带距离功能
+                    LTR553_Init();			//初始化测距传感器
+                    #endif
+                    lcd_mem_clr();
+                    F_MemoryMode = 0;		//退出记忆模式标志位
+                    eReadyTask_Sta=Ready_NearObject;	//准备进入测量模式							
+                    if( uSetFlag.bits.Voiceflag==1 )
                     {
-                        #if Distence_En==1								//带距离功能
-                        LTR553_Init();			//初始化测距传感器
+                        #if Have_Voice_Func
+                        PlayStatueParam(2 , 0 , 0);
+                        AM5BA_Send_Cmd(LL_Stop, SS_Stop, Nodata); //发送命令强制打断，防止出现语音播报时测量
                         #endif
-                        lcd_mem_clr();
-                        F_MemoryMode = 0;		//退出记忆模式标志位
-                        eReadyTask_Sta=Ready_NearObject;	//准备进入测量模式							
-                    }
+                    }	
                 }
                 else if( sTKey_Time_Count==250 )
                 {
@@ -277,6 +283,25 @@ void App_KeyProcess(void)
             }
         }
     }
+
+//增加距离校准新进入方式
+    if(( eMain_Task == Task_InitMode )&&( eInitTask_Sta != Init_Set))
+        if(Port_Set)
+        {
+            if(!uSetFlag.bits.Voiceflag)
+            {
+                g_voicenum++;
+            }
+            uSetFlag.bits.Voiceflag = 1;
+        }
+        else
+        {
+            if(uSetFlag.bits.Voiceflag)
+            {
+                 g_voicenum++;
+            }
+            uSetFlag.bits.Voiceflag = 0;
+        }
 }
 
 /**************************************************************************
