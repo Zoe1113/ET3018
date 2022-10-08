@@ -345,9 +345,19 @@ static int16 Disp_Mem(void)
             }
         #else
             if( eTestmode_num == Insptectmode )
-            {               
-                High_Precision = L_Temp;
-                High_Precision_Flag = 1;    //显示温度	//显示温度               
+            {
+                if(High_Type)
+				{   
+                    FrameFlag = 1;            
+                    High_Precision = L_Temp;
+                    High_Precision_Flag = 1;    //显示温度	//显示温度               
+                }
+                else
+                {
+                    High_Type = 0;
+                    High_Precision_Flag =0;
+                    Disp_High_Precision(uSetFlag.bits.Unit,L_Temp);	//显示温度
+                }                   
             }		
             else
             {

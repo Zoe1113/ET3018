@@ -387,8 +387,18 @@ void App_TestingMode(void)
                 #else
                     if( eTestmode_num == Insptectmode )
                     {                    
-                        High_Precision = g_TpStep_Disp;
-                        High_Precision_Flag = 1;    //显示温度	//显示温度                       
+					    if(High_Type)
+					    {
+					    	High_Precision = g_TpStep_Disp;
+					    	FrameFlag = 1;
+					    	High_Precision_Flag =1;
+					    }
+					    else
+                        {
+                            High_Type = 0;
+                            High_Precision_Flag =0;
+                            Disp_High_Precision(uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度
+                        }					    	
                     }	
                     else
                         Disp_Temp(1,0,uSetFlag.bits.Unit,g_TpStep_Disp);	//显示温度                   

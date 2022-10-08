@@ -9,7 +9,10 @@
 #include "Include.h"
 
 uint8 L_Mode=0; 			//额温动画的计数变量
-int16 High_Precision,High_Precision_Flag = 0;
+int16 High_Precision;
+bit High_Precision_Flag = 0;	//高精度显示标志状态
+bit High_Type = 0;				//高精度显示方式 1：切屏 0：低位显示
+bit FrameFlag = 1;				//切屏标记 1：整数 0：小数
 
 //只在本文件内使用的宏定义
 #define	SA	1			//00000000 00000001 B
@@ -322,83 +325,96 @@ void Disp_Temp(bit Point, bit High, bit Unit, int16 Temp)
 备    注:	LCD屏幕限制最大只能显示199.9，使用双帧切换进行高精度显示 ----王壮21/8/16
 **************************************************************************/
 void Disp_High_Precision(bit Unit, int16 Temp)
-{
+{   
+    uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4,R_LCD5;
+    static bit FrameFlag = 0;
+    //如果是华氏且大于199.99则禁止高精度显示
+
+    if( Unit && (Temp > 0x4E1F) )
+    {
+        Temp = Temp / 10;
+    }
+    //强制转换成无符号数
+    Temp = (uint16)Temp;
+    HexToBcd(Temp);
+    //取百位
+    R_LCD1 = Hex2Bcd[2] & 0x0F;
+    //取十位
+    R_LCD2 = Hex2Bcd[1] >> 4;
+    //取个位
+    R_LCD3 = Hex2Bcd[1] & 0x0F;
+    //取0.1位
+    R_LCD4 = Hex2Bcd[0] >> 4;
+    //取0.01位
+    R_LCD5 = Hex2Bcd[0] & 0x0F;
+
     if(High_Precision_Flag)
     {
-        uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4,R_LCD5;
-        static bit FrameFlag = 0;
-
-        //如果是华氏且大于199.99则禁止高精度显示
-        if( Unit && (Temp > 0x4E1F) )
+        if(High_Type)//切屏显示
         {
-            Temp = Temp / 10;
-        }
-
-        //强制转换成无符号数
-        Temp = (uint16)Temp;
-
-        HexToBcd(Temp);
-
-        //取百位
-        R_LCD1 = Hex2Bcd[2] & 0x0F;
-        //取十位
-        R_LCD2 = Hex2Bcd[1] >> 4;
-        //取个位
-        R_LCD3 = Hex2Bcd[1] & 0x0F;
-        //取0.1位
-        R_LCD4 = Hex2Bcd[0] >> 4;
-        //取0.01位
-        R_LCD5 = Hex2Bcd[0] & 0x0F;
-
-        FrameFlag = ~FrameFlag;
-        if(FrameFlag)
-        {
-            //最高位置1
-            if( R_LCD1 )
+            FrameFlag = ~FrameFlag;
+            if(FrameFlag)
             {
-                lcd3 |= 0x08;
-            }
-
-            //R_LCD1如果非0，不管R_LCD2是否为0都要显示，如果R_LCD1为0，那么R_LCD2非0才会显示
-            if( R_LCD2 !=0 || R_LCD1!=0)
-            {
-                lcd3 = DispTable[ R_LCD2 ] >> 8;
-                lcd4 = DispTable[ R_LCD2 ];
+                //最高位置1
+                if( R_LCD1 )
+                {
+                    lcd3 |= 0x08;
+                }
+                //R_LCD1如果非0，不管R_LCD2是否为0都要显示，如果R_LCD1为0，那么R_LCD2非0才会显示
+                if( R_LCD2 !=0 || R_LCD1!=0)
+                {
+                    lcd3 = DispTable[ R_LCD2 ] >> 8;
+                    lcd4 = DispTable[ R_LCD2 ];
+                }
+                else
+                {
+                    lcd3 = 0x00;
+                    lcd4 = 0x00;	//不显示
+                }
+                //对于温度来说8.8一定会显示的（当然要考虑校准态AD显示另算）
+                lcd5 = DispTable[ R_LCD3 ] >> 8;
+                lcd6 = DispTable[ R_LCD3 ];
+                lcd7 = DispTable[ R_LCD4 ] >> 8;
+                lcd8 = DispTable[ R_LCD4 ];
+                lcd_point_en();
             }
             else
             {
                 lcd3 = 0x00;
-                lcd4 = 0x00;	//不显示
+                lcd4 = 0x00;
+                lcd5 = 0x00;
+                lcd6 = 0x00;
+                lcd7 &= 0X08;
+                lcd7 |= DispTable[ R_LCD5 ] >> 8;
+                lcd8 = DispTable[ R_LCD5 ];
             }
-
-            //对于温度来说8.8一定会显示的（当然要考虑校准态AD显示另算）
-            lcd5 = DispTable[ R_LCD3 ] >> 8;
-            lcd6 = DispTable[ R_LCD3 ];
-            lcd7 = DispTable[ R_LCD4 ] >> 8;
-            lcd8 = DispTable[ R_LCD4 ];
-            lcd_point_en();
+            //Disp_VoiceFlag();
+            //小数点点亮
+            //lcd_point_en();
         }
-        else
-        {
-            lcd3 = 0x00;
-            lcd4 = 0x00;
-            lcd5 = 0x00;
-            lcd6 = 0x00;
-            lcd7 &= 0X08;
-            lcd7 |= DispTable[ R_LCD5 ] >> 8;
-            lcd8 = DispTable[ R_LCD5 ];
-        }
-        
-        //Disp_VoiceFlag();
-        //小数点点亮
-        //lcd_point_en();
     }
-    
-
-    /*if(F_NegFlag)
+    else    //只显示低位
     {
-        Table[1] = 0xFE;
-    }*/
+        if(High_Type == 0)
+        {
+            lcd3 = DispTable[ R_LCD3 ] >> 8;
+	        lcd4 = DispTable[ R_LCD3 ];
+	        lcd5 = DispTable[ R_LCD4 ] >> 8;
+	        lcd6 = DispTable[ R_LCD4 ];
+	        lcd7 = DispTable[ R_LCD5 ] >> 8;
+	        lcd8 = DispTable[ R_LCD5 ];
+	        if(R_LCD2>3)
+	        {
+	        	lcd3 |= 0x08;
+	        }
+	        else
+	        {
+	        	lcd3 &= 0x07;
+	        }
+	        lcd_point_clr();
+	        //Disp_VoiceFlag();
+        }
+    }
 }
 
 

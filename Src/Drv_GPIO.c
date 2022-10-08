@@ -40,6 +40,15 @@ void Cal_Inspect_Detect(void)
 	{
 		eMain_Task = Task_Calimode;		//用户模式下短路debug和cal进入校温模式
 	}
+	
+	if( !Port_Cal && Port_Debug && eTestmode_num == Insptectmode )//生产模式短路cal口使用高精度切屏显示
+	{	
+		High_Type =1;
+	}
+	if(eTestmode_num != Insptectmode)
+	{
+		High_Type = 0;
+	}
 }
 
 /**************************************************************************

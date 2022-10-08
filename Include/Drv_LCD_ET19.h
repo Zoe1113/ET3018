@@ -81,7 +81,8 @@ sfr lcd16 = 0xf10 ;
 #define lcd_bat_xor()        { lcd1 ^= lcd_bat; } 
 
 extern uint16 	DispTable[];
-extern int16 High_Precision,High_Precision_Flag;
+extern int16 High_Precision;
+extern bit High_Precision_Flag,FrameFlag, High_Type;
 
 void Lcd_Init(void);                                            //显示屏初始化
 void Disp_Version(uint16 num);                                  //显示程序版本 例如 U1.0
