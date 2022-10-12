@@ -21,7 +21,7 @@ uint8 g_beep_loop;	//蜂鸣循环次数
 占用空间：	TBD
 备    注：	10ms时基，对于连续蜂鸣(beep_loop > 1)，只可以修改首次蜂鸣时间（beep_time），其后连响的时间固定为140ms，如要修改，请增加形参变量
 **************************************************************************/
-void App_Beep(void)
+/*void App_Beep(void)
 {
 	switch (eBeep_Status)
 	{
@@ -75,6 +75,7 @@ void App_Beep(void)
 			break;
 	}
 }
+*/
 
 #if BZ_HW
 

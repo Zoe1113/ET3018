@@ -140,7 +140,7 @@ void main(void)
 		{
 			F_10ms=0;
 			Time_Creat_20ms_50ms();
-			App_Beep();	//蜂鸣
+			//App_Beep();	//蜂鸣 取消轮询，改为硬延时蜂鸣20221012，防止快按测量报错一直蜂鸣
             #if Vibration
 			Motor_Run();
             #endif

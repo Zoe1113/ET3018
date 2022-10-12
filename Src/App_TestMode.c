@@ -148,6 +148,9 @@ void App_TestingMode(void)
                 case Foreheadmode:
                     Forehead_Compensate();
                     Temp_Relate();
+                    #if !nation
+					LowTemp_Compensate();
+				    #endif
 
                     //选择额温测量方法
                     #if Measure_Method
