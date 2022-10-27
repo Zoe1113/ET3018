@@ -570,13 +570,13 @@ void Disp_All(void)
     if(eMain_Task != Task_BondTestmode) //绑定全显显示所有字段
     {
         #if !Focus_Distance
-        #if Nation==0		 //国内测距显示1-5，屏蔽斜杠那一条
-            lcd7 &=0x07;
-        #endif
-        #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
-            lcd7 &=0x07;
-        #endif
+            #if Nation==0		 //国内测距显示1-5，屏蔽斜杠那一条
+                lcd7 &=0x07;
+            #endif
 
+            #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
+                lcd7 &=0x07;
+            #endif
         #else
             lcd7 &=0x07;
         #endif
@@ -600,6 +600,10 @@ void Disp_All(void)
 
         #if !Func_Ble						//没有蓝牙功能
             lcd_ble_clr();
+        #endif
+        
+        #if !Nation						//满电符号
+        lcd_bat_full_clr();
         #endif
     }
     

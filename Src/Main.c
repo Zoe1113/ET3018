@@ -207,7 +207,7 @@ void main(void)
 			//开机全显外都可以使能闪烁
 			if( F_DispNtc_Time_Date_En )
 				Disp_Colon();
-
+#if Nation
 			//低电压闪烁
 			if( eMain_Task==Task_InitMode )//避免全显时闪烁
 			{
@@ -228,7 +228,7 @@ void main(void)
 					lcd_bat_xor();
 				}
 			}
-
+#endif
 			#if Func_Ble
 				//蓝牙超时时间累加
 				g_ble_timeout ++;
