@@ -33,8 +33,10 @@ void App_BondTestMode(void)
                 Drv_UartTX_Init();
             #endif
             Drv_Adc_Init();
-            Drv_Adc_Channel_Set(ACM_ACM);				
+            Drv_Adc_Channel_Set(ACM_ACM);
 
+            Disp_All();
+            while( Port_Test )
             eBondTestTask = BondTest_Disp1;
             break;
 
@@ -189,26 +191,26 @@ void App_BondTestMode(void)
             Delay10ms(100);
             while( Port_Test )
             {
-                if( !Port_Cal )
-                {
-                    //显示传感器参数循环显示
-                    Disp_Temp(0,1,0,g_AdcDoff);
-                    Delay10ms(100);
-                    Disp_Temp(0,1,0,g_OpDoff);
-                    Delay10ms(100);
-                    // Disp_Temp(0,1,0,g_OpOffsetDoff);
-                    // Delay10ms(100);
-                    Disp_Temp(0,1,0,g_Cali25TP);
-                    Delay10ms(100);
-                    Disp_Temp(0,1,0,g_Cali37Data);
-                    Delay10ms(100);
-                    Disp_Temp(0,1,0,g_Cali41Data);
-                    Delay10ms(100);
-                    Disp_Temp(0,1,0,g_Distance);
-                    Delay10ms(100);					
-                    Disp_Sensor_Name();
-                    Delay10ms(100);		
-                }
+                //if( !Port_Cal )
+                //{
+                //    //显示传感器参数循环显示
+                //    Disp_Temp(0,1,0,g_AdcDoff);
+                //    Delay10ms(100);
+                //    Disp_Temp(0,1,0,g_OpDoff);
+                //    Delay10ms(100);
+                //    // Disp_Temp(0,1,0,g_OpOffsetDoff);
+                //    // Delay10ms(100);
+                //    Disp_Temp(0,1,0,g_Cali25TP);
+                //    Delay10ms(100);
+                //    Disp_Temp(0,1,0,g_Cali37Data);
+                //    Delay10ms(100);
+                //    Disp_Temp(0,1,0,g_Cali41Data);
+                //    Delay10ms(100);
+                //    Disp_Temp(0,1,0,g_Distance);
+                //    Delay10ms(100);					
+                //    Disp_Sensor_Name();
+                //    Delay10ms(100);		
+                //}
             }
             eBondTestTask = BondTest_End;
             Disp_OFF();

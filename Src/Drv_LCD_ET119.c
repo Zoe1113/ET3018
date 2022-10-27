@@ -567,38 +567,42 @@ void Disp_All(void)
     lcd15 = 0xff;
     lcd16 = 0xff;
 
-#if !Focus_Distance
-    #if Nation==0		 //国内测距显示1-5，屏蔽斜杠那一条
-        lcd7 &=0x07;
-    #endif
-    #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
-        lcd7 &=0x07;
-    #endif
-    
-#else
-    lcd7 &=0x07;
-#endif
-
-    #if !Func_Obj						// 无物温功能
-        lcd_obj_clr()
-    #endif
-
-    /*#if Distence_En==0
-        lcd9 &= 0x01;
-    #endif*/
-
-    if( uSetFlag.bits.Unit_Change )		//如果单位不可切换
+    if(eMain_Task != Task_BondTestmode) //绑定全显显示所有字段
     {
-        Disp_Unit();					//只显示对应的温度
+        #if !Focus_Distance
+        #if Nation==0		 //国内测距显示1-5，屏蔽斜杠那一条
+            lcd7 &=0x07;
+        #endif
+        #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
+            lcd7 &=0x07;
+        #endif
+
+        #else
+            lcd7 &=0x07;
+        #endif
+
+        #if !Func_Obj						// 无物温功能
+            lcd_obj_clr()
+        #endif
+
+        /*#if Distence_En==0
+            lcd9 &= 0x01;
+        #endif*/
+
+        if( uSetFlag.bits.Unit_Change )		//如果单位不可切换
+        {
+            Disp_Unit();					//只显示对应的温度
+        }
+
+        #if !Distence_En
+            lcd2 &= 0x08;
+        #endif
+
+        #if !Func_Ble						//没有蓝牙功能
+            lcd_ble_clr();
+        #endif
     }
-
-    #if !Distence_En
-        lcd2 &= 0x08;
-    #endif
-
-    #if !Func_Ble						//没有蓝牙功能
-        lcd_ble_clr();
-    #endif
+    
 
 }
 
