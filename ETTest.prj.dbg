@@ -102,11 +102,12 @@ Item3=L_MaxDay
 Item4=g_Month
 Item5=eAMK_PlayStatus
 [Watch_Window_3]
-Count=2
-Item0=StatueParam
+Count=3
+Item0=uStaFlag
 Radix=16
 ShowCharacter=0
-Item1=uSetFlag
+Item1=eMain_Task
+Item2=Ble_Name
 [Memory_Window_1]
 StartAddress=263
 ShowAscii=1

@@ -603,7 +603,7 @@ void Disp_All(void)
         #endif
         
         #if !Nation						//Âúµç·ûºÅ
-        lcd_bat_full_clr();
+            lcd_fullbat_clr();
         #endif
     }
     

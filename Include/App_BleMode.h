@@ -4,6 +4,7 @@
 
 //常用ASCII表
 #define ASCII_Dash 45
+#define ASCII_Sapce 32
 #define ASCII_Point 46
 #define ASCII_B 66
 #define ASCII_C 67
@@ -33,7 +34,7 @@
 #define Port_Rx FP15	//mcu Rx pin
 #define Port_Tx FP14	//mcu TX pin
 // #define Port_Ble_Power FP16	//蓝牙供电脚（低电平有效，输出使能口）
-#define Port_Ble_En FP52	//蓝牙使能脚（低电平到高电平跳变有效，输出使能口）
+#define Port_Ble_En FP51	//蓝牙使能脚（低电平到高电平跳变有效，输出使能口）
 #define Port_Ble_Link FP21	//蓝牙连接成功脚（低电平有效，输入检测口）
 #define Port_Ble_Busy FP17	//蓝牙忙闲脚（低电平有效，输入检测口）
 

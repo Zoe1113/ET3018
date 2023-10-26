@@ -60,8 +60,7 @@ void App_Sleep(void)
             Drv_BZ_Disable();
             eBeep_Status = Stop_beep;	//关蜂鸣
             LED_CloseAll();	//关背光
-            if(uSetFlag.bits.PowerFirst)
-                Disp_OFF();
+            Disp_OFF();
             Delay10ms(50);
             Clr_Disp();
             uSetFlag.bits.PowerFirst = 1;
@@ -161,21 +160,40 @@ void App_Sleep(void)
                         l_buf = 0;
                     } 
                 #else
-                	while(Port_Test)//如果按键没有按下 && Port_Test
-                    {					
-                        if( FT0IRQ )
-                        {
-                            FT0IRQ = 0;
-                            Update_SysTime();	//系统时间更新
-                            FCPUM1 = 1;		//Green mode（不能关T0模块）
-                            NOP(2);
+                    #if Soft_Code == 751
+                        while(Port_Test && Port_Mode)//如果按键没有按下 && Port_Test
+                        {					
+                            if( FT0IRQ )
+                            {
+                                FT0IRQ = 0;
+                                Update_SysTime();	//系统时间更新
+                                FCPUM1 = 1;		//Green mode（不能关T0模块）
+                                NOP(2);
+                            }
                         }
-                    }
-                    Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
-                    if(!Port_Test)
-                    {
-                        l_buf = 0;
-                    } 
+                        Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                        if(!Port_Mode || !Port_Test)
+                        {
+                            l_buf = 0;
+                        } 
+                    #else 
+                        while(Port_Test)//如果按键没有按下 && Port_Test
+                        {					
+                            if( FT0IRQ )
+                            {
+                                FT0IRQ = 0;
+                                Update_SysTime();	//系统时间更新
+                                FCPUM1 = 1;		//Green mode（不能关T0模块）
+                                NOP(2);
+                            }
+                        }
+                        Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
+                        if(!Port_Test)
+                        {
+                            l_buf = 0;
+                        } 
+                    #endif
+                	
                 #endif	
             }
 
@@ -223,7 +241,11 @@ void App_Sleep(void)
                                 }
                             #else
                                 else
+                                #if Soft_Code == 751
+                                    eMain_Task = Task_Setmode;
+                                #else 
                                     eMain_Task = Task_Sleepmode;
+                                #endif
                             #endif
                         #endif
                         //进入设置态和快进为同一按键适用（当然非同一个按键也适用这样的写法）

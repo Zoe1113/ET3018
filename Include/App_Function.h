@@ -3,7 +3,12 @@
 
 //????????
 #define DispRange_HumanUp		0x10CC      //43.00
+#if Soft_Code == 751
+#define DispRange_HumanDown     0x0C80      //32.00
+#else
 #define DispRange_HumanDown     0x0D48      //34.00
+#endif
+
 #define DispRange_ObjUp         0x2710      //100.00
 #define DispRange_ObjDown       0x0000		//0.00
 

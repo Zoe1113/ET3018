@@ -14,9 +14,10 @@
 #define ZXH	2		//放大倍数32倍
 #define STP10DF55 3		//放大倍数64倍
 #define STP11DF55 4		//放大倍数32倍
+#define Eselida 5		//放大倍数64倍
 
 //传感器放大倍数设定
-#if ( (Sensor == STP9CF55) || (Sensor == J11) || (Sensor == STP10DF55) ) //
+#if ( (Sensor == STP9CF55) || (Sensor == J11) || (Sensor == STP10DF55) || (Sensor == Eselida) ) //
     #define Adc_PGA_Gain	PGA_x64
 #endif
 
@@ -27,17 +28,24 @@
 /***********************************************/
 #define Soft_Internal_Version 10 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
-#define Ble_Name 3018	//型号名（不可超过4字节）
+
+#define Project_Name   3018
+
+#if Project_Name == 3018
+    #define Ble_Name 3018	//型号名（不可超过4字节）
+#else
+    #define Ble_Name 3017	//型号名（不可超过4字节）
+#endif
+
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 406
+#define Soft_Code 414
 
 #if Soft_Code == 715   //四色背光/测距
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
     #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     1	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -56,7 +64,6 @@
     #define Nation     0				//0"国内  1"国外
     #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
     #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     1	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -74,7 +81,6 @@
     #define Distence_En 1    			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
     #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     1	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -92,7 +98,23 @@
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
     #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     1	//1"上电直接自动关机  0"上电进入设置
+    #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 0					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 1   		//是否开启语音功能
+    #define Voice_Lang 0				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 751   //四色背光/测距/振动/语音/蓝牙
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     0				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
     #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -110,7 +132,6 @@
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
     #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     0	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -128,7 +149,6 @@
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
     #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     0	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -146,7 +166,6 @@
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
     #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     0	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -164,7 +183,6 @@
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
     #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     0	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -177,12 +195,11 @@
     #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
-#if Soft_Code == 414   //国外/三色背光/汇聚灯
+#if Soft_Code == 414   //国外/三色背光
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
     #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
-    #define Electricity_poweroff     0	//1"上电直接自动关机  0"上电进入设置
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
@@ -194,6 +211,144 @@
     #define Vibration 0			        //1:开启振动功能   0:关闭振动功能
     #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
+
+#if Soft_Code == 494   //国外/三色背光
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	0				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 0   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 0			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 446   //国外/三色背光/测距/振动/无语音
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 0   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 448   //国外/三色背光/无测距/无汇聚灯/蓝牙/无语音
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 0   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 0			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 453   //国外/三色背光/测距/振动/语音/蓝牙
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 1   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 1                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+
+#if Soft_Code == 454   //国外/三色背光/测距/蓝牙/英语/振动
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 1   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 1                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 503   //国外/三色背光/测距/蓝牙/英语/振动
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 0   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 1                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 455   //国外/三色背光/汇聚灯/振动/无语音
+    #define Focus_Distance 1			//1:汇聚灯	0:测距款
+    #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 0   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
+#if Soft_Code == 456   //国外/四色背光/汇聚灯/振动/无语音
+    #define Focus_Distance 1			//1:汇聚灯	0:测距款
+    #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Have_Voice_Func 0   		//是否开启语音功能
+    #define Voice_Lang 1				//1:英文，0:中文
+    #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
+    #define Vibration 1			        //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
+
 
 
 #define Enable 1

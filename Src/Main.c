@@ -29,10 +29,18 @@ void main(void)
 	g_Minute = 0;
 	g_Day = 1;
 	g_Month = 1;
-	g_Year = 2021;
+	g_Year = 2023;
 	g_Second = 0;
 	uSetFlag.bits.TimeFormat = TimeFormat_24H;	//默认24小时制
 	uSetFlag.bits.Unit = Unit_C;	//默认C单位
+	
+	#if Soft_Code == 453
+		uSetFlag.bits.Unit = Unit_F;	//默认F单位
+	#endif
+	#if Soft_Code == 454
+		uSetFlag.bits.Unit = Unit_F;	//默认F单位
+	#endif
+
 	uSetFlag.bits.Unit_Change = Unit_Change_En;	//默认单位可切换
 
 	uSetFlag.bits.BleEnable = Enable;
@@ -42,12 +50,12 @@ void main(void)
 	//LVD_Init();	//低电压设置
 	CF_Check();	//单位状态确认
 
+	TC1Init();	//TC1设置（10ms）
+	T0Init();	//开启RTC中断
+	FGIE = 1;	//使能总中断等
+
 	
-	#if Electricity_poweroff==0
-		eMain_Task = Task_Setmode;
-	#elif Electricity_poweroff==1
-		eMain_Task = Task_Sleepmode;
-	#endif
+
 	eTestmode_num = Foreheadmode;	//默认额温模式
 
 	//低电压检测
@@ -57,15 +65,15 @@ void main(void)
 	{
 		Clr_Disp();
 		lcd_bat_en();
-		while ( Port_Test==1 );
-			eMain_Task = Task_Sleepmode;
+		Auto_TurnOff_Time_Sel();	//关机时间选择
+		eMain_Task = Task_InitMode;
+		eInitTask_Sta = Init_Err;
 	}
-
-	// I2C_masterInit();
-	// I2C_Byte_W(I2C_Add_IdentifyCode, 0xFF);
-	// Delay1ms(5);
-	// I2C_Disable();
-
+	else
+	{
+		eMain_Task = Task_Sleepmode;
+		eSleepTask_Sta = Sleep_true;
+	}
 
 	//EEPROM参数校验(如果校验和识别码都错则初始化数据，如果仅校验和错误则报错)
 	Param_Check();
@@ -99,22 +107,15 @@ void main(void)
 		}
 	}
 
-	TC1Init();	//TC1设置（10ms）
-	T0Init();	//开启RTC中断
-	FGIE = 1;	//使能总中断等
+	
 
-    uSetFlag.bits.PowerFirst = 1;
-	#if Electricity_poweroff==1
-	{
-		uSetFlag.bits.PowerFirst = 0;
+   
 		if( !Port_Debug && Port_Cal )
 		{
 			eSetTask = Set_Unit;		//设置态恢复状态
 			F_FirstEnter_SetMode = 0;
 			eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
 		}
-	}       
-	#endif
 
 
     #if Have_Voice_Func
@@ -209,12 +210,13 @@ void main(void)
 				Disp_Colon();
 #if Nation
 			//低电压闪烁
-			if( eMain_Task==Task_InitMode )//避免全显时闪烁
+			if( eMain_Task==Task_InitMode|| eMain_Task == Task_BondTestmode )//避免全显时闪烁
 			{
 			}
-			else if( eMain_Task==Task_Setmode || eMain_Task==Task_Sleepmode)//设置和关机时不显示
+			else if( eMain_Task==Task_Setmode || eMain_Task==Task_Sleepmode|| eMain_Task==Task_Calimode)//设置和关机，校准时不显示
 			{
 				lcd_bat_clr();
+				lcd_fullbat_clr();
 			}
 			else
 			{
@@ -226,6 +228,7 @@ void main(void)
 				else if(uStaFlag.bits.LowBat != 1 && uStaFlag.bits.midBat == 1)
 				{
 					lcd_bat_xor();
+					lcd_fullbat_clr();
 				}
 			}
 #endif
@@ -233,7 +236,7 @@ void main(void)
 				//蓝牙超时时间累加
 				g_ble_timeout ++;
 				//蓝牙标志闪烁
-				if( F_Ble_Blink && F_Ble_En )
+				if( F_Ble_Blink && F_Ble_En && eMain_Task != Task_Calimode && eMain_Task != Task_Sleepmode && eMain_Task != Task_BondTestmode)
 					lcd_ble_xor();
 				if( Ble_TimeoutErr==eBle_Sta )    //如果在断线状态，长时间拉低
 				{

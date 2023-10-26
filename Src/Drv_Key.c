@@ -126,7 +126,6 @@ void App_KeyProcess(void)
                 }
                 uSetFlag.bits.Voiceflag = 1;
                 lcd_voice_en();				//显示喇叭
-                //lcd_voiceban_clr();			//熄灭语音关闭标志
             }
             else
             {
@@ -140,8 +139,7 @@ void App_KeyProcess(void)
                     Auto_TurnOff_Time_Sel();
                 }
                 uSetFlag.bits.Voiceflag = 0;
-                lcd_voice_en();				//显示喇叭
-                //lcd_voiceban_en();
+                lcd_voice_clr();				//关闭喇叭
             }
 
             /************ 模式键 ***********************/           
@@ -200,12 +198,13 @@ void App_KeyProcess(void)
                     Disp_CAL();	//显示CAL表示进入黑体模式
                     Delay10ms(100);
                     Disp_Code(Soft_Code);	//显示程序编码
-                    Disp_Version(Soft_External_Version);	//显示对外程序版本
                     Delay10ms(100);
-                    #if !Screen_Time //国内屏增加版本显示
                     Disp_Version(Soft_External_Version);	//显示对外程序版本
+                    // #if !Screen_Time //国内屏增加版本显示
+                    // Disp_Version(Soft_External_Version);	//显示对外程序版本
+                    // Delay10ms(100);
+                    // #endif
                     Delay10ms(100);
-                    #endif
                     HalKey_KeyClr();
                     #if Func_Ble
                     eBle_Sta = Ble_Disable;	

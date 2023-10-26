@@ -118,7 +118,7 @@ void GPIO_Init(void)
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P0UR = 0x13;		//0b0001 0011
 	//0: low level, 1: high level
-	P0 = 0x33;			//0b0011 0011
+	P0 = 0x3F;			//0b0011 1111
 
 #if Have_Voice_Func
 	//橙色不上拉输出0,MISO输入不上拉高电平,MOSI输出不上拉高电平,SCK输出不上拉高电平,TX输入不上拉高电平（防止向BLE供电）,RX输入不上拉,触摸输入上拉高电平,BLE_Busy输入不上拉
@@ -144,13 +144,13 @@ void GPIO_Init(void)
 
 	//LVD输入不上拉低电平,CF/C/F/CAL/Debug输入上拉高电平,RGB输出不上拉高电平
 	//0: input mode, 1: output mode
-	P5M = 0xE4;			//0b11100100
+	P5M = 0xE2;			//0b11100010
 	//0: LCD functon pin, 1: IO pin
 	P5SEG = 0xFF;		//0b11111111
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
-	P5UR = 0x1A;		//0b00011010
+	P5UR = 0x1C;		//0b00011100
 	//0: low level, 1: high level
-	P5 = 0xFA;			//0b11111010
+	P5 = 0xFC;			//0b11111100
 
 	//P23-P27为seg口，LINK脚输入 不上拉 高,EN输出 上拉 低，MOTOR脚输出 不上拉 低
 	//0: input mode, 1: output mode

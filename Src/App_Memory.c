@@ -60,7 +60,7 @@ void App_Memory(void)
         if( First_Voice==0 )
         {
             if(  uSetFlag.bits.Voiceflag==1 )
-                BZ_Beep50();	
+                    BZ_Beep50();	
                 First_Voice = 1;
         }
         lcd_obj_clr();										//清除物温标志
@@ -85,7 +85,7 @@ void App_Memory(void)
         if( First_Voice==0 )
         {
             if(  uSetFlag.bits.Voiceflag==1 )
-                BZ_Beep50();	
+                    BZ_Beep50();
                 First_Voice = 1;
         }
         lcd_obj_clr();										//清除物温标志
@@ -99,11 +99,15 @@ void App_Memory(void)
             LED_White_En();
         #else 
             #if Func_3color
-            LED_Green_En();
-            g_3s_Count = CountDown_3s;	//开启背光3s倒计时
+                LED_Green_En();
+                g_3s_Count = CountDown_3s;	//开启背光3s倒计时
             #else
-            LED_White_Dis();
-            LED_Green_Dis();
+                LED_White_Dis();
+                LED_Green_Dis();
+            #endif
+            #if Soft_Code == 494    //494为单白色
+                LED_White_En();
+                g_3s_Count = CountDown_3s;	//开启背光3s倒计时
             #endif
         #endif
         Auto_TurnOff_Time_Sel();
@@ -133,7 +137,7 @@ void App_Memory(void)
             {
                 LED_CloseAll();
                 #if Func_LED_White
-                LED_White_En();
+                    LED_White_En();
                 #else 
                     #if Func_3color
                     LED_Green_En();
@@ -200,7 +204,7 @@ static void Disp_MemNo(void)
     //有几组显示几组的方法，当完全为空时，就只显示---
     if(F_MemNull)
     {
-        Clr_Disp();
+        //Clr_Disp();
         Disp_Null();
         //lcd_unit_c_clr();
         //lcd_unit_f_clr();

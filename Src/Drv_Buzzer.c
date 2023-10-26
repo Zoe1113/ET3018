@@ -77,8 +77,9 @@ uint8 g_beep_loop;	//·äÃùÑ­»·´ÎÊý
 }
 */
 
-#if BZ_HW
 
+
+#if BZ_HW
 void Drv_BZ_Enable(void)
 {
 	TC2Init();
@@ -139,3 +140,4 @@ void BZ_Beep400(void)
 	Delay10ms(14);		//ÑÓ³Ù140ms
 #endif
 }
+

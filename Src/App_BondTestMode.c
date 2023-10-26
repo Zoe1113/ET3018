@@ -44,7 +44,11 @@ void App_BondTestMode(void)
         case BondTest_Disp1:
             LED_White_Dis();
             Disp_Debug1();
-            LED_Green_En();
+            #if Soft_Code == 494    //494为单白色
+                LED_White_En();
+            #else
+                LED_Green_En();
+            #endif
             Delay10ms(30);
                 #if Have_Voice_Func
 					AM5BA_SPI_Init();
@@ -75,7 +79,11 @@ void App_BondTestMode(void)
         //显示测试画面2，并进行Ntc采集
         case BondTest_Disp2:
             Disp_Debug2();
-            LED_Green_Dis();
+            #if Soft_Code == 494    //494为单白色
+                LED_White_Dis();
+            #else
+                LED_Green_Dis();
+            #endif
             #if Func_3color
                 LED_Yellow_En();
             #endif
@@ -97,7 +105,11 @@ void App_BondTestMode(void)
                 //绑定厂检测
                 if ( g_NtcCount < 0x2793  &&  g_NtcCount > 0x268D )
                 {
-                    Disp_DebugPASn(2);
+                    Disp_Code(Soft_Code);
+                    #if !Screen_Time //没有时间的等待1秒钟
+                        Delay10ms(100);
+                    #endif
+					Disp_Version(Soft_Internal_Version);
                 }
                 else
                 {
@@ -130,7 +142,11 @@ void App_BondTestMode(void)
                 }
                 else
                 {
-                    Disp_DebugPASn(2);		//可以考虑直接显示温度
+                    Disp_Code(Soft_Code);
+                    #if !Screen_Time //没有时间的等待1秒钟
+                        Delay10ms(100);
+                    #endif
+					Disp_Version(Soft_Internal_Version);
                 } 
             }
             #if Func_3color
@@ -142,7 +158,46 @@ void App_BondTestMode(void)
             while( !Get_Adc_Avg());
             g_TpCount = g_AdcSum;
             Delay10ms(50);
-            while( Port_Test );
+            while( Port_Test )
+            {
+				// 设定绑定厂无法进入
+				if( !Port_Cal )
+				{
+					Clr_Disp();
+					//显示传感器参数循环显示
+					Disp_Temp(0,1,0,g_AdcDoff);
+					Delay10ms(100);
+					Disp_Temp(0,1,0,g_OpDoff);
+					Delay10ms(100);
+					// Disp_Temp(0,1,0,g_OpOffsetDoff);
+					// Delay10ms(100);
+					Disp_Temp(0,1,0,g_Cali25TP);
+					Delay10ms(100);
+					Disp_Temp(0,1,0,g_Cali37Data);
+					Delay10ms(100);
+					Disp_Temp(0,1,0,g_Cali41Data);
+					Delay10ms(100);
+					//产线检测
+					NtcTable_Check();
+
+					Clr_Disp();
+					if( uErrFlag.bits.Er2 )
+					{
+						Disp_ErN(2);
+					}
+					else
+					{
+						Disp_Code(Soft_Code);
+                        #if !Screen_Time //没有时间的等待1秒钟
+                            Delay10ms(100);
+                        #endif
+						Disp_Version(Soft_Internal_Version);
+					}
+
+
+					Delay10ms(50);
+				}
+            }
             eBondTestTask = BondTest_Tp;
             break;
 
@@ -153,7 +208,7 @@ void App_BondTestMode(void)
             //需要一个热源进行判定，但不可以超过150度以排除断线的Adc count
             if( g_TpCount > 0x014C && g_TpCount < 4000 )
             {
-                Disp_DebugPASn(1);
+                Disp_Sensor_Name();
             }
             else
             {
@@ -161,66 +216,67 @@ void App_BondTestMode(void)
                 lcd_forehead_clr();	//清除额温标志
                 lcd_obj_clr();		//清除物温标志
             }
-            Delay10ms(50);
-            while( Port_Test );
-            eBondTestTask = BondTest_Version;
-            break;
-
-        //显示程序编码和版本
-        case BondTest_Version:
-            Clr_Disp();
-            Disp_Code(Soft_Code);
-            #if Screen_Time
-            Disp_Version(Soft_Internal_Version);
-            #endif
-            Delay10ms(50);
-            while( Port_Test );
-
-            #if !Screen_Time
-            Disp_Version(Soft_Internal_Version);
-            Delay10ms(50);
-            while( Port_Test );
-            #endif
-          
-            eBondTestTask = BondTest_Sensor;
-            break;
-
-        //显示传感器名称
-        case BondTest_Sensor:
-            Disp_Sensor_Name();
             Delay10ms(100);
-            while( Port_Test )
-            {
-                //if( !Port_Cal )
-                //{
-                //    //显示传感器参数循环显示
-                //    Disp_Temp(0,1,0,g_AdcDoff);
-                //    Delay10ms(100);
-                //    Disp_Temp(0,1,0,g_OpDoff);
-                //    Delay10ms(100);
-                //    // Disp_Temp(0,1,0,g_OpOffsetDoff);
-                //    // Delay10ms(100);
-                //    Disp_Temp(0,1,0,g_Cali25TP);
-                //    Delay10ms(100);
-                //    Disp_Temp(0,1,0,g_Cali37Data);
-                //    Delay10ms(100);
-                //    Disp_Temp(0,1,0,g_Cali41Data);
-                //    Delay10ms(100);
-                //    Disp_Temp(0,1,0,g_Distance);
-                //    Delay10ms(100);					
-                //    Disp_Sensor_Name();
-                //    Delay10ms(100);		
-                //}
-            }
+            // while( Port_Test );
             eBondTestTask = BondTest_End;
-            Disp_OFF();
-            Delay10ms(100);
             break;
+
+        // //显示程序编码和版本
+        // case BondTest_Version:
+        //     Clr_Disp();
+        //     Disp_Code(Soft_Code);
+        //     #if Screen_Time
+        //     Disp_Version(Soft_Internal_Version);
+        //     #endif
+        //     Delay10ms(50);
+        //     while( Port_Test );
+
+        //     #if !Screen_Time
+        //     Disp_Version(Soft_Internal_Version);
+        //     Delay10ms(50);
+        //     while( Port_Test );
+        //     #endif
+          
+        //     eBondTestTask = BondTest_Sensor;
+        //     break;
+
+        // //显示传感器名称
+        // case BondTest_Sensor:
+        //     Disp_Sensor_Name();
+        //     Delay10ms(100);
+        //     while( Port_Test )
+        //     {
+        //         //if( !Port_Cal )
+        //         //{
+        //         //    //显示传感器参数循环显示
+        //         //    Disp_Temp(0,1,0,g_AdcDoff);
+        //         //    Delay10ms(100);
+        //         //    Disp_Temp(0,1,0,g_OpDoff);
+        //         //    Delay10ms(100);
+        //         //    // Disp_Temp(0,1,0,g_OpOffsetDoff);
+        //         //    // Delay10ms(100);
+        //         //    Disp_Temp(0,1,0,g_Cali25TP);
+        //         //    Delay10ms(100);
+        //         //    Disp_Temp(0,1,0,g_Cali37Data);
+        //         //    Delay10ms(100);
+        //         //    Disp_Temp(0,1,0,g_Cali41Data);
+        //         //    Delay10ms(100);
+        //         //    Disp_Temp(0,1,0,g_Distance);
+        //         //    Delay10ms(100);					
+        //         //    Disp_Sensor_Name();
+        //         //    Delay10ms(100);		
+        //         //}
+        //     }
+        //     eBondTestTask = BondTest_End;
+        //     Disp_OFF();
+        //     Delay10ms(100);
+        //     break;
 
         //关机，并还原任务状态
         case BondTest_End:
             eBondTestTask = BondTest_Init;		//恢复当前任务以便下回从第一个任务开始
             eMain_Task = Task_Sleepmode;		//进入睡眠模式
+            eSleepTask_Sta = Sleep_false;
             break;
 
         //关机

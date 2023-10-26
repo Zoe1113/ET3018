@@ -52,6 +52,7 @@ void Time_Creat_20ms_50ms(void)
 	if(g_10ms_Count%5 == 0)
 	{
 		F_50ms = 1;
+		g_10ms_Count = 0;
 	}
 }
 
@@ -76,7 +77,11 @@ void Light_RGB(void)
 		//LED_White_Dis();
 		F_First_Enter = 1;
 		g_20ms_Count = 0;
-		LED_Green_En();
+		#if Soft_Code == 494	//494为单白色
+			LED_White_En();
+		#else
+			LED_Green_En();
+		#endif
 	}
 
 #if Func_3color
@@ -105,6 +110,11 @@ void Light_RGB(void)
 #else
 	if (g_20ms_Count == 50)
 	{
+		#if Soft_Code == 494	//494为单白色
+			LED_White_Dis();
+		#else
+			LED_Green_Dis();
+		#endif
 		LED_Green_Dis();
 		g_20ms_Count = 0;
 		F_First_Enter = 0;

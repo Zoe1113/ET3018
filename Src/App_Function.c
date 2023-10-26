@@ -99,18 +99,20 @@ void Fever_alarm(int16 Temp)
         }
     }
 #else
-    LED_Green_En();
+    #if Soft_Code == 494
+        LED_White_En();
+    #else
+        LED_Green_En();
+    #endif
     if (uSetFlag.bits.Unit)
     {
         //ÎÂ¶È>=37.8ÏÔÊ¾¿ÞÁ³
         if ( Temp >= (int16)FeverTempF )
         {
-            Disp_BadFace();
             uStaFlag.bits.Fever = 1;
         }
         else
         {
-            Disp_SmileFace();
         }
     }
     else
@@ -118,12 +120,10 @@ void Fever_alarm(int16 Temp)
         //ÎÂ¶È>=37.8ÏÔÊ¾¿ÞÁ³
         if ( Temp >= (int16)FeverTempC )
         {
-            Disp_BadFace();
             uStaFlag.bits.Fever = 1;
         }
         else
         {
-            Disp_SmileFace();
         }
     }
 #endif

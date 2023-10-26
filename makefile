@@ -1,21 +1,21 @@
 # SONIX DSP Makefile Version:1.0.0.2
 # Defination
-COMPILER = "d:\sonix\SN8_C_~1.369\bin\build\sn8pc.exe"
-GMA = "D:\Sonix\SN8_C_~1.369\Bin\Build\gma.exe"
-LINKER = "D:\Sonix\SN8_C_~1.369\Bin\Build\slink.exe"
-CONVERT = "D:\Sonix\SN8_C_~1.369\Bin\Build\RcvSN8.exe"
+COMPILER = "c:\sonix\SN8_C_~1.369\bin\build\sn8pc.exe"
+GMA = "C:\Sonix\SN8_C_~1.369\Bin\Build\gma.exe"
+LINKER = "C:\Sonix\SN8_C_~1.369\Bin\Build\slink.exe"
+CONVERT = "C:\Sonix\SN8_C_~1.369\Bin\Build\RcvSN8.exe"
 
 # Define Path Macro
 PRJ_PATH=.
 OBJ_PATH=.\Obj
 INC_PATH=.\Include
 LIB_PATH=.\Lib
-C_INC_PATH=D:\Sonix\SN8_C_~1.369\C\include
+C_INC_PATH=C:\Sonix\SN8_C_~1.369\C\include
 OUT_PATH=.\Bin
 VPATH=.\:$(OBJ_PATH):$(LIB_PATH):$(INC_PATH):$(C_INC_PATH):$(OUT_PATH)
 
 # Define Option Flags
-COMPILER_FLAGS = -target=SN8P2988 -INI="D:\Sonix\SN8_C_~1.369\Bin\Build\SN8P1900.ini" -PROJECTNAME=".\ETTest.prj" -WL=3 -Chip_Series=2 -A -g -I.\Include -ID:\Sonix\SN8_C_~1.369\C\include -PUSH0 -NoCALLHL -NoX -NoGlobalOpt -tempdir="$(OBJ_PATH)"  -cpp_skip_asm -DICE_Mode=0
+COMPILER_FLAGS = -target=SN8P2988 -INI="C:\Sonix\SN8_C_~1.369\Bin\Build\SN8P1900.ini" -PROJECTNAME=".\ETTest.prj" -WL=3 -Chip_Series=2 -A -g -I.\Include -IC:\Sonix\SN8_C_~1.369\C\include -PUSH0 -NoCALLHL -NoX -NoGlobalOpt -tempdir="$(OBJ_PATH)"  -cpp_skip_asm -DICE_Mode=0
 GMA_FLAGS = /INI:"SN8P1900.ini" /ID1:0 /ID2:0  /MACHINE:SN8P2988  /Chip_Series:2 /NOPeephole: /PATH:".\Include" /PROJECTNAME:".\ETTest.prj" /WL:3 /DEFINE:ICE_Mode=0 /DEFINE:SN8P2988=1  /OutputPath:"$(OBJ_PATH)" 
 LINK_FLAGS = /MACHINE:SN8P2988 /Chip_Series:2 /INI:"SN8P1900.ini" /WL:3 /OutputFile:"$(OUT_PATH)/ETTest.out"  /MAP:"$(OBJ_PATH)\ETTest.map"   /LISTFILE:  /STDLIB:".\Obj"    /PATH:"$(LIB_PATH)" /STACK: /PROJECTNAME:".\ETTest.prj"
 CONV_FLAGS = /MACHINE:SN8P2988 /INI:"SN8P1900.ini" /WL:3 /OutputFile:"$(OUT_PATH)/ETTest.sn8"  /PROJECTNAME:".\ETTest.prj" /IDSVersion:V1.20.219.370n /Chip_Series:2 /OSLIB:".\Obj"  
