@@ -159,7 +159,7 @@ Folder1-Name=Source
 Folder1-Extension=c
 
 [ProjectFile]
-Count=62
+Count=64
 File0=.\Src\App_Param.c
 File1=.\Src\App_Function.c
 File2=.\Src\Drv_ADC.c
@@ -214,16 +214,16 @@ File50=.\Include\App_Sleep.h
 File51=.\Include\App_Voice.h
 File52=.\Src\App_FTOffset06.c
 File53=.\Include\App_FTOffset06.h
-File54=.\Src\App_SensorInfoFT.c
-File55=.\Include\App_SensorInfoFT.h
-File56=.\Include\App_BleMode.h
-File57=.\Src\App_BleMode.c
-File58=.\Src\Drv_Distance.c
-File59=.\Include\Drv_Distance.h
-File60=.\Src\Drv_LCD_ET119.c
-File61=.\Include\Drv_LCD_ET19.h
-File62=.\Src\emc.c
-File63=.\Include\emc.h
+File54=.\Include\App_SensorInfoFT.h
+File55=.\Src\Drv_Distance.c
+File56=.\Include\Drv_Distance.h
+File57=.\Src\Drv_LCD_ET119.c
+File58=.\Include\Drv_LCD_ET19.h
+File59=.\Include\App_BleMode06.h
+File60=.\Src\App_BleMode06.c
+File61=.\Src\App_SensorInfoFT.c
+File62=.\Include\App_Discailmode.h
+File63=.\Src\App_Discailmode.c
 
 [Simulator]
 LCDPanel-ID=LCD Panel

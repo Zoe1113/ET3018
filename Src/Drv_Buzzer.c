@@ -8,9 +8,9 @@
 **************************************************************************/
 #include "Include.h"
 
-eBeep eBeep_Status;
-uint8 g_beep_time;	//蜂鸣时长（10ms时基）
-uint8 g_beep_loop;	//蜂鸣循环次数
+// eBeep eBeep_Status;
+// uint8 g_beep_time;	//蜂鸣时长（10ms时基）
+// uint8 g_beep_loop;	//蜂鸣循环次数
 
 /**************************************************************************
 函数名称：	void App_Beep(void)
@@ -77,7 +77,7 @@ uint8 g_beep_loop;	//蜂鸣循环次数
 }
 */
 
-
+#if !Have_Voice_Func
 
 #if BZ_HW
 void Drv_BZ_Enable(void)
@@ -141,3 +141,4 @@ void BZ_Beep400(void)
 #endif
 }
 
+#endif

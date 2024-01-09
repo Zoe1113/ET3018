@@ -34,5 +34,6 @@ extern bit F_FirstEnter_SetMode;
 
 void App_SetMode(void);
 void Time_Blink(void);
+void Data_Handle(void);
 
 #endif

@@ -29,6 +29,18 @@
 #define Soft_Internal_Version 10 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
 
+#define ET_FT 1 	//0:耳温枪，1:额温枪，2：耳额温             //ET_FT定义为1时，必须再加Distence_En的宏定义
+#define OffsetTable2open 0   //0:关闭第二张黑体表格   1:打开第二张黑体表格
+#define ParamModif         1  //0:关闭后门调参节约空间   1:打开后门调参
+#define Bond_Show_SoftCodeAndSensor      0  //0:绑定模式不显示版本号和传感器名称    1：显示版本号和传感器名称
+#if ET_FT
+#define Forehead_Temple_Offset         0  //额温补偿部位为太阳穴(接触非接触) 
+#define Forehead_Central_Offset         1  //额温补偿部位为额头中央   ，测量部位为太阳穴时是接触的，测量部位为额头时是非接触的 
+#define Ear_Forehead_Temple_Offset         2  // 耳额温枪的额温模式补偿部位为太阳穴
+#define Ear_Forehead_Central_Offset         3  // 耳额温枪的额温模式补偿部位为额头中央
+#define ForeheadOffset         Forehead_Central_Offset   //选择补偿模式 ，如果同一程序含两个及以上补偿方式，此定义可放进每个程序code
+#endif
+
 #define Project_Name   3018
 
 #if Project_Name == 3018
@@ -39,7 +51,24 @@
 
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 414
+#define Soft_Code 751
+
+#if Soft_Code == 999   //四色背光/测距
+    #define Focus_Distance 0			//1:汇聚灯	0:测距款
+    #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
+    #define Nation     1				//0"国内  1"国外
+    #define Screen_Time    1			//0"无时间显示屏  1"有时间显示屏
+    #define Func_Ble 1					//蓝牙功能开启（0未开启，1开启）
+    #define Func_Obj 1					//0:无物温功能，1:有物温功能
+    #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
+    #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
+    // #define Func_Lvd 1	    	    //1:external lvd，0:internal lvd
+    #define Have_Voice_Func 1   		//是否开启语音功能
+    #define Voice_Lang 0				//1:英文，0:中文
+    #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
+    #define Vibration 1				    //1:开启振动功能   0:关闭振动功能
+    #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
+#endif
 
 #if Soft_Code == 715   //四色背光/测距
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
@@ -354,12 +383,22 @@
 #define Enable 1
 #define Disable 0
 
+
+#define RUN 0
+#define RESET 1
+
+
+#define NTCTOTP 0
+#define TPTONTC 1
+
 #define Unit_F 		1
 #define Unit_C 		0
 #define Unit_Change_En 		0   //0:单位可切换
 #define Unit_Change_Dis		1   //1:单位不可切换
 #define TimeFormat_24H	0 	//0:24小时
 #define TimeFormat_12H	1 	//1:12小时
+
+#define Default_Year    2023   //上电默认年份
 
 #define uint8 	 unsigned char
 #define uint16 	 unsigned long
@@ -368,11 +407,7 @@
 #define int16 	 long
 #define int32 	 long long
 
-extern bit F_MemoryMode;
-extern bit F_ReadyOk;
-extern bit F_ReadyWait;
-extern bit F_Disp_Ready;
-extern bit F_DispNtc_Time_Date_En;
+
 
 /**************************开机不可清除RAM区******************************/
 extern volatile uint8 g_Hour;		//用于表示时间-小时寄存器
@@ -420,16 +455,17 @@ extern uSet uSetFlag;
 //主任务
 typedef enum
 {
-    Task_InitMode = 0,			//开机初始化模式任务
-    Task_ReadyMode,				//准备就绪模式任务
-    Task_Testingmode,			//测量进行模式任务
-    Task_Setmode,				//设置模式任务
-    Task_Unitmode,				//单位切换模式任务
-    Task_Calimode,				//校准模式任务
-    Task_BondTestmode,			//绑定测试模式任务
-    //Task_ParamModifymode,		//系数修改模式任务
-    Task_Sleepmode,				//睡眠模式任务
-    Task_Momorymode            //记忆模式
+    Task_InitMode = 0,			//开机初始化模式任务    不显示时间、日期
+    Task_ReadyMode,				//准备就绪模式任务      显示
+    Task_Testingmode,			//测量进行模式任务      显示
+    Task_Setmode,				//设置模式任务          不显示
+    Task_Unitmode,				//单位切换模式任务      不显示
+    Task_Calimode,				//温度校准模式任务      不显示
+    Task_Discali,				//距离校准模式任务      不显示
+    Task_BondTestmode,			//绑定测试模式任务      不显示
+    Task_ParamModifymode,                               //不显示
+    Task_Sleepmode,				//睡眠模式任务          不显示
+    Task_Memorymode            //记忆模式               显示（删除实时显示）--序号不显示
 }eTask;
 
 extern eTask eMain_Task;

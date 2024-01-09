@@ -75,7 +75,7 @@ void LBD_Chk(void)
 {
 	uint8 i ;		//count with low-voltage
 
-	LBTM = 0x10 ;		//低电压<2.6V，内部电压检测
+	LBTM = 0x14 ;		//低电压<2.7V，内部电压检测
 	Delayus(50) ;
 	FLBTEN = 1 ;		//enable low-voltage detect
 
@@ -95,7 +95,7 @@ void LBD_Chk(void)
 		}
 	}
 
-	LBTM = 0x0C ;		//低电压<2.5V，内部电压检测
+	LBTM = 0x10 ;		//低电压<2.6V，内部电压检测
 	Delayus(50) ;
 	FLBTEN = 1 ;		//enable low-voltage detect
 

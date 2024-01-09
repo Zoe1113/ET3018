@@ -88,7 +88,7 @@ void App_BondTestMode(void)
                 LED_Yellow_En();
             #endif
             g_MotorSystick =Vibration_time;
-            F_Enter_Get_Ntc = 0;
+            Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
             while( !Get_Ntc_Count() )
             Motor_Run();
             while( Port_Test )

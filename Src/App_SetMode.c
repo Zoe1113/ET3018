@@ -21,17 +21,16 @@ bit F_UpdateMenu;			//更新设置项，即为是否需要更新显示屏
 bit F_FirstEnter_SetMode;	//首次进入设置态标志位，主要时初始化按键等一次就可
 eSetModeTask eSetTask;		//创建参数设置结构体
 
-
+static uint8 L_MaxDay;			//日期偏移，判断2月是否需要多一天
 void App_SetMode(void)
 {
-    static uint8 L_MaxDay;			//日期偏移，判断2月是否需要多一天
+
     uint8 L_Buf;
 
     //第一次进入必须刷新，原RatioModify和unit模式合并到设置态
     //单位切换能否合并关键在于按键的功能是否一样
     if( !F_FirstEnter_SetMode )									//如果是第一次进入
     {
-        F_DispNtc_Time_Date_En = 0;								//关闭日期环温显示的标志位
         F_FirstEnter_SetMode = 1;								//打开标志位，防止多次执行
         F_UpdateMenu = 1;										//首次需显示设置项
         g_Blink_count = 0;										//10ms消隐用计数器清空
@@ -177,11 +176,9 @@ void App_SetMode(void)
             case Set_Year:
                 g_Year ++;
                 if( g_Year > 2099 )
-                    g_Year = 2019;
+                    g_Year = Default_Year;
                 //判定日是否要更新
-                L_MaxDay = MonthTable[g_Month-1];
-                if( g_Day > L_MaxDay )
-                    g_Day = L_MaxDay;
+                Data_Handle();
                 break;
 
               //月
@@ -190,17 +187,7 @@ void App_SetMode(void)
                 if( g_Month > 12 )
                     g_Month = 1;
 
-                L_MaxDay = MonthTable[g_Month-1];
-                if( g_Month == 2)
-                {
-                    if( LeapYear_Judge(g_Year) )
-                        L_MaxDay ++;	//闰年2月份加1天
-                }
-                if( g_Day > L_MaxDay )
-                {
-                    g_Day = L_MaxDay;
-                    Disp_Time(0,uSetFlag.bits.TimeFormat,g_Month,g_Day);
-                }
+                Data_Handle();
                 break;
 
                //日
@@ -448,4 +435,17 @@ void Time_Blink(void)
 #endif
     if(	g_Blink_count >= 102 )
         g_Blink_count = 0;
+}
+
+
+void Data_Handle(void)
+{
+	L_MaxDay = MonthTable[g_Month-1];
+	if( g_Month == 2)
+	{
+		if( LeapYear_Judge(g_Year) )
+			L_MaxDay ++;	//闰年2月份加1天
+	}
+	if( g_Day > L_MaxDay )
+		g_Day = 1;
 }

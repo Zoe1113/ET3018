@@ -25,46 +25,25 @@ void main(void)
 	Delay1ms(5);
 
 	//部分参数设置，如年月日时分秒
-	g_Hour = 0;
-	g_Minute = 0;
-	g_Day = 1;
-	g_Month = 1;
-	g_Year = 2023;
-	g_Second = 0;
-	uSetFlag.bits.TimeFormat = TimeFormat_24H;	//默认24小时制
+    Set_Reset();
 	uSetFlag.bits.Unit = Unit_C;	//默认C单位
-	
-	#if Soft_Code == 453
-		uSetFlag.bits.Unit = Unit_F;	//默认F单位
-	#endif
-	#if Soft_Code == 454
-		uSetFlag.bits.Unit = Unit_F;	//默认F单位
-	#endif
-
-	uSetFlag.bits.Unit_Change = Unit_Change_En;	//默认单位可切换
-
-	uSetFlag.bits.BleEnable = Enable;
 
 	GPIO_Init();//IO口设置
 	Lcd_Init();	//Lcd设置
-	//LVD_Init();	//低电压设置
 	CF_Check();	//单位状态确认
 
 	TC1Init();	//TC1设置（10ms）
 	T0Init();	//开启RTC中断
 	FGIE = 1;	//使能总中断等
 
-	
-
 	eTestmode_num = Foreheadmode;	//默认额温模式
-
 	//低电压检测
-	//LVD_Chk();
 	LBD_Chk();
 	if( uStaFlag.bits.LowBat )
 	{
 		Clr_Disp();
 		lcd_bat_en();
+		uKeyRelease.bits.TKeyRelease = 1;	//防止上电低电按两下才关机
 		Auto_TurnOff_Time_Sel();	//关机时间选择
 		eMain_Task = Task_InitMode;
 		eInitTask_Sta = Init_Err;
@@ -75,47 +54,15 @@ void main(void)
 		eSleepTask_Sta = Sleep_true;
 	}
 
-	//EEPROM参数校验(如果校验和识别码都错则初始化数据，如果仅校验和错误则报错)
-	Param_Check();
-	if( uErrFlag.bits.Er5 )
+	//eeprom参数校验
+	Parm_AutoCheck();
+
+	if( !Port_Debug && Port_Cal )
 	{
-		if( uStaFlag.bits.Identify )
-		{
-			Param_Init();
-			Param_Check();
-			if( uErrFlag.bits.Er5 )
-			{
-				Clr_Disp();
-				Disp_ErrMsg();	//显示错误信息(此处设计为如果初始化成功，则不会显示错误信息，如果依然Er1则报错)
-				while ( Port_Mode );
-				eMain_Task = Task_Sleepmode;
-			}
-		}
-		else
-		{
-			Clr_Disp();
-			Disp_ErrMsg();	//显示错误信息
-			while ( Port_Mode )
-			{
-				if( !Port_Debug && !Port_Cal )
-				{
-					Param_Init();
-					Disp_PAS();
-				}
-			}
-			eMain_Task = Task_Sleepmode;
-		}
+		eSetTask = Set_Unit;		//设置态恢复状态
+		F_FirstEnter_SetMode = 0;
+		eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
 	}
-
-	
-
-   
-		if( !Port_Debug && Port_Cal )
-		{
-			eSetTask = Set_Unit;		//设置态恢复状态
-			F_FirstEnter_SetMode = 0;
-			eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
-		}
 
 
     #if Have_Voice_Func
@@ -131,7 +78,8 @@ void main(void)
             I2C_Byte_W(I2C_Add_Voice, lang_Ch);		//保存当前语音语言
         I2C_Disable();
 	#endif
-    
+    // 绑定检测，因为修改上电进入模式的原因，移到此处；
+	Cal_Inspect_Detect();
     Voice_Check();//声音拨动开关状态确认
 
 	while(1)
@@ -141,11 +89,22 @@ void main(void)
 		{
 			F_10ms=0;
 			Time_Creat_20ms_50ms();
-			//App_Beep();	//蜂鸣 取消轮询，改为硬延时蜂鸣20221012，防止快按测量报错一直蜂鸣
-            #if Vibration
-			Motor_Run();
+            #if Vibration	//震动
+				Motor_Run();
             #endif
+			//NTC采集
+			if (eMain_Task == Task_Memorymode || eMain_Task == Task_ReadyMode)
+			{
+    			ReadyMode_NtcMeas();            //F_ReadyOk置位则采集NTC
+				if(uErrFlag.bits.Er2 && eReadyTask_Sta > 0)
+				{
+					eReadyTask_Sta = Ready_DisEr2;
+					eMain_Task = Task_ReadyMode;
+				}
+			}
 		}
+
+		
 
 		//20ms任务轮询
 		if(F_20ms)
@@ -155,21 +114,19 @@ void main(void)
 			//扫描按键状态
 			HalKey_KeyScan();
 
-			//具体按键处理
-			App_KeyProcess();	
 
 			//三色背光
 			if( F_LED_Enable )
 				Light_RGB();
 
-			if( (eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Momorymode ))
+			if( (eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Memorymode ))
 			{
 				//3s背光倒计时
 				Led_CountDown_3s();
 			}
 
 			//自动关机
-			if (eMain_Task == Task_Momorymode ||eMain_Task == Task_ReadyMode || eMain_Task == Task_Setmode || eMain_Task == Task_InitMode || eMain_Task == Task_Unitmode  )  //||  eMain_Task == Task_ParamModifymode
+			if (eMain_Task == Task_Memorymode ||eMain_Task == Task_ReadyMode || eMain_Task == Task_Setmode || eMain_Task == Task_InitMode || eMain_Task == Task_Unitmode  )  //||  eMain_Task == Task_ParamModifymode
 				Auto_TurnOff();
 		}
 
@@ -179,8 +136,10 @@ void main(void)
 			F_50ms = 0;
 
 			//开机全显外都可以使能日期、时间、环温循环显示
-			if( F_DispNtc_Time_Date_En )
+			if( (eMain_Task == Task_Memorymode || eMain_Task == Task_ReadyMode || eMain_Task == Task_Testingmode) && (eTestmode_num != Insptectmode))
+			{
 				Disp_Time_Date_Ambient();
+			}
 			
 			//额温滚屏
 			if(F_Disp_Dash)
@@ -206,9 +165,11 @@ void main(void)
 			#endif
 
 			//开机全显外都可以使能闪烁
-			if( F_DispNtc_Time_Date_En )
+			if( (eMain_Task == Task_ReadyMode || eMain_Task == Task_Testingmode) && (eTestmode_num != Insptectmode))
+			{
 				Disp_Colon();
-#if Nation
+			}
+	#if Nation
 			//低电压闪烁
 			if( eMain_Task==Task_InitMode|| eMain_Task == Task_BondTestmode )//避免全显时闪烁
 			{
@@ -231,7 +192,7 @@ void main(void)
 					lcd_fullbat_clr();
 				}
 			}
-#endif
+	#endif
 			#if Func_Ble
 				//蓝牙超时时间累加
 				g_ble_timeout ++;
@@ -294,21 +255,32 @@ void main(void)
 					App_CaliMode();
 					break;
 
+				//距离校准模式任务
+				#if Distence_En
+				case Task_Discali:
+					App_Discali();
+					break;
+				#endif 
+
 				//绑定模式任务
 				case Task_BondTestmode:
 					App_BondTestMode();
 					break;
 
 				//参数调整模式任务
-				//case Task_ParamModifymode:
-				//	App_SetMode();
-				//	break;
-
+				#if ParamModif
+				case Task_ParamModifymode:
+					App_SetMode();
+					break;
+				#endif
 				//关机模式任务
-				case Task_Sleepmode:
-					if(eTestmode_num == Insptectmode )
-						Clr_All_Memory();				
+				case Task_Sleepmode:				
 					App_Sleep();
+					break;
+
+				//记忆模式任务
+				case Task_Memorymode:
+					App_Memory();
 					break;
 
 				//标配保留

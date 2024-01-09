@@ -55,256 +55,281 @@ uint8 g_voicenum;
 7、Ready模式检测io进入绑定、系数调整等；ok
 8、Ready模式检测耳套；ok
 9、长按开机、两次按下测量进入生产态；ok；
-**************************************************************************/
-void App_KeyProcess(void)
+**************************************************************************
+
+
+
+/**************************************************************************
+    函数名称：	void App_ReadymodeTKeyProcess(void)
+    函数功能：	Reaymode下测量键按下，开始测量
+    输入参数：	
+    输出参数：	无
+    返回值  ：	无
+    占用空间：	TBD
+****************************************************************************/
+void App_ReadymodeTKeyProcess(void)
 {
-    static int16 sTKey_Time_Count=0,sMKey_Time_Count = 0;
-    static char KEY_Mode_Save=0;
-    //ready模式使能
-    if(( eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Testingmode ))						//在ready模式下
+    if(uKeyPress.bits.TKeyPress && uKeyRelease.bits.TKeyRelease == 0  && eReadyTask_Sta == Ready_ReadyOk)
     {
-//------------------------------------测量键功能-------------------------------------	
-        if( Port_Test==0 && uKeyPress.bits.MKeyPress == 0 && (( eMain_Task == Task_ReadyMode )||( eMain_Task == Task_Testingmode )) )					//测量键处理部分,单次测量
+        #if Have_Voice_Func  //关闭语音
+            PlayStatueParam(2 , 0 , 0);
+            PlayStatueParam(1 , Play_Stop,0);
+        #endif
+
+        #if Distence_En				//带距离功能
+            LTR553_Init();			//初始化测距传感器
+        #endif
+        eReadyTask_Sta = Ready_DistanceCheck;
+    }
+
+
+    if((eTestmode_num == Insptectmode || eTestmode_num ==Blackbodymode) && uKeyHold.bits.TKeyHold)
+    {
+        eMain_Task = Task_Sleepmode;
+    }
+
+        //ER2报错长按测量键关机
+    if(uKeyHold.bits.TKeyHold && eReadyTask_Sta == Ready_DisEr2)
+    {
+        eMain_Task = Task_Sleepmode;
+        eSleepTask_Sta = Sleep_false;
+    }
+
+}
+
+//记忆模式下按测量键的功能
+void App_MemModeTKeyProcess(void) 
+{
+    if(uKeyPress.bits.TKeyPress  && eMain_Task == Task_Memorymode && eReadyTask_Sta == Ready_ReadyOk)
+    {
+        #if Have_Voice_Func  //关闭语音
+            PlayStatueParam(2 , 0 , 0);
+            PlayStatueParam(1 , Play_Stop,0);
+        #endif
+
+        #if Distence_En				//带距离功能
+            LTR553_Init();			//初始化测距传感器
+        #endif
+        eReadyTask_Sta = Ready_DistanceCheck;
+        eMain_Task = Task_ReadyMode;
+        g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
+        lcd_mem_clr();
+    }
+}
+
+/**************************************************************************
+    函数名称：	void App_SKeyProcess(void)
+    函数功能：	开启声音和关闭声音
+    输入参数：	
+    输出参数：	无
+    返回值  ：	无
+    占用空间：	TBD
+****************************************************************************/
+void App_SKeyProcess(void)
+{
+    if(Port_Set)
+    {
+        if(!uSetFlag.bits.Voiceflag)
         {
-            #if Focus_Distance
-                if( F_ReadyOk && sTKey_Time_Count==0)				//如果已经准备好了
-                {
-                    lcd_mem_clr();
-                    F_MemoryMode = 0;		//退出记忆模式标志位
-                    eReadyTask_Sta=Ready_NearObject;	//准备进入测量模式							
-                }
-                else if( sTKey_Time_Count==250 && (Blackbodymode == eTestmode_num || Insptectmode == eTestmode_num))//生产校验模式和黑体模式可以长按关机
-                {
-                    eMain_Task=Task_Sleepmode;
-                    sTKey_Time_Count =0;
-                }
+            #if Have_Voice_Func
+                PlayStatueParam(2 , 0 , 0);
+                PlayStatueParam(1 , Play_VolumeMax,0);
+                PlayStatueParam(1 , Play_Stop,0);
+                PlayStatueParam(1 , Play_Di,0);
             #else
-                if( F_ReadyOk && sTKey_Time_Count==0 && g_MotorSystick == 0 )				//如果已经准备好了
-                {
-
-                    #if Distence_En==1								//带距离功能
-                    LTR553_Init();			//初始化测距传感器
-                    #endif
-                    lcd_mem_clr();
-                    F_MemoryMode = 0;		//退出记忆模式标志位
-                    eReadyTask_Sta=Ready_NearObject;	//准备进入测量模式							
-                    if( uSetFlag.bits.Voiceflag==1 )
-                    {
-                        #if Have_Voice_Func
-                        PlayStatueParam(2 , 0 , 0);
-                        AM5BA_Send_Cmd(LL_Stop, SS_Stop, Nodata); //发送命令强制打断，防止出现语音播报时测量
-                        #endif
-                    }	
-                }
-                else if( sTKey_Time_Count==250 )
-                {
-                    eMain_Task=Task_Sleepmode;
-                    sTKey_Time_Count =0;
-                }
+                BZ_Beep125();
             #endif
-
-            sTKey_Time_Count++;							//20ms时基
-            Auto_TurnOff_Time_Sel();					//按下关机时间清0				
+            Auto_TurnOff_Time_Sel();
         }
-        else
+        uSetFlag.bits.Voiceflag = 1;
+        lcd_voice_en();				//显示喇叭
+    }
+    else
+    {
+        if(uSetFlag.bits.Voiceflag)
         {
-            sTKey_Time_Count =0;
-            /************* 声音拨动开关 *****************/
-            if(Port_Set)
+            #if Have_Voice_Func
+                PlayStatueParam(2 , 0 , 0);
+                PlayStatueParam(1 , Play_Stop,0);
+                App_PlayVoice3();
+            #endif
+            Auto_TurnOff_Time_Sel();
+        }
+        uSetFlag.bits.Voiceflag = 0;
+        lcd_voice_clr();				//关闭喇叭
+    }
+
+}
+
+//清除按键抬起标志位
+void App_KeysReleaseClear(void)
+{
+    //清除测试键抬起标志位
+    if(!uKeyPress.bits.TKeyPress)
+    {
+        uKeyRelease.bits.TKeyRelease = 0;
+    }
+    //清除记忆键抬起标志位
+    if(!uKeyPress.bits.MKeyPress)
+    {
+        uKeyRelease.bits.MKeyRelease = 0;
+    }
+    //清除设置键抬起标志位
+    if(!uKeyPress.bits.SKeyPress)
+    {
+        uKeyRelease.bits.SKeyRelease = 0;
+    }   
+}   
+
+
+/**************************************************************************
+    函数名称：	void App_MKeyProcess(void)
+    函数功能：	记忆键，短按进入记忆。第一次进记忆长按3秒切换模式，长按8秒进入黑体
+    输入参数：	
+    输出参数：	无
+    返回值  ：	无
+    占用空间：	TBD
+****************************************************************************/
+void App_MKeyProcess(void)
+{
+    static int KEY_Forehead_Obj_Save = 0; //额温和物温切换标志
+    static int KEY_Blackbody_Save = 0;	
+    if(eReadyTask_Sta == Ready_DisEr2)
+    {
+        KEY_Forehead_Obj_Save = 0;
+    }
+    //记忆键按下进入记忆模式
+    if(uKeyPress.bits.MKeyPress && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk  )
+    {
+        eMain_Task = Task_Memorymode;
+        KEY_Forehead_Obj_Save = 0;
+    }
+    else if(uKeyHold.bits.MKeyHold && KEY_Forehead_Obj_Save == 0)
+    {
+        KEY_Forehead_Obj_Save = 2;
+        uKeyPress.bits.MKeyPress = 0;
+        uKeyRelease.bits.MKeyRelease = 0;
+    }
+    if(uKeyRelease.bits.MKeyRelease)
+    {
+        KEY_Forehead_Obj_Save = 1;
+        KEY_Blackbody_Save = 0;
+        HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+    }
+
+    if((eTestmode_num == Insptectmode || eTestmode_num ==Blackbodymode) && uKeyHold.bits.MKeyHold)
+    {
+        KEY_Forehead_Obj_Save = 0;
+        KEY_Blackbody_Save = 0;
+        HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+    }
+
+    //生产和黑体模式下，长按测量键关机
+    if((eTestmode_num == Insptectmode || eTestmode_num ==Blackbodymode) && uKeyHold.bits.TKeyHold)
+    {
+        eMain_Task = Task_Sleepmode;
+    }
+    //第一次进记忆并长按,为额温和物温切换
+    if( KEY_Forehead_Obj_Save == 2 && KEY_Blackbody_Save == 0 && eTestmode_num !=Insptectmode && eTestmode_num !=Blackbodymode)
+    {
+        KEY_Forehead_Obj_Save = 1;//额温和物温切换完成后为1
+        KEY_Blackbody_Save = 1;
+        HalKey_Set_KeyMode(Func_Super_Long, &sModeKey);	//测量键设为超长按
+        uKeyHold.bits.MKeyHold = 0;
+        sModeKey.g_Key_Hold_cnt = 0;//重新计数
+        #if Func_Obj
+        if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) && eReadyTask_Sta == Ready_ReadyOk )
+        {
+            Disp_Testing();
+            if( eTestmode_num == Objectmode )
             {
-                if(!uSetFlag.bits.Voiceflag)
-                {
-                    #if Have_Voice_Func
-                        PlayStatueParam(2 , 0 , 0);
-                        PlayStatueParam(1 , Play_VolumeMax,0);
-                        PlayStatueParam(1 , Play_Stop,0);
-                        PlayStatueParam(1 , Play_Di,0);
-                    #else
-                        BZ_Beep125();
-                    #endif
-                    Auto_TurnOff_Time_Sel();
-                }
-                uSetFlag.bits.Voiceflag = 1;
-                lcd_voice_en();				//显示喇叭
+                eTestmode_num = Foreheadmode;
+                lcd_forehead_en();	//清除额温标志
+                lcd_obj_clr();		//清除物温标志					
             }
             else
             {
-                if(uSetFlag.bits.Voiceflag)
-                {
-                    #if Have_Voice_Func
-                        PlayStatueParam(2 , 0 , 0);
-                        PlayStatueParam(1 , Play_Stop,0);
-                        App_PlayVoice3();
-                    #endif
-                    Auto_TurnOff_Time_Sel();
-                }
-                uSetFlag.bits.Voiceflag = 0;
-                lcd_voice_clr();				//关闭喇叭
+                eTestmode_num = Objectmode;
+                lcd_forehead_clr();	//清除额温标志
+                lcd_obj_en();		//清除物温标志					
             }
-
-            /************ 模式键 ***********************/           
-            if( uKeyPress.bits.MKeyPress  && 0 == F_MemoryMode && 0 == uKeyHold.bits.MKeyHold)   //如果设置按键按下
-            {
-                F_MemoryMode = 1;					//置进入记忆模式标志位
-                uErrFlag.g_ErrFlag = 0;				//清错误标志位
-                F_ReadyOk = 1;						//保证不会刷屏和哔哔
-                eReadyTask_Sta = Ready_WaitReady;	//保证能够进行通道切换。
-                HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为长按                    
-                KEY_Mode_Save =0;	     
-                uKeyRelease.bits.MKeyRelease = 0;                             
-            }
-            else if( uKeyPress.bits.MKeyPress && KEY_Mode_Save == 0  && uKeyHold.bits.MKeyHold && Blackbodymode != eTestmode_num && Insptectmode != eTestmode_num)
-            {
-                KEY_Mode_Save = 2;
-                uKeyPress.bits.MKeyPress = 0;
-                uKeyRelease.bits.MKeyRelease = 0;
-                sMKey_Time_Count++;
-            }
+            Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
+            LED_CloseAll();
+            #if Func_LED_White
+                LED_White_En();
+            #else
+                LED_White_Dis();
+                LED_Green_En();		//开启绿光
+            #endif
+            g_3s_Count = CountDown_3s;	//开启背光3s倒计时
+            g_50ms_Count = DispTime_Init;
             
-            if(uKeyRelease.bits.MKeyRelease)
+            eMain_Task = Task_ReadyMode;
+            eReadyTask_Sta = Ready_NoRefresh;      //等待时间到后不需要更新显示
+            if( uSetFlag.bits.Voiceflag)
             {
-                KEY_Mode_Save = 1;
-            }
-
-            if(sMKey_Time_Count)
-            {
-                sMKey_Time_Count++;
-                if(0 == uKeyHold.bits.MKeyHold)
-                    sMKey_Time_Count = 0;
-                if(sMKey_Time_Count >250)
-                {
-                    sMKey_Time_Count = 0;
-                    Clr_Disp();
-                    lcd_point_en();	//显示小数点
-                    if( uSetFlag.bits.Voiceflag )
-                    {
-                        #if Have_Voice_Func
-                            PlayStatueParam(2 , 0 , 0);
-                            PlayStatueParam(1 , Play_Stop,0);
-                            PlayStatueParam(1 , Play_Di,0);
-                        #else
-                            BZ_Beep400();
-                            BZ_Beep400();
-                            BZ_Beep400();
-                        #endif
-                    }
-                    else
-                    {
-                        #if Vibration
-			                g_MotorSystick =Vibration_time;
-                        #endif
-                    }
-                    while( !Port_Mode );	//等待释放进入
-                    Disp_CAL();	//显示CAL表示进入黑体模式
-                    Delay10ms(100);
-                    Disp_Code(Soft_Code);	//显示程序编码
-                    Delay10ms(100);
-                    Disp_Version(Soft_External_Version);	//显示对外程序版本
-                    // #if !Screen_Time //国内屏增加版本显示
-                    // Disp_Version(Soft_External_Version);	//显示对外程序版本
-                    // Delay10ms(100);
-                    // #endif
-                    Delay10ms(100);
-                    HalKey_KeyClr();
-                    #if Func_Ble
-                    eBle_Sta = Ble_Disable;	
-                    F_Ble_En = Disable;
-			        F_Ble_Blink = Disable;	//关闪烁
-                    #endif
-                    F_Enter_Get_Ntc = 0;	//某些模式会只采集tp故必须切回ntc采集
-                    eTestmode_num = Blackbodymode;	//代表进入黑体模式
-                    eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态
-                    eMain_Task = Task_ReadyMode;
-                    eReadyTask_Sta = Ready_Init;	//进入ready模式
-                }
-            }
-            if( KEY_Mode_Save==2 )
-            {
-                #if Func_Obj
-                    //按下设置键，耳温、额温互相切换
-                    if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) )
-                    {
-                        uKeyHold.bits.MKeyHold = 0;
-                        //uKeyRelease.bits.MKeyRelease = 1;
-                        Disp_Testing();
-                        if( eTestmode_num == Objectmode )
-                        {
-                            eTestmode_num = Foreheadmode;
-                            lcd_forehead_en();	//清除额温标志
-                            lcd_obj_clr();		//清除物温标志					
-                        }
-                        else
-                        {
-                            eTestmode_num = Objectmode;
-                            lcd_forehead_clr();	//清除额温标志
-                            lcd_obj_en();		//清除物温标志					
-                        }
-                        //切换模式，各标志位初始化
-                        F_FirstBroadcast = 0;
-                        F_DispNtc_Time_Date_En = 1;		//使能显示环温、日期、时间(记忆序号显示时会禁用)
-                        g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
-                        F_Enter_Get_Ntc = 0;	//重新采集ntc
-                        F_MemoryMode = 0;	//退出记忆模式（可能）
-                        F_ReadyOk = 0;		//置未准备好标志位
-                        F_Disp_Ready = 1;	//置刷新_ _._标志位
-                        F_ReadyWait = 1;	//置立即进入Readywait标志位
-                        uErrFlag.g_ErrFlag = 0;	//清除所有错误
-                        eMain_Task == Task_ReadyMode;
-                        eReadyTask_Sta = Ready_NtcMeas;
-                        LED_CloseAll();
-                        #if Func_LED_White
-                            LED_White_En();
-                        #else
-                            LED_White_Dis();
-                        #endif
-                        g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-                        if(  uSetFlag.bits.Voiceflag==1)
-                        {
-                            #if Have_Voice_Func
-                                PlayStatueParam(2 , 0 , 0);
-                                PlayStatueParam(1 , Play_Stop,0);
-                                PlayStatueParam(1 , Play_Di,0);
-                                    //eAMK_PlayStatus = Play_Di;
-                                
-                            #else
-                                BZ_Beep50();
-                                BZ_Beep50();		//蜂鸣2声
-                            #endif						
-                        }
-                    }
+                #if Have_Voice_Func
+                    PlayStatueParam(2 , 0 , 0);
+                    PlayStatueParam(1 , Play_Stop,0);
+                    PlayStatueParam(1 , Play_Di,0);
+                    App_PlayVoice3();
                 #else
-                    uKeyHold.bits.MKeyHold = 0;
-                    //切换模式，各标志位初始化                  
-                    F_MemoryMode = 0;	//退出记忆模式（可能）
-                    //F_ReadyOk = 0;		//置未准备好标志位
-                    //F_Disp_Ready = 1;	//置刷新_ _._标志位
-                    //F_ReadyWait = 1;	//置立即进入Readywait标志位
-                    uErrFlag.g_ErrFlag = 0;	//清除所有错误
-                    LED_CloseAll();
-                #endif	
-                KEY_Mode_Save =0;
+                    BZ_Beep50();
+                    BZ_Beep50();		//蜂鸣2声
+                #endif						
             }
         }
+        #endif
     }
-
-//增加距离校准新进入方式
-    if(( eMain_Task == Task_InitMode )&&( eInitTask_Sta != Init_Set))
-        if(Port_Set)
+    //额温切换到物温后
+    if(KEY_Blackbody_Save == 1 && uKeyHold.bits.MKeyHold)
+    {
+        HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+        KEY_Forehead_Obj_Save = 0;
+        KEY_Blackbody_Save = 0;
+        //进入黑体
+        Clr_Disp();
+        lcd_point_en();	//显示小数点
+        if( uSetFlag.bits.Voiceflag )
         {
-            if(!uSetFlag.bits.Voiceflag)
-            {
-                g_voicenum++;
-            }
-            uSetFlag.bits.Voiceflag = 1;
+            #if Have_Voice_Func
+                PlayStatueParam(2 , 0 , 0);
+                PlayStatueParam(1 , Play_Stop,0);
+                PlayStatueParam(1 , Play_Di,0);
+            #else
+                BZ_Beep400();
+                BZ_Beep400();
+                BZ_Beep400();
+            #endif
         }
         else
         {
-            if(uSetFlag.bits.Voiceflag)
-            {
-                 g_voicenum++;
-            }
-            uSetFlag.bits.Voiceflag = 0;
+            #if Vibration
+                g_MotorSystick =Vibration_time;
+            #endif
         }
+        while( !Port_Mode );	//等待释放进入
+        Disp_CAL();	//显示CAL表示进入黑体模式
+        Delay10ms(100);
+        Disp_Code(Soft_Code);	//显示程序编码
+        #if !Screen_Time //有时间的屏，不需要等待。
+        Delay10ms(100);
+        #endif
+        Disp_Version(Soft_External_Version);	//显示对外程序版本
+        Delay10ms(100);
+        HalKey_KeyClr();
+        Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换	//某些模式会只采集tp故必须切回ntc采集
+        #if Func_Ble
+        eBle_Sta = Ble_Disable;	
+        F_Ble_En = Disable;
+        F_Ble_Blink = Disable;	//关闪烁
+        #endif
+        eTestmode_num = Blackbodymode;	//代表进入黑体模式
+        eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态
+        eMain_Task = Task_ReadyMode;
+        eReadyTask_Sta = Ready_Init;	//进入ready模式
+    }
+
 }
 
 /**************************************************************************
@@ -446,6 +471,10 @@ void HalKey_Set_KeyMode(uint8 function, strKey *sKey )
         case Func_Long:
             sKey->g_KeyFun &= ~En_Cp;	//非加速按
             sKey->g_Key_preset_cnt = CNT_LongPress;
+            break;
+        case Func_Super_Long:
+            sKey->g_KeyFun &= ~En_Cp;	//非加速按
+            sKey->g_Key_preset_cnt = CNT_SuperLongPress;
             break;
         case Func_Short_Continue:
             sKey->g_KeyFun |= En_Cp; 	//加速按

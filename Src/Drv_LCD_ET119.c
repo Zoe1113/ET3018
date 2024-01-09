@@ -673,7 +673,7 @@ void Disp_Unit(void)
 占用空间:	TBD
 备    注:	生产检验模式、黑体模式使用
 **************************************************************************/
-/*void Disp_ModeSign(void)
+void Disp_ModeSign(void)
 {
     lcd_forehead_clr();	//清除额温标志
     lcd_obj_clr();		//清除物温标志
@@ -689,7 +689,7 @@ void Disp_Unit(void)
             lcd_obj_en();
             break;
     }
-}*/
+}
 
 /**************************************************************************
 函数名称:	void Clr_ModeSign(void)

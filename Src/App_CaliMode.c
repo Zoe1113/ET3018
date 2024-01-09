@@ -44,18 +44,17 @@ void App_CaliMode(void)
             LED_CloseAll();
             F_CaliDis_Flag = 0;
             //关闭时间、关闭闪烁
-            F_DispNtc_Time_Date_En = 0;
             Disp_Ab();
             Tone_Init();
             Delay10ms(100);
-            F_Enter_Get_Ntc = 0;
             //FGIE = 0;	//关闭总中断
+            Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
             do
             {
                 if( Get_Ntc_Count() )
                 {
                     Ntc_Caculate();
-                    NtcTable_Check();
+                    NtcTableWider_Check();
                     if( uErrFlag.bits.Er2 )
                     {
                         Disp_ErN(2);
@@ -154,83 +153,9 @@ void App_CaliMode(void)
             }
             break;
 
-        //5cm的距离矫正
-        case Cail_Dis:
-            F_CaliDis_Flag = 1;
-            Disp_JLI();					//显示距离
-            LTR553_Init();
-            Delay10ms(100);
-            Clr_Disp();
-            do
-            {
-                distance_get = LTR553_Disval_back();
-                Disp_Text_num(distance_get);
-                Delay10ms(10);
-            }while( Port_Test );
-            g_Distance = LTR553_Disval_Cail();
-            Clr_Disp();
-            Disp_PAS();
-            Disp_Text_num(g_Distance);	
-            Tone_Init();
-            LTR553_DisInit();
-            Delay10ms(100);
-            //有错直接跳到错误处理状态
-            if(( g_Distance<50 ) || ( g_Distance>1800 ) )
-            {
-                Clr_Disp();
-                Disp_ErN(9);
-                eCaliTask = Cali_Err;	
-            }	
-            else
-            {
-                eCaliTask = Cali_Store;
-            }
-                
-            break;
-
         //存储校准值和校验和
         case Cali_Store:
-            I2C_masterInit();
-            g_CheckSum = 0x00;
-
-            g_CheckSum += g_Cali25TP >> 8;
-            I2C_Byte_W(I2C_Add_Cali25TP, g_Cali25TP >> 8);
-            Delay1ms(5);
-
-            g_CheckSum += g_Cali25TP ;
-            I2C_Byte_W(I2C_Add_Cali25TP + 1, g_Cali25TP);
-            Delay1ms(5);
-
-            g_CheckSum += g_Cali37Data >> 8;
-            I2C_Byte_W(I2C_Add_Cali37TP, g_Cali37Data >> 8);
-            Delay1ms(5);
-
-            g_CheckSum += g_Cali37Data;
-            I2C_Byte_W(I2C_Add_Cali37TP + 1, g_Cali37Data);
-            Delay1ms(5);
-
-            g_CheckSum +=g_Cali41Data >> 8;
-            I2C_Byte_W(I2C_Add_Cali41TP, g_Cali41Data >> 8);
-            Delay1ms(5);
-
-            g_CheckSum += g_Cali41Data;
-            I2C_Byte_W(I2C_Add_Cali41TP + 1, g_Cali41Data);
-            Delay1ms(5);
-
-            g_CheckSum +=g_Distance >> 8;
-            I2C_Byte_W(Distance_5cm, g_Distance >> 8);
-            Delay1ms(5);
-            g_CheckSum += g_Distance;
-            I2C_Byte_W(Distance_5cm + 1, g_Distance);
-            Delay1ms(5);
-
-            I2C_Byte_W(I2C_Add_CheckSum, g_CheckSum);
-            Delay1ms(5);
-
-            //检查校验和是否正确，如果错误显示Er5
-            Param_Check();
-            I2C_Disable();
-
+            Param_Calistore();
             eCaliTask = Cali_End;	//默认正常退出
 
             if( F_CaliDis_Flag==0 )				//在校温模式需要检查错误，否则直接退出
@@ -278,13 +203,19 @@ void App_CaliMode(void)
             eCaliTask = Cali_Ntc;			//恢复当前任务以便下回从第一个任务开始
             eMain_Task = Task_ReadyMode;	//回到ready主任务模式
             eReadyTask_Sta = Ready_Init;
-            F_Enter_Get_Ntc = 0;
+            Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
             if(F_CaliDis_Flag)
             {
                 eMain_Task = Task_Sleepmode;
             }				
             else
+            {
+                Auto_TurnOff_Time_Sel();
                 eTestmode_num = Insptectmode;	//跳转到生产模式
+                Clr_All_Memory();   //进入生产模式清除记忆
+                uSetFlag.bits.Unit = Unit_C;	//进入检验态默认C
+            }
+                
             F_CaliDis_Flag = 0 ;
             break;
 

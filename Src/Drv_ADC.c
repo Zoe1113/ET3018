@@ -15,7 +15,7 @@
 int16 g_AdcData;		//ADC输出缓冲区高字节
 uint8 g_AdcCount;		//ADC计数单元
 int32 g_AdcSum;			//ADC COUNT之和的高字节
-bit F_Enter_Get_Ntc;	//进入S_Get_Ntc标志位
+
 
 /**************************************************************************
 函数名称：	Drv_Adc_Init()
@@ -134,36 +134,23 @@ int8 Get_Adc_SingleRead( void )
 备    注：	本写法非死循环写法
 **************************************************************************/
 uint8 Get_Ntc_Count(void)
-{
-    static bit F_NtcChannel;		//ntc通道切换标志位
-
-    //首次进入默认AI2_ACM通道
-    if( !F_Enter_Get_Ntc )
-    {
-        Drv_Adc_Init();
-        Drv_Adc_Channel_Set(AI2_ACM);
-        F_NtcChannel = 0;
-        F_Enter_Get_Ntc = 1;
-    }
-
-    //当完成当前通道采样则切换到下一个通道
-    if( Get_Adc_Avg() )
-    {
-        if( !F_NtcChannel )
-        {
-            g_AIN2Count = g_AdcSum;
-            Drv_Adc_Channel_Set(AI1_ACM);
-            F_NtcChannel = 1;
-        }
-        else
+{ 
+	//当完成当前通道采样则切换到下一个通道
+	if( Get_Adc_Avg() )
+	{
+		if( CHS ==  AI2_ACM)
+		{
+			g_AIN2Count = g_AdcSum;
+			Drv_Adc_Channel_Set(AI1_ACM); 
+		}
+        else    //这里不能时if判断，否则会直接返回1，AI1_ACM通道采集失败
         {
             g_AIN1Count = g_AdcSum;
-            Drv_Adc_Channel_Set(AI2_ACM);
-            F_NtcChannel = 0;
-            return 1;	//完整的一轮采集
+			Drv_Adc_Channel_Set(AI2_ACM);
+			return 1;	//完整的一轮采集
         }
-    }
-    return 0;
+	}
+	return 0;
 }
 
 /**************************************************************************
@@ -224,3 +211,58 @@ uint8 Get_Adc_Avg(void)
         return 0;
     }
 }
+
+/**************************************************************************
+函数名称：	void Adc_Channel_Init(bit cmd)
+函数功能：	ADC初始化和通道切换
+输入参数：	ChannelSwitch   通道选择：NTCTOTP 或者 TPTONTC
+输出参数：	无
+返回值  ：	无
+占用空间：	TBD
+**************************************************************************/
+void Adc_Channel_Init(bit ChannelSwitch)
+{
+    if(ChannelSwitch == NTCTOTP)
+    {
+        Drv_PGA_Init(Adc_PGA_Gain);
+        Drv_Adc_Channel_Set(AI3_AI4);
+    }
+    else
+    {
+        Drv_Adc_Init();
+        Drv_Adc_Channel_Set(AI2_ACM);
+    }
+}
+
+//实时采集NTC
+void ReadyMode_NtcMeas(void)
+{
+#if ET_FT != 1
+    if ((eTestmode_num == Earmode) && (eReadyTask_Sta == Ready_ReadyOk)  && !uErrFlag.bits.Er2)
+    {
+        if( Get_Adc_SingleRead() )
+        {
+            g_AdcCount ++;
+            Get_Ear_Tp_Max(g_AdcData);
+        }
+    }
+    else
+#endif
+    {
+        if( Get_Ntc_Count() )
+        {
+            Ntc_Caculate();
+            NtcTable_Check();
+            if( eTestmode_num == Insptectmode )
+            {
+                NtcTableWider_Check();
+            }
+            NtcTable_Find();
+        }
+
+    }
+    
+}
+
+
+

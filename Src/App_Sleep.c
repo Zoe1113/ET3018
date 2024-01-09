@@ -24,16 +24,23 @@ void App_Sleep(void)
             //如果进入过检验模式或黑体模式，则需初始化
             if( eTestmode_num == Insptectmode)
             {
-                eTestmode_num = Foreheadmode;
-                CF_Check();	//单位状态确认
+                eTestmode_num = Foreheadmode; //防止生产模式关机后直接进入设置模式自动关机时间错误
+                Set_Reset();    //重置日期设置
+                CF_Check();     //重置单位设置
+	            Clr_All_Memory(); //清除记忆
             }
+            //如果进入过检验模式或黑体模式，则需初始化
+			if( eTestmode_num == Blackbodymode )
+			{
+                eTestmode_num = Foreheadmode; //防止生产模式关机后直接进入设置模式自动关机时间错误
+			}
             //主要变量初始化（错误清0）
             uStaFlag.g_StatusFlag = 0;
             uErrFlag.g_ErrFlag = 0;
             F_Er2_First = 0;
             g_MotorSystick =0;
             High_Precision_Flag = 0;
-
+            Er2_Display_Sound(RESET);
             //各任务状态初始化
             eReadyTask_Sta = Ready_Init;
             eInitTask_Sta = Init_Set;
@@ -45,21 +52,18 @@ void App_Sleep(void)
                     F_FirstBroadcast = 0;
                     PlayStatueParam(2 , 0 , 0);
                     PlayStatueParam(1 , Play_Stop,0);
-                    /*eAMK_PlayStatus = Play_Stop;
-                    App_PlayVoice3();*/
                 #endif				
             }
 
             //记忆状态初始化
-            F_MemoryMode = 0;
             F_Mem_FirstEnter = 0;
             //时间、日期、环温循环清0
-            F_DispNtc_Time_Date_En = 0;
             F_FirstEnter_SetMode = 0;
-
-            Drv_BZ_Disable();
-            eBeep_Status = Stop_beep;	//关蜂鸣
+            #if !Have_Voice_Func
+                Drv_BZ_Disable();
+            #endif
             LED_CloseAll();	//关背光
+
             Disp_OFF();
             Delay10ms(50);
             Clr_Disp();
@@ -70,37 +74,23 @@ void App_Sleep(void)
 
         //等待按键释放
         case Sleep_waitkey:     	//如果关机时长按测量键，进入黑体
-//#if !Focus_Distance
-//            if ( uKeyPress.bits.TKeyPress )
-//            {
-//                L_TestPressTime++;
-//                if( L_TestPressTime>700 )
-//                {
-//                    uKeyPress.bits.TKeyPress = 0;
-//                    L_TestPressTime = 0;
-//                    Clr_Disp();
-//					Disp_JLI();
-//					Cail_Dis_Set();
-//					eMain_Task = Task_Calimode;	
-//                    eSleepTask_Sta = Sleep_false;
-//                    while(!Port_Test);
-//                }
-//            }
-//            else
-//            {
-//                L_TestPressTime =0;
-//                eSleepTask_Sta = Sleep_true;
-//                //Port_Ble_En = 1;  //蓝牙断电，失能
-//                Port_Power = 1;  //蓝牙断电，失能
-//            }
-//#else
-            eSleepTask_Sta = Sleep_true;
-//#endif
-            break;
 
+        if( uKeyPress.bits.TKeyPress || uKeyPress.bits.MKeyPress)
+        {
+           
+        }
+        else
+        {
+            eSleepTask_Sta = Sleep_true;
+        }
+        break;
 
         //完全关机状态
         case Sleep_true:
+            #if Distence_En				//带距离功能
+                 LTR553_DisInit();//关闭测距
+            #endif
+       
             Drv_UartTX_Disable();	//关UART功能
             I2C_Disable();		//关I2C
             GPIO_PowerDown();	//IO口省电设置
@@ -280,16 +270,14 @@ void App_Sleep(void)
             eMain_Task = Task_InitMode;
             eTestmode_num = Foreheadmode;	//开机进入额温模式
             Port_Ble_En = 0;  //蓝牙使能准备
-            HalKey_Set_KeyMode(Func_Short_Long, &sTestKey);	//测量键设为短长按
+            HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
             HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
             #if Have_Voice_Func
                 AM5BA_SPI_Init();
                 AM5BA_Power_Enable();
                 PlayStatueParam(2 , 0 , 0);
-                //PlayStatueParam(1 , Play_VolumeMax,0);
                 PlayStatueParam(1 , Play_Stop,0);
-                /*eAMK_PlayStatus = Play_VolumeMax;
-                App_PlayVoice3();*/
+
             #endif
             break;
         default:

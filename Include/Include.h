@@ -6,7 +6,7 @@
 #include "stdlib.h"
 #include "Main.h"
 #include "App_Core.h"
-#include "App_BleMode.h"
+#include "App_BleMode06.h"
 
 #include "App_BondTestMode.h"
 #include "App_ReadyMode.h"
@@ -37,5 +37,6 @@
 #include "Drv_GPIO.h"
 #include "Drv_LVD.h"
 #include "Drv_Distance.h"
+#include "App_Discailmode.h"
 
 #endif

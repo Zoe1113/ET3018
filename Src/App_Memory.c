@@ -46,7 +46,9 @@ uint8  First_Voice=0;
 void App_Memory(void)
 {
     int16 L_Temp;
-    
+    App_MKeyProcess();
+    App_MemModeTKeyProcess();
+    App_SKeyProcess();
     //首次进入吗？
     if(F_Mem_FirstEnter==0)
     {
@@ -60,7 +62,11 @@ void App_Memory(void)
         if( First_Voice==0 )
         {
             if(  uSetFlag.bits.Voiceflag==1 )
-                    BZ_Beep50();	
+            {
+               #if !Have_Voice_Func
+                    BZ_Beep50();
+                #endif	
+            }
                 First_Voice = 1;
         }
         lcd_obj_clr();										//清除物温标志
@@ -68,12 +74,13 @@ void App_Memory(void)
         F_MemNo_Disp = 0;		//清记忆值刷新标志位
         F_Mem_Disp = 0;
 
-//        PlayStatueParam(1 , Play_Stop,0);        
-//        Disp_MemNo();
         #if Have_Voice_Func
             PlayStatueParam(2 , 0 , 0);  
         #endif
         LED_CloseAll();
+        #if Func_LED_White
+            LED_White_En();
+        #endif
         g_3s_Count = CountDown_3s;	//开启背光3s倒计时
         Auto_TurnOff_Time_Sel();
 
@@ -85,7 +92,11 @@ void App_Memory(void)
         if( First_Voice==0 )
         {
             if(  uSetFlag.bits.Voiceflag==1 )
+            {
+               #if !Have_Voice_Func
                     BZ_Beep50();
+                #endif	
+            }
                 First_Voice = 1;
         }
         lcd_obj_clr();										//清除物温标志
@@ -111,7 +122,7 @@ void App_Memory(void)
             #endif
         #endif
         Auto_TurnOff_Time_Sel();
-
+        g_3s_Count = CountDown_3s;	//开启背光3s倒计时
 //       uKeyPress.bits.MKeyPress = 0;
 //       if( First_Voice==0 )
 //       {	
@@ -211,7 +222,7 @@ static void Disp_MemNo(void)
         if(  uSetFlag.bits.Voiceflag ==1 )
         {
             #if Have_Voice_Func
-            PlayStatueParam(2 , 0 , 0);
+                PlayStatueParam(2 , 0 , 0);
                 PlayStatueParam(1 , Play_Stop,0);
                 PlayStatueParam(1 , Play_NoMem,0);
                 /*eAMK_PlayStatus = Play_Stop;
@@ -234,7 +245,6 @@ static void Disp_MemNo(void)
         i = g_MemTotalNo - g_MemCount ;
 
         //显示记忆序号
-        F_DispNtc_Time_Date_En = Disable;
         Clr_Disp();
         #if Func_Ble
         if( !Port_Ble_Link && (eTestmode_num == Foreheadmode || eTestmode_num == Objectmode))
@@ -331,10 +341,7 @@ static int16 Disp_Mem(void)
 
         //显示记忆值
         g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
-        if( eTestmode_num != Insptectmode )
-        {
-            F_DispNtc_Time_Date_En = Enable;
-        }
+
         L_Temp = CToF(L_Temp);
 
         #if Screen_Time

@@ -195,12 +195,11 @@ void GPIO_PowerDown( void )
 {
 	//SDA/SCL输出为0(因为采用的是硬体I2C),按键输入上拉高电平,XIN/XOUT输入不上拉0,E2供电口输出不上拉0
 	//0: input mode, 1: output mode
-	P0M = 0x0C;			//0b00101100
+	P0M = 0x0E;			//0b00101110
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P0UR = 0x33;		//0b00110011
 	//0: low level, 1: high level
-	P0 = 0x3F;			//0b00110011
-
+	P0 = 0x3D;			//0b00111101
 #if !Func_Ble
 	//BLE_BUSY输出0,BZ不上拉输出0,MISO/MOSI/SCK/TX均输出不上拉低电平,CE输出上拉高电平
 	//0: input mode, 1: output mode

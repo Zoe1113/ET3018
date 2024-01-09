@@ -52,7 +52,6 @@ void Time_Creat_20ms_50ms(void)
 	if(g_10ms_Count%5 == 0)
 	{
 		F_50ms = 1;
-		g_10ms_Count = 0;
 	}
 }
 
@@ -207,7 +206,7 @@ void Disp_Time_Date_Ambient(void)
 	g_50ms_Count ++;
 
 	//记忆模式非空时日期/时间循环显示
-	if( F_MemoryMode && !F_MemNull )
+	if( eMain_Task == Task_Memorymode && !F_MemNull && !uKeyPress.bits.MKeyPress)
 	{
 		F_Colon_Blink = Disable;
 		switch(g_50ms_Count)
@@ -227,7 +226,7 @@ void Disp_Time_Date_Ambient(void)
 	}
 
 	//当测量准备好时，或，当记忆为空时，日期时间循环3s显示
-	if( ( eMain_Task == Task_ReadyMode && F_MemoryMode == 0 ) || ( F_MemoryMode && F_MemNull ) || eMain_Task == Task_Testingmode )
+	if( ( eMain_Task == Task_ReadyMode) || (eMain_Task == Task_Testingmode ))
 	{
 		switch(g_50ms_Count)
 		{
@@ -349,7 +348,7 @@ void Update_SysTime(void)
 							g_Month = 1;
 							g_Year ++;
 							if( g_Year > 2099 )
-								g_Year = 2019;
+								g_Year = Default_Year;
 						}
 					}
 				}

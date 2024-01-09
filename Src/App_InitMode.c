@@ -18,7 +18,6 @@ void App_InitMode(void)
         //初始化设置
         case Init_Set:
             g_voicenum = 0 ;
-            F_MemoryMode =0;
             //LVD_Init();		//低电压设置
 
             Drv_Adc_Init();	//AD设置
@@ -33,30 +32,7 @@ void App_InitMode(void)
             eInitTask_Sta = Init_Disp;
 
             //EEPROM参数校验(如果校验和识别码都错则初始化数据，如果仅校验和错误则报错)
-            //EEPROM参数校验(Er5无法启动语音播报，因为语种可能未读出)
-            Param_Check();
-            if( uErrFlag.bits.Er5 )
-            {
-                if( uStaFlag.bits.Identify )
-                {
-                    Param_Init();
-                    Param_Check();
-                    if( uErrFlag.bits.Er5 )
-                    {
-                        Clr_Disp();
-                        Disp_ErrMsg();	//显示错误信息
-                        Auto_TurnOff_Time_Sel();	//关机时间选择
-                        eInitTask_Sta = Init_Err;
-                    }
-                }
-                else
-                {
-                    Clr_Disp();
-                    Disp_ErrMsg();	//显示错误信息
-                    Auto_TurnOff_Time_Sel();	//关机时间选择
-                    eInitTask_Sta = Init_Err;
-                }
-            }
+            Parm_AutoCheck();
             Voice_Check();//声音拨动开关状态确认
 
             break;
@@ -64,8 +40,8 @@ void App_InitMode(void)
         //全显蜂鸣，并读取参数（实测500ms）
         case Init_Disp:
             //低电压检测
-            //LVD_Chk();
             LBD_Chk();
+            
             if( uStaFlag.bits.LowBat )
             {
                 Clr_Disp();
@@ -77,7 +53,6 @@ void App_InitMode(void)
                     #if Have_Voice_Func
                         PlayStatueParam(2 , 0 , 0);
                         PlayStatueParam(1 , Play_Lowbat,0);
-                        //eAMK_PlayStatus = Play_Lowbat;
                     #endif					
                 }
 
@@ -86,22 +61,17 @@ void App_InitMode(void)
             {
                 Disp_All();
                 F_LED_Enable = Enable;	//开启背光
-                
                 lcd_voice_en();				//显示喇叭
-
                 if(  uSetFlag.bits.Voiceflag ==1 )
                 {
                     #if Have_Voice_Func
                     PlayStatueParam(2 , 0 , 0);
                     PlayStatueParam(1 , Play_VolumeMax,0);
                     PlayStatueParam(1 , Play_Di,0);
-                        //eAMK_PlayStatus = Play_Di;
                     #else
                         BZ_Beep125();
                     #endif					
                 }
-
-
                 //默认跳到下个状态
                 eInitTask_Sta = Init_ADDoff;
             }
@@ -127,7 +97,7 @@ void App_InitMode(void)
                 g_OpDoff = g_AdcSum;
                 // Drv_Adc_Offset_Set( Offset_25 );
                 // eInitTask_Sta = Init_OpOffsetDoff;
-                F_Enter_Get_Ntc = 0;	//使能ntc采集
+                Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
                 eInitTask_Sta = Init_Ntc;
             }
             break;
@@ -151,8 +121,7 @@ void App_InitMode(void)
         //错误处理
         case Init_Err:
             //等待关机
-//			if ( uKeyPress.bits.OKeyPress & uKeyRelease.bits.OKeyRelease )
-            if( Port_Test==0)
+			if ( uKeyPress.bits.TKeyPress & uKeyRelease.bits.TKeyRelease )
             {
                 eInitTask_Sta = Init_Set;	//将当前状态设置为初始状态
                 eMain_Task = Task_Sleepmode;
@@ -177,6 +146,22 @@ void App_InitMode(void)
         case Init_Key:
             if( uKeyPress.bits.TKeyPress )				//判断celiang键是否按下
             {
+                if(Port_Set)
+                {
+                    if(!uSetFlag.bits.Voiceflag)
+                    {
+                        g_voicenum++;
+                    }
+                    uSetFlag.bits.Voiceflag = 1;
+                }
+                else
+                {
+                    if(uSetFlag.bits.Voiceflag)
+                    {
+                        g_voicenum++;
+                    }
+                    uSetFlag.bits.Voiceflag = 0;
+                }
                 //必须等待on键释放才退出判断,否则进入ready会立刻关机
                 if( uKeyRelease.bits.TKeyRelease )      //如果按键松开了
                 {
@@ -188,16 +173,16 @@ void App_InitMode(void)
                     lcd_obj_en();
                     Clr_All_Memory();
                     uSetFlag.bits.Unit = Unit_C;	//进入检验态默认C
+                    NtcTableWider_Check();
                     eTestmode_num = Insptectmode;	//非任务切换，仅改变测量模式而已		
                 }
-                #if !Focus_Distance
+                #if Distence_En
                     else if( g_voicenum >= 2)
                     {
                         g_voicenum = 0 ;
                         Clr_Disp();
 			            Disp_JLI();
-			            Cail_Dis_Set();
-			            eMain_Task = Task_Calimode;	
+			            eMain_Task = Task_Discali;	
                     }
                 #endif
             }
@@ -229,4 +214,22 @@ void App_InitMode(void)
         default:
             break;
     }
+}
+
+
+void Set_Reset(void)
+{
+	g_Hour = 0;
+	g_Minute = 0;
+	g_Day = 1;
+	g_Month = 1;
+	g_Year = Default_Year;
+	g_Second = 0;
+	uSetFlag.bits.TimeFormat = TimeFormat_24H;	//默认24小时制
+	uSetFlag.bits.Unit_Change = Unit_Change_En;	//默认单位可切换
+	
+	#if Func_Ble
+		uSetFlag.bits.BleEnable = Enable;
+	#endif
+
 }

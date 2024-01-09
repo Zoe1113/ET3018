@@ -7,6 +7,7 @@
 //#define CNT_ShortPress 	(2)  	//40ms
 #define CNT_ShortLong	(50)	//长按1s
 #define CNT_LongPress 	(150) 	//长按3s
+#define CNT_SuperLongPress 	(250) 	//长按3s
 #define CNT_CPInterval 	(12) 	//加速按间隔240ms
 #define CNT_EnterCP 	(60)    //进入连续按键1.2s
 
@@ -15,7 +16,7 @@
 #define Func_Short_Long (0x01)	 	//短按和长按
 #define Func_Long		(0x02)		//长按
 #define Func_Short_Continue (0x03) 	//短按和连续按
-//#define Func_Super_Long	(0x04)		//超长按
+#define Func_Super_Long	(0x04)		//超长按
 
 //连续按使能码
 #define En_Cp	0x01		//使能加速按标志位
@@ -108,13 +109,18 @@ extern strKey  sTestKey,  sModeKey;   //sOnKey,sSetKey,
 
 extern uint8 g_voicenum;
 
-void App_KeyProcess(void);
 
 uint8 HalKey_ReadKeyVal(void);
 void HalKey_KeyScan(void);
 void HalKey_Scan(uint8 L_Keydata,  strKey *sKey);
 void HalKey_Set_KeyMode(uint8 function,  strKey *sKey);
 void HalKey_KeyClr(void);
+
+void App_MKeyProcess(void);
+void App_SKeyProcess(void);
+void App_ReadymodeTKeyProcess(void);
+void App_MemModeTKeyProcess(void);
+void App_KeysReleaseClear(void);
 
 
 #endif

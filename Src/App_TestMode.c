@@ -64,21 +64,19 @@ void App_TestingMode(void)
             #if Have_Voice_Func
                 PlayStatueParam(2 , 0 , 0);
                 PlayStatueParam(1 , Play_Stop,0);
-                /*eAMK_PlayStatus = Play_Stop;
-                App_PlayVoice3();*/
             #endif
 
             //退出记忆模式，则还原变量
-            if( F_MemoryMode )
-            {
-                F_MemoryMode = 0;
-                F_Mem_FirstEnter = 0;	//清首次进入记忆模式标志位
-                lcd_mem_clr();	//消隐记忆符号
-            }
+             F_Mem_FirstEnter = 0;	//清首次进入记忆模式标志位
+
 
             //保存按下时ntc数据
             Ntc_Caculate();
             NtcTable_Check();
+            if( eTestmode_num == Insptectmode )
+            {
+                NtcTableWider_Check();
+            }
             if( uErrFlag.bits.Er2)
             {
                 Clr_Disp888();
@@ -155,7 +153,7 @@ void App_TestingMode(void)
                     //选择额温测量方法
                     #if Measure_Method
                     /*******额温长按保持释放结束写法********/
-                    #if Focus_Distance
+                    //#if Focus_Distance
                     Body_MeasureRange_Check();
                     if( uKeyPress.bits.TKeyPress && !uErrFlag.bits.Hi )
                     {
@@ -179,10 +177,12 @@ void App_TestingMode(void)
                         g_TpStep_Disp = CToF(g_TpStep);
                         g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
                         Fever_alarm(g_TpStep_Disp);
-                        LED_Orange_Dis();
+                        #if Focus_Distance
+                            LED_Orange_Dis();
+                        #endif
                         eTestTask_Sta = Test_Disp;
                     }
-                    #else
+                    /*#else
                     if( g_TpStep > g_TpStep_max )
                     {
                         g_TpStep_max = g_TpStep;
@@ -198,6 +198,7 @@ void App_TestingMode(void)
                         eTestTask_Sta = Test_Disp;
                     }
                     #endif
+                    */
                     /************************************/
 
                     #else
@@ -243,7 +244,7 @@ void App_TestingMode(void)
                     #if Measure_Method
 
                     /*******额温长按保持释放结束写法********/
-                    #if Focus_Distance
+                    //#if Focus_Distance
                     Obj_MeasureRange_Check();
                     if( uKeyPress.bits.TKeyPress && !uErrFlag.bits.Hi )
                     {
@@ -266,7 +267,9 @@ void App_TestingMode(void)
                         Obj_MeasureRange_Check();
                         g_TpStep_Disp = CToF(g_TpStep);
                         g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
-                        LED_Orange_Dis();
+                        #if Focus_Distance
+                            LED_Orange_Dis();
+                        #endif
                         //LED_White_Dis();
                         #if Func_LED_White
                             LED_White_En();
@@ -278,7 +281,7 @@ void App_TestingMode(void)
                         #endif
                         eTestTask_Sta = Test_Disp;
                     }
-                    #else
+                    /*#else
                     if( g_TpStep > g_TpStep_max )
                     {
                         g_TpStep_max = g_TpStep;
@@ -300,6 +303,7 @@ void App_TestingMode(void)
                     #endif
                     eTestTask_Sta = Test_Disp;
                     #endif
+                    */
                     /************************************/
 
                     #else
@@ -403,6 +407,7 @@ void App_TestingMode(void)
 
                 //只有有测量结果时才会上传记忆
                 #if Func_Ble
+                    App_Upload_Temperature(RESET);//重新读取
                     eBle_Sta = Ble_UploadData;
                 #endif
             }
@@ -413,21 +418,18 @@ void App_TestingMode(void)
                     {
                         PlayStatueParam(2 , 0 , 0);
                         PlayStatueParam(1 , Play_Di,0);
-                        //eAMK_PlayStatus = Play_Di;
                     }
                     else if( uErrFlag.g_ErrFlag )
                     {
                         PlayStatueParam(2 , 0 , 0);
                         g_DiDo = (uint16)uErrFlag.g_ErrFlag;
                         PlayStatueParam(1 , Play_Errmsg,0);
-                       //eAMK_PlayStatus = Play_Errmsg;
                     }
                     else
                     {
                         PlayStatueParam(2 , 0 , 0);
                         g_DiDo = g_TpStep_Disp;
                         PlayStatueParam(1 , Play_Temp,0);
-                        //eAMK_PlayStatus = Play_Temp;
                     }
                 #else
                     if( uErrFlag.bits.Hi || uStaFlag.bits.Fever)
@@ -456,22 +458,14 @@ void App_TestingMode(void)
 
         //测量结束回到Task_Ready准备就绪模式
         case Test_End:
-            if(Port_Test==1)
+            Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
+            if(uKeyPress.bits.TKeyPress == 0 || eTestmode_num == Insptectmode || eTestmode_num ==Blackbodymode)
             {
                 eTestTask_Sta = Test_Init;		//当前任务状态初始化
                 eMain_Task = Task_ReadyMode;	//切换到下个任务
-                // eReadyTask_Sta = Ready_NtcMeas;	//下个任务状态初始化
-                F_Enter_Get_Ntc = 0;			//切换到ntc通道
-                // g_5s_Count = CountDown_3s;	//开启5s等待
+                eReadyTask_Sta = Ready_Timeout;	//下个任务状态初始化
                 g_3s_Count = CountDown_3s;		//开启背光3s倒计时
-                F_ReadyOk = 0;		//清准备好标志位
-                // F_ReadyWait = 0;	//清进入准备好状态标志位
-                // HalKey_KeyClr();	//清除所有按键信息
-                uKeyRelease.bits.TKeyRelease = 1;	//必须抬起按下才可以触发第二次切换
-
-                //更改为无测量间隔
-                eReadyTask_Sta = Ready_ErrMsg;	//下个任务状态初始化
-                F_ReadyWait = 1;	//清进入准备好状态标志位				
+                uKeyRelease.bits.TKeyRelease = 1;	//必须抬起按下才可以触发第二次切换	
             }
 
             break;

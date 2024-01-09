@@ -94,7 +94,7 @@ void Disp_Unit(void);                                           //显示温度单位
 //void Disp_LowBat(void);                                         //显示低电压符号
 //void Disp_BadFace(void);                                        //显示哭脸
 //void Disp_SmileFace(void);                                      //显示笑脸
-//void Disp_ModeSign(void);                                       //显示额温还是物温的标志
+void Disp_ModeSign(void);                                       //显示额温还是物温的标志
 //void Clr_ModeSign(void);                                        //清除额温物温标志
 //void Disp_VoiceFlag(void);                                      //显示声音的标志
 void Disp_OFF(void);                                            //显示关闭符号 OFF

@@ -1,5 +1,5 @@
-#ifndef _App_BleMode_H
-#define _App_BleMode_H
+#ifndef _App_BleMode06_H
+#define _App_BleMode06_H
 
 
 //常用ASCII表
@@ -7,14 +7,12 @@
 #define ASCII_Sapce 32
 #define ASCII_Point 46
 #define ASCII_B 66
-#define ASCII_C 67
 #define ASCII_D 68
 #define ASCII_E 69
 #define ASCII_G 71
 #define ASCII_M 77
 #define ASCII_T 84
 #define ASCII_b 98
-#define ASCII_c 99
 #define ASCII_0 48
 #define ASCII_1 49
 #define ASCII_2 50
@@ -30,13 +28,13 @@
 #define ASCII_I 73
 #define ASCII_R 82
 
-
 #define Port_Rx FP15	//mcu Rx pin
 #define Port_Tx FP14	//mcu TX pin
 // #define Port_Ble_Power FP16	//蓝牙供电脚（低电平有效，输出使能口）
-#define Port_Ble_En FP51	//蓝牙使能脚（低电平到高电平跳变有效，输出使能口）
+#define Port_Ble_En FP51	//蓝牙使能脚（低电平有效，输出使能口）
 #define Port_Ble_Link FP21	//蓝牙连接成功脚（低电平有效，输入检测口）
 #define Port_Ble_Busy FP17	//蓝牙忙闲脚（低电平有效，输入检测口）
+
 
 //功能码
 //mcu to ble的命令码
@@ -119,7 +117,9 @@ extern bit F_Ble_Blink;		//蓝牙标志闪烁
 extern uint8 g_ble_timeout;	//蓝牙超时变量
 extern uint8 g_ble_ack_timeout;	//蓝牙数据传输超时变量
 extern uint8 g_Ble_RxData[DataLenth];	//蓝牙接收数据缓冲区
-
+extern uint8 g_Ble_RxData_Buf[DataLenth];	//蓝牙接收数据缓冲区
+extern uint8 g_Ble_TxData[250];		//蓝牙发送数据缓冲区（ET218需要）
+extern uint8 Ble_Waittostart;      //等待重连的延时
 
 //函数声明
 void App_BleMode(void);
@@ -127,9 +127,9 @@ uint8 Uart_Receive_Event(void);
 void Uart_Ack_Event(uint8 L_ble_func);
 void UART_Send_To_Ble(void);
 uint8 BleData_Check(void);
-void App_Upload_Temperature(void);
+uint8 App_Upload_Temperature(bit cmd);
 void App_Upload_DeviceInfo(void);
 void App_Upload_Time(void);
-void App_UploadData(uint8 L_Upload_func);
+uint8 App_UploadData(uint8 L_Upload_func);
 
 #endif
