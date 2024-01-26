@@ -24,6 +24,8 @@ void Delayus(uint8 Num)
 	uint8 i;
 	for (i = 0; i < Num; i++)
 	{
+		//Î¹¹·
+		WDTR = 0x5A;
 	}
 }
 
@@ -65,6 +67,8 @@ void Delay1ms(uint8 Num)
 	uint8 i , j ;
 	for(i = 0 ; i < Num ; i++)
 	{
+		//Î¹¹·
+		WDTR = 0x5A;
 		for(j = 0 ; j < 200 ; j++)
 		{
 		 	__asm
@@ -94,6 +98,8 @@ void Delay10ms(uint8 Num)
 	uint16 j;
 	for(i = 0 ; i < Num ; i++)
 	{
+		//Î¹¹·
+		WDTR = 0x5A;
 		for(j = 0 ; j < 1000 ; j++)
 		{
 		 	__asm

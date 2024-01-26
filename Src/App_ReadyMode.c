@@ -47,17 +47,25 @@ void App_ReadyMode(void)
     App_SKeyProcess(); //设置键
     App_MKeyProcess(); //模式键
     App_KeysReleaseClear(); //清除按键抬起标志位
-    Disp_ModeSign();	//显示模式符号	
-    Disp_Unit();		//显示单位
+
+
+    
     Cal_Inspect_Detect(); //进入绑定和校准
-    F_Mem_FirstEnter = 0;
+
     static uint8 Far_Count=0;			//距离过远计时
     switch( eReadyTask_Sta )
     {
         //初始化
         case Ready_Init:
+            #if !Nation
+                lcd_bat_clr();
+            #endif
             HalKey_KeyClr();	//清除所有按键信息		
             g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
+            if(eTestmode_num != Insptectmode)
+            {
+                Disp_Time_Date_Ambient();
+            }
             Far_Count = 0;
             #if Func_Ble
                 F_Ble_En = Enable;		//开启蓝牙
@@ -66,29 +74,10 @@ void App_ReadyMode(void)
 			eReadyTask_Sta = Ready_Refresh; 
             break;
 
-		//5s超时判断
-		case Ready_Timeout:
-            if(uErrFlag.g_ErrFlag && uErrFlag.bits.Hi && uErrFlag.bits.Lo)
-            {
-                
-                eReadyTask_Sta = Ready_Refresh;      //等待时间到后不需要更新显示
-            }
-            else	
-            {
-                eReadyTask_Sta = Ready_NoRefresh;      //等待时间到后不需要更新显示
-            }
-            break;
-
 		//这两个为人为增加的过渡状态
 		case Ready_Refresh:
-            Clr_Disp();
+            Clr_Disp888();
 			Disp_Ready();	//首次开机必须显示_ _._
-			g_50ms_Count = DispTime_Init;
-	
-            #if Func_Ble
-                if( !Port_Ble_Link && (eTestmode_num == Foreheadmode || eTestmode_num == Objectmode))
-                    lcd_ble_en();//防止连接上之后蓝牙符号丢失		
-            #endif
             #if !Func_LED_White
                 LED_CloseAll();
                 LED_Green_En();		//开启绿光
@@ -103,6 +92,8 @@ void App_ReadyMode(void)
 			break;
         //等待就绪状态更新显示
         case Ready_WaitReady:
+            Disp_Unit();		//显示单位
+            Disp_ModeSign();	//显示模式符号	
 			// 开机时如果为耳温模式需要做已就绪提示
 			uErrFlag.g_ErrFlag = 0;
             Auto_TurnOff_Time_Sel();//自动关机
@@ -112,6 +103,7 @@ void App_ReadyMode(void)
         //已就绪状态
         case Ready_ReadyOk:
             uStaFlag.bits.Fever = 0;
+            F_Mem_FirstEnter = 0;
             break;
 
         //ER2报错处理
@@ -120,6 +112,7 @@ void App_ReadyMode(void)
         break;
 
         case Ready_DistanceCheck:								//等待靠近物体
+            LED_CloseAll();//关闭背光
             App_TestModeInit();
             High_Precision_Flag = 0;
             #if Distence_En==1								//带距离功能
@@ -129,7 +122,7 @@ void App_ReadyMode(void)
                     {
                         Disp_Testing();
                         eMain_Task = Task_Testingmode;			//进入测量模式	
-                        LCD_Location_Hints_Disshow();
+                        LCD_Location_Hints_Disshow();           //隐藏额温枪动画
                         Disp_Unit();
                         LTR553_DisInit();	
                         Far_Count = 0;		
@@ -150,13 +143,23 @@ void App_ReadyMode(void)
                 }
                 else
                 {
+                    if(eTestmode_num == Insptectmode)//清除高精度显示第二位小数
+                    {
+                        lcd15 = 0x00;
+                        lcd16 = 0x00;
+                    }
                     Disp_Testing();
                     eMain_Task = Task_Testingmode;			//进入测量模式	
-                    LCD_Location_Hints_Disshow();
+                    LCD_Location_Hints_Disshow();           //隐藏额温枪动画
                     Disp_Unit();
                     LTR553_DisInit();
                 }
             #else				//不带距离功能
+                if(eTestmode_num == Insptectmode)//清除高精度显示第二位小数
+                {
+                    lcd15 = 0x00;
+                    lcd16 = 0x00;
+                }
                 Disp_Testing();
                 eMain_Task = Task_Testingmode;			//进入测量模式
             #endif
@@ -185,14 +188,17 @@ void Er2_Display_Sound(bit cmd)
         Er2_First_Enter = 0;             //提前退出函数，防止在清零该标志位时会蜂鸣。
         goto END;                         //使用跳转语句跳到函数末尾，复位程序时蜂鸣
     }
-    Disp_ErrMsg();		//显示错误代码
+
     if(Er2_First_Enter == 0)
     {
+        Disp_ErrMsg();		//显示错误代码
+        Disp_ModeSign();	//显示模式符号	
         Er2_First_Enter = 1;
         Auto_TurnOff_Time_Sel();
         lcd_mem_clr();
         #if Have_Voice_Func
             PlayStatueParam(2 , 0 , 0);
+            PlayStatueParam(1 , Play_Stop,0);
             g_DiDo = uErrFlag.g_ErrFlag;
             PlayStatueParam(1 , Play_Errmsg,0);
         #else

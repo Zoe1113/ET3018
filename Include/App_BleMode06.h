@@ -7,6 +7,7 @@
 #define ASCII_Sapce 32
 #define ASCII_Point 46
 #define ASCII_B 66
+#define ASCII_c 67
 #define ASCII_D 68
 #define ASCII_E 69
 #define ASCII_G 71
@@ -114,6 +115,7 @@ extern eBleModeTask eBle_Sta;
 extern bit F_Ble_En;	//蓝牙使能
 extern bit F_Uart_Receive;	//uart接收成功
 extern bit F_Ble_Blink;		//蓝牙标志闪烁
+extern bit F_Ble_FirstEnter;
 extern uint8 g_ble_timeout;	//蓝牙超时变量
 extern uint8 g_ble_ack_timeout;	//蓝牙数据传输超时变量
 extern uint8 g_Ble_RxData[DataLenth];	//蓝牙接收数据缓冲区
@@ -127,7 +129,7 @@ uint8 Uart_Receive_Event(void);
 void Uart_Ack_Event(uint8 L_ble_func);
 void UART_Send_To_Ble(void);
 uint8 BleData_Check(void);
-uint8 App_Upload_Temperature(bit cmd);
+uint8 App_Upload_Temperature();
 void App_Upload_DeviceInfo(void);
 void App_Upload_Time(void);
 uint8 App_UploadData(uint8 L_Upload_func);

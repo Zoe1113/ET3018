@@ -313,54 +313,54 @@ void Forehead_Compensate(void)
 // 	return value;
 // }
 
-uint16 S_NtcFTValue(uint8 R_NtcSection, uint8 R_FTSection)
+uint16 S_NtcFTValue(uint8 R_NtcSection, uint8 R_FTSection) 
 {
 	bit F_OddFlag = 0;
 	uint8 a,b;
 	uint16 i,c,value;
 
 	//如果最低位为奇数，则奇数标志位置1（和表格有关）
-	if (R_FTSection & 0x01 == 0x01)
+	if(R_FTSection & 0x01 == 0x01) 
 	{
 		F_OddFlag = 1;
 	}
 
-	R_FTSection = R_FTSection << 1;
+	R_FTSection = R_FTSection >> 1;
 
 	//插值法计算当前R_NtcStep对应的R_FTSection修正值
 	i = (uint16)R_NtcSection * 16 + R_FTSection;
 
-	if(F_OddFlag == 1)
+	if(F_OddFlag == 1) 
 	{
 		a = FTOffsetTable[i] >> 8;
-	}
-	else
+	} 
+	else 
 	{
 		a = FTOffsetTable[i];
 	}
 
 	//如果R_NtcSection正好是40度，则b为0
-	if ( R_NtcSection != 6 )	//如果不在第八个环境分段
-	{
+	if( R_NtcSection != 8 ) 
+	{	//如果不在第八个环境分段
 		i = (uint16)(R_NtcSection + 1) * 16 + R_FTSection;
 
-		if(F_OddFlag == 1)
+		if (F_OddFlag == 1) 
 		{
 			b = FTOffsetTable[i] >> 8;
-		}
-		else
+		} 
+		else 
 		{
 			b = FTOffsetTable[i] ;
 		}
 		//此处a一定大于b;
 		a = a - b;
 		//计算Value
-		c = (uint16)(R_NtcSection + 1) * 500 + 1000;	//加1是为啥	，获取更高位表格数据？		//加1是在环温不在5的倍数时，求环温相临两行的平均值
-		value = ( c - g_NtcStep ) * a / 500 ;			
+		c = (uint16)(R_NtcSection + 1) *500;	//加1是为啥	，获取更高位表格数据？		//加1是在环温不在5的倍数时，求环温相临两行的平均值
+		value = ( c - g_NtcStep ) * a / 500 ;
 		value +=  b;
 		value *= 10;
 	}
-	else
+	else 
 	{
 		value = a;
 		value *= 10;

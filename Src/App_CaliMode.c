@@ -24,7 +24,6 @@ enum eCaliModeTask
 }eCaliTask;
 
 bit F_CaliMode_KeyPress;	//按键按下标志位
-bit F_CaliDis_Flag=0;		//是否只是距离校准标志。如果是距离校准，标志位置1，保存完成之后不进入生产校验模式
 
 void Cail_Dis_Set(void)
 {
@@ -42,7 +41,6 @@ void App_CaliMode(void)
         //显示Ab后，显示当前环境温度
         case Cali_Ntc:
             LED_CloseAll();
-            F_CaliDis_Flag = 0;
             //关闭时间、关闭闪烁
             Disp_Ab();
             Tone_Init();
@@ -51,6 +49,8 @@ void App_CaliMode(void)
             Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
             do
             {
+                //喂狗
+				WDTR = 0x5A;
                 if( Get_Ntc_Count() )
                 {
                     Ntc_Caculate();
@@ -84,6 +84,8 @@ void App_CaliMode(void)
             F_CaliMode_KeyPress = 1;	//强行进入S_ADStable判稳
             while( eCaliTask )
             {
+                //喂狗
+				WDTR = 0x5A;
                 eCaliTask = S_Adc_Stable();	//用了一个返回值技巧进行case跳转，这种方法慎用
             }
             Tone_Init();
@@ -99,11 +101,15 @@ void App_CaliMode(void)
             Clr_Disp();
             do
             {
+                //喂狗
+				WDTR = 0x5A;
                 S_Adc_Stable();
                 Disp_Temp(0,1,0,g_AdcSum);		//显示实时Adc值
             }while( Port_Test );
             while( S_Adc_Stable() )				//用了一个返回值技巧进行case跳转，这种方法慎用
             {
+                //喂狗
+				WDTR = 0x5A;
                 Disp_Temp(0,1,0,g_AdcSum);
             }
             Tone_Init();
@@ -130,11 +136,15 @@ void App_CaliMode(void)
             Clr_Disp();
             do
             {
+                //喂狗
+				WDTR = 0x5A;
                 S_Adc_Stable();
                 Disp_Temp(0,1,0,(g_AdcSum-L_AirTPCount));		//实时Adc值
             }while( Port_Test );
             while( S_Adc_Stable() )
             {
+                //喂狗
+				WDTR = 0x5A;
                 Disp_Temp(0,1,0,(g_AdcSum-L_AirTPCount));		//实时Adc值
             }
             Tone_Init();
@@ -157,42 +167,43 @@ void App_CaliMode(void)
         case Cali_Store:
             Param_Calistore();
             eCaliTask = Cali_End;	//默认正常退出
-
-            if( F_CaliDis_Flag==0 )				//在校温模式需要检查错误，否则直接退出
+            //判定校验和是否错误，错误则显示Er5
+            if( uErrFlag.bits.Er5 )
             {
-                //判定校验和是否错误，错误则显示Er5
-                if( uErrFlag.bits.Er5 )
-                {
-                    Disp_ErN(1);
-                    I2C_masterInit();			
-                    I2C_Byte_W(I2C_Add_IdentifyCode, 0xFF);		//识别码清除保证可以复位擦除
-                    Delay1ms(5);
-                    I2C_Disable();
-                    eCaliTask = Cali_Err;
-                }
-
-                //判断校准值相对误差是否＜0.2℃
-                if ( S_Adjust() )
-                {
-                    Disp_Err();
-                    eCaliTask = Cali_Err;
-                }
-
-                //判定是否均为负值
-                if( ( g_Cali41Data > 0x7FFF ) && ( g_Cali37Data > 0x7FFF ) )
-                {
-                    Clr_Disp();
-                    Disp_ErN(7);
-                    eCaliTask = Cali_Err;
-                }
+                Disp_ErN(1);
+                I2C_masterInit();			
+                I2C_Byte_W(I2C_Add_IdentifyCode, 0xFF);		//识别码清除保证可以复位擦除
+                Delay1ms(5);
+                I2C_Disable();
+                eCaliTask = Cali_Err;
             }
+
+            //判断校准值相对误差是否＜0.2℃
+            if ( S_Adjust() )
+            {
+                Disp_Err();
+                eCaliTask = Cali_Err;
+            }
+
+            //判定是否均为负值
+            if( ( g_Cali41Data > 0x7FFF ) && ( g_Cali37Data > 0x7FFF ) )
+            {
+                Clr_Disp();
+                Disp_ErN(7);
+                eCaliTask = Cali_Err;
+            }
+            
 
             break;
 
         //校准出错等待关机
         case Cali_Err:
             Delay10ms(100);
-            while( Port_Test );
+            while( Port_Test )
+            {
+                //喂狗
+				WDTR = 0x5A;
+            }
             eCaliTask = Cali_Ntc;			//恢复当前任务以便下回从第一个任务开始
             eMain_Task = Task_Sleepmode;
             break;
@@ -204,19 +215,10 @@ void App_CaliMode(void)
             eMain_Task = Task_ReadyMode;	//回到ready主任务模式
             eReadyTask_Sta = Ready_Init;
             Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
-            if(F_CaliDis_Flag)
-            {
-                eMain_Task = Task_Sleepmode;
-            }				
-            else
-            {
-                Auto_TurnOff_Time_Sel();
-                eTestmode_num = Insptectmode;	//跳转到生产模式
-                Clr_All_Memory();   //进入生产模式清除记忆
-                uSetFlag.bits.Unit = Unit_C;	//进入检验态默认C
-            }
-                
-            F_CaliDis_Flag = 0 ;
+            Auto_TurnOff_Time_Sel();
+            eTestmode_num = Insptectmode;	//跳转到生产模式
+            Clr_All_Memory();   //进入生产模式清除记忆
+            uSetFlag.bits.Unit = Unit_C;	//进入检验态默认C
             break;
 
         default:

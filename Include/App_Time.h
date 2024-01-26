@@ -12,8 +12,8 @@
 typedef enum
 {
 	DispTime_Init = 0,				//初始值为0（50ms时基）
-	DispTime_SysTime = 1,			//0s显示系统时间，3s/50+1=61（50ms时基）
-	DispTime_SysDate = 61,			//3s显示系统日期，6s/50+1-1 =120（50ms时基）
+	DispTime_SysDate = 1,			//0s显示系统时间，3s/50+1=61（50ms时基）
+	DispTime_SysTime = 61,			//3s显示系统日期，6s/50+1-1 =120（50ms时基）
 	DispTime_SysEnd = 120,			//6s立即初始化计数器
 	DispTime_MemTime = 1,			//0s显示记忆值时间，0s/50+1=1（50ms时基）
 	DispTime_MemDate = 41,			//2s显示记忆值日期，2s/50+1=41（50ms时基）

@@ -18,7 +18,6 @@ void App_InitMode(void)
         //初始化设置
         case Init_Set:
             g_voicenum = 0 ;
-            //LVD_Init();		//低电压设置
 
             Drv_Adc_Init();	//AD设置
             Drv_Adc_Channel_Set(ACM_ACM);
@@ -41,7 +40,6 @@ void App_InitMode(void)
         case Init_Disp:
             //低电压检测
             LBD_Chk();
-            
             if( uStaFlag.bits.LowBat )
             {
                 Clr_Disp();
@@ -197,10 +195,27 @@ void App_InitMode(void)
             eInitTask_Sta = Init_Set;		//任务切换必须将当前任务状态设定为初始状态
             eMain_Task = Task_ReadyMode;	//切换到下一个任务
             eReadyTask_Sta = Ready_Init;
+            #if !Nation
+                lcd_bat_clr();
+            #endif
+            //白色背光亮起时，显示待测量界面
+
+            Clr_Disp888();
+            Disp_Ready();	//首次开机必须显示_ _._
+            if(eTestmode_num != Insptectmode)
+            {
+                g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
+                Disp_Time_Date_Ambient();
+            }
+            Disp_Unit();		//显示单位
+            Disp_ModeSign();	//显示模式符号	
+            App_SKeyProcess(); //设置键
+        
+
             HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
-#if Distence_En==1								//带距离功能
-            LTR553_DisInit();	
-#endif
+            #if Distence_En==1								//带距离功能
+                LTR553_DisInit();	
+            #endif
             #if Vibration
                 if(uSetFlag.bits.Voiceflag == 0)                
 			        g_MotorSystick =Vibration_time;                

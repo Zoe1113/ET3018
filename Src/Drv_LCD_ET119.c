@@ -834,7 +834,7 @@ void Disp_Ready(void)
 **************************************************************************/
 /*void Disp_VoiceFlag(void)
 {
-    if(  uSetFlag.bits.Voiceflag )		//	如果声音打开了
+    if( uSetFlag.bits.Voiceflag )		//	如果声音打开了
     {
         lcd_voice_en();			//显示喇叭
     }
@@ -862,6 +862,14 @@ void Disp_Null(void)
     lcd6 = 0x00;
     lcd7 = 0x02;
     lcd8 = 0x00;
+    lcd9 = 0x00;
+    lcd10 = 0x00;
+    lcd11 = 0x00;
+    lcd12 = 0x00;
+    lcd13 = 0x00;
+    lcd14 = 0x00;
+    lcd15 = 0x00;
+    lcd16 = 0x00;
     lcd_mem_en();  //显示M标志
     Disp_Unit();
     //Disp_VoiceFlag();
@@ -1392,3 +1400,25 @@ void LCD_Location_Hints_Disshow(void)
     lcd2 &= 0x08;
     lcd2 |= 0x01;
 }*/
+
+
+/**************************************************************************
+函数名称：	void LVD_Display(void)
+函数功能：	低电时显示
+输入参数：	void
+输出参数：	void
+返回值  ：	无
+**************************************************************************/
+void LVD_Display(void)
+{
+    if(uStaFlag.bits.midBat != 1 && uStaFlag.bits.LowBat != 1)
+    {//正常电压
+        lcd_fullbat_en();
+        lcd_bat_en();
+    }
+    else if(uStaFlag.bits.LowBat != 1 && uStaFlag.bits.midBat == 1)
+    {
+        lcd_bat_xor();
+        lcd_fullbat_clr();
+    }
+}

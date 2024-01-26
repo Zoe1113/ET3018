@@ -22,17 +22,17 @@ void Cal_Inspect_Detect(void)
 	//绑定检测模式、校温检测模式、系数调整模式判断
 	if( !Port_Debug && Port_Cal )
 	{
-		//if ( eTestmode_num == Insptectmode )
-		//{
-		//	LED_CloseAll();
-		//	eMain_Task = Task_ParamModifymode;	//生产模式短路debug口则进入系数调整模式
-		//}
-		//else
-		//{
+		if ( eTestmode_num == Insptectmode )
+		{
+			LED_CloseAll();
+			eMain_Task = Task_ParamModifymode;	//生产模式短路debug口则进入系数调整模式
+		}
+		else
+		{
 			eSetTask = Set_Unit;		//设置态恢复状态
 			F_FirstEnter_SetMode = 0;
 			eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
-		//}
+		}
 	}
 
 	//设置态决不允许进入校温，汇编和C的程序结构不一样，未初始化adc
@@ -276,7 +276,7 @@ void Motor_Run(void)
 	if( g_MotorSystick>0 )
 	{
 		Port_Motor = 1;
-	//	g_MotorSystick--;
+		// g_MotorSystick--;
 	}
 	else
 	{

@@ -26,11 +26,11 @@
 #endif
 
 /***********************************************/
-#define Soft_Internal_Version 10 //对内程序版本
+#define Soft_Internal_Version 12 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
 
 #define ET_FT 1 	//0:耳温枪，1:额温枪，2：耳额温             //ET_FT定义为1时，必须再加Distence_En的宏定义
-#define OffsetTable2open 0   //0:关闭第二张黑体表格   1:打开第二张黑体表格
+#define OffsetTable2open 1   //0:关闭第二张黑体表格   1:打开第二张黑体表格
 #define ParamModif         1  //0:关闭后门调参节约空间   1:打开后门调参
 #define Bond_Show_SoftCodeAndSensor      0  //0:绑定模式不显示版本号和传感器名称    1：显示版本号和传感器名称
 #if ET_FT
@@ -43,11 +43,7 @@
 
 #define Project_Name   3018
 
-#if Project_Name == 3018
-    #define Ble_Name 3018	//型号名（不可超过4字节）
-#else
-    #define Ble_Name 3017	//型号名（不可超过4字节）
-#endif
+
 
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
@@ -140,6 +136,9 @@
 #endif
 
 #if Soft_Code == 751   //四色背光/测距/振动/语音/蓝牙
+    #define OffsetTable2open 0          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
@@ -148,7 +147,6 @@
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 0				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -191,6 +189,9 @@
 #endif
 
 #if Soft_Code == 405   //国外/四色背光/汇聚灯/振动/语音/蓝牙
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 1			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -208,6 +209,9 @@
 #endif
 
 #if Soft_Code == 406   //国外/四色背光/测距/振动/语音/蓝牙
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -216,7 +220,6 @@
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	1				//1:开启3色背光，0:无背光或单色背光
     #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
-    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
     #define Have_Voice_Func 1   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 1		//0:无语种切换，1:有语种切换	
@@ -241,7 +244,10 @@
     #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
-#if Soft_Code == 494   //国外/三色背光
+#if Soft_Code == 494   //国外/单白光
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -249,8 +255,7 @@
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 1					//0:无物温功能，1:有物温功能
     #define Func_3color	0				//1:开启3色背光，0:无背光或单色背光
-    #define Func_LED_White 0            //1: 开启白色背光， 0:无白色背光
-    // #define Func_Lvd 1	    			//1:external lvd，0:internal lvd
+    #define Func_LED_White 1            //1: 开启白色背光， 0:无白色背光
     #define Have_Voice_Func 0   		//是否开启语音功能
     #define Voice_Lang 1				//1:英文，0:中文
     #define Have_VoiceLang_Change 0		//0:无语种切换，1:有语种切换	
@@ -345,6 +350,9 @@
 #endif
 
 #if Soft_Code == 455   //国外/三色背光/汇聚灯/振动/无语音
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 1			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -378,6 +386,12 @@
     #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
+
+#if Project_Name == 3018   //判断是3018还是3017
+    #define Ble_Name 3018	//型号名（不可超过4字节）
+#else
+    #define Ble_Name 3017	//型号名（不可超过4字节）
+#endif
 
 
 #define Enable 1

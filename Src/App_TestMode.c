@@ -67,7 +67,9 @@ void App_TestingMode(void)
             #endif
 
             //退出记忆模式，则还原变量
-             F_Mem_FirstEnter = 0;	//清首次进入记忆模式标志位
+            F_Mem_FirstEnter = 0;	//清首次进入记忆模式标志位
+            uStaFlag.bits.Fever = 0;
+            lcd_mem_clr();	//M熄灭
 
 
             //保存按下时ntc数据
@@ -147,16 +149,21 @@ void App_TestingMode(void)
                     Forehead_Compensate();
                     Temp_Relate();
                     #if !Nation
-					LowTemp_Compensate();
+					    LowTemp_Compensate();
 				    #endif
 
                     //选择额温测量方法
                     #if Measure_Method
                     /*******额温长按保持释放结束写法********/
                     //#if Focus_Distance
+                    if( g_TpStep > g_TpStep_max )
+					{
+						g_TpStep_max = g_TpStep;
+					}
                     Body_MeasureRange_Check();
                     if( uKeyPress.bits.TKeyPress && !uErrFlag.bits.Hi )
                     {
+                        g_TpStep = g_TpStep_max;
                         Body_MeasureRange_Check();
                         if( uErrFlag.bits.Lo )
                         {
@@ -173,6 +180,7 @@ void App_TestingMode(void)
                     else
                     {
                         F_First_Enter_ForeheadTp = 0;	//清0保证下次可以采集
+                        g_TpStep = g_TpStep_max;
                         Body_MeasureRange_Check();
                         g_TpStep_Disp = CToF(g_TpStep);
                         g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
@@ -182,24 +190,6 @@ void App_TestingMode(void)
                         #endif
                         eTestTask_Sta = Test_Disp;
                     }
-                    /*#else
-                    if( g_TpStep > g_TpStep_max )
-                    {
-                        g_TpStep_max = g_TpStep;
-                    }
-                    Body_MeasureRange_Check();
-                    {
-                        F_First_Enter_ForeheadTp = 0;	//清0保证下次可以采集
-                        g_TpStep = g_TpStep_max;
-                        Body_MeasureRange_Check();
-                        g_TpStep_Disp = CToF(g_TpStep);
-                        g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
-                        Fever_alarm(g_TpStep_Disp);
-                        eTestTask_Sta = Test_Disp;
-                    }
-                    #endif
-                    */
-                    /************************************/
 
                     #else
 
@@ -270,7 +260,6 @@ void App_TestingMode(void)
                         #if Focus_Distance
                             LED_Orange_Dis();
                         #endif
-                        //LED_White_Dis();
                         #if Func_LED_White
                             LED_White_En();
                         #elif Func_3color
@@ -281,30 +270,6 @@ void App_TestingMode(void)
                         #endif
                         eTestTask_Sta = Test_Disp;
                     }
-                    /*#else
-                    if( g_TpStep > g_TpStep_max )
-                    {
-                        g_TpStep_max = g_TpStep;
-                    }
-                    Obj_MeasureRange_Check();
-                    F_First_Enter_ForeheadTp = 0;	//清0保证下次可以采集
-                    g_TpStep = g_TpStep_max;
-                    Obj_MeasureRange_Check();
-                    g_TpStep_Disp = CToF(g_TpStep);
-                    g_TpStep_Disp = Temp_Resolution_Adjust(g_TpStep_Disp);
-                    //LED_White_Dis();
-                    #if Func_LED_White
-                        LED_White_En();
-                    #elif Func_3color
-                        LED_Green_En();
-                    #else
-                        LED_White_Dis();
-                        LED_Green_Dis();
-                    #endif
-                    eTestTask_Sta = Test_Disp;
-                    #endif
-                    */
-                    /************************************/
 
                     #else
 
@@ -371,12 +336,7 @@ void App_TestingMode(void)
             }
             else
             {
-                #if Vibration
-                    if(uSetFlag.bits.Voiceflag == 0)                    
-			            g_MotorSystick = Vibration_time;                    
-                    else
-                        g_MotorSystick =0;
-                #endif
+
 
                 #if Screen_Time
                     if( eTestmode_num == Insptectmode )                   
@@ -407,7 +367,7 @@ void App_TestingMode(void)
 
                 //只有有测量结果时才会上传记忆
                 #if Func_Ble
-                    App_Upload_Temperature(RESET);//重新读取
+                    F_Ble_FirstEnter = 0;//重新读取
                     eBle_Sta = Ble_UploadData;
                 #endif
             }
@@ -452,6 +412,15 @@ void App_TestingMode(void)
                     }
                 #endif
             }
+            else
+            { //关闭声音时，测量完成要振动
+                #if Vibration
+                    if(uSetFlag.bits.Voiceflag == 0)                    
+			            g_MotorSystick = Vibration_time;                    
+                    else
+                        g_MotorSystick =0;
+                #endif
+            }
             
             eTestTask_Sta = Test_End;
             break;
@@ -459,15 +428,11 @@ void App_TestingMode(void)
         //测量结束回到Task_Ready准备就绪模式
         case Test_End:
             Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
-            if(uKeyPress.bits.TKeyPress == 0 || eTestmode_num == Insptectmode || eTestmode_num ==Blackbodymode)
-            {
-                eTestTask_Sta = Test_Init;		//当前任务状态初始化
-                eMain_Task = Task_ReadyMode;	//切换到下个任务
-                eReadyTask_Sta = Ready_Timeout;	//下个任务状态初始化
-                g_3s_Count = CountDown_3s;		//开启背光3s倒计时
-                uKeyRelease.bits.TKeyRelease = 1;	//必须抬起按下才可以触发第二次切换	
-            }
-
+            eTestTask_Sta = Test_Init;		//当前任务状态初始化
+            eMain_Task = Task_ReadyMode;	//切换到下个任务
+            eReadyTask_Sta = Ready_NoRefresh;	//下个任务状态初始化
+            g_3s_Count = CountDown_3s;		//开启背光3s倒计时
+            uKeyRelease.bits.TKeyRelease = 1;	//必须抬起按下才可以触发第二次切换	
             break;
 
         default:

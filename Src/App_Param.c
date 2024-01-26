@@ -55,14 +55,14 @@ void Param_Init(void)
 
 //额温所有型号必须定义Distence_En，耳温不需要
 #if ET_FT ==1
-#if Distence_En
- 	g_CheckSum +=Distance_5cmval >> 8;
-	I2C_Byte_W(Distance_5cm, Distance_5cmval >> 8);
-	Delay1ms(5);
-	g_CheckSum += Distance_5cmval;
-	I2C_Byte_W(Distance_5cm + 1, Distance_5cmval);
-	Delay1ms(5);
-#endif	
+	#if Distence_En
+		g_CheckSum +=Distance_5cmval >> 8;
+		I2C_Byte_W(Distance_5cm, Distance_5cmval >> 8);
+		Delay1ms(5);
+		g_CheckSum += Distance_5cmval;
+		I2C_Byte_W(Distance_5cm + 1, Distance_5cmval);
+		Delay1ms(5);
+	#endif	
 #endif
 
 	I2C_Byte_W(I2C_Add_Table, 0x00);		//黑体修正表格
@@ -186,9 +186,11 @@ void Param_Check(void)
 
     //判断黑体修正表格是表1还是表2
 	uStaFlag.bits.TableNum = 0;
-    if((I2C_Random_R(I2C_Add_Table) & 0x01) == 0x01)
-   	    uStaFlag.bits.TableNum = 1;		//E2值为0，表1；	E2值为1，表2；
-	Delay1ms(5);
+	#if OffsetTable2open
+		if((I2C_Random_R(I2C_Add_Table) & 0x01) == 0x01)
+			uStaFlag.bits.TableNum = 1;		//E2值为0，表1；	E2值为1，表2；
+		Delay1ms(5);
+	#endif
 
 //耳温计适用
 #if ET_FT !=1
@@ -233,7 +235,11 @@ void Parm_AutoCheck(void)
 			{
 				Clr_Disp();
 				Disp_ErrMsg();	//显示错误信息(此处设计为如果初始化成功，则不会显示错误信息，如果依然Er1则报错)
-				while ( Port_Test );
+				while ( Port_Test )
+				{
+					//喂狗
+					WDTR = 0x5A;
+				}
 				eMain_Task = Task_Sleepmode;
 			}
 		}
@@ -248,6 +254,8 @@ void Parm_AutoCheck(void)
 					Param_Init();
 					Disp_PAS();
 				}
+				//喂狗
+				WDTR = 0x5A;
 			}
 			eMain_Task = Task_Sleepmode;
 		}

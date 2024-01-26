@@ -60,33 +60,36 @@ void App_SetMode(void)
                 PlayStatueParam(1 , Play_Di,0);
             #endif			
         }
+		if( eMain_Task == Task_ParamModifymode )
+		{
+				#if ParamModif 
+					#if ET_FT !=1                               //额温，发射率不可调
+						eSetTask = Set_Emission;
+					#else
+						eSetTask = Set_TableNum;                //黑体表格
+					#endif
+				#endif
+		}
+        else
+        {
 
-
-
-       //if( eMain_Task == Task_ParamModifymode )
-       //    eSetTask = Set_Emission;
-       //else
-       //{
-            /*****  判断当前月的最大值  ****/
-            L_MaxDay = MonthTable[g_Month-1];
-            if( g_Month == 2)
+       
+            if( uSetFlag.bits.Unit_Change == Unit_Change_En )//可以进行单位切换的进入设置显示单位
             {
-                if( LeapYear_Judge(g_Year) )
-                    L_MaxDay ++;	//闰年2月份加1天
-            }
-            if( g_Day > L_MaxDay )
-                g_Day = L_MaxDay;
-
-            if( uSetFlag.bits.Unit_Change == Unit_Change_En )
                 eSetTask = Set_Unit;
-#if Screen_Time
+            }
             else
-                eSetTask = Set_TimeFormate;
-#else
-            else                                //使用过内屏 没有时间设置 所以只有国外版有设置 单位和语种
-				eSetTask = Set_VoiceLang;
-#endif
-        //}
+            {
+                #if Screen_Time
+                    eSetTask = Set_TimeFormate;
+                #else                              //使用过内屏 没有时间设置 所以只有国外版有设置 单位和语种
+                    eSetTask = Set_VoiceLang;
+                #endif
+            }
+                
+
+
+        }
             
 
         //绑定检测判断，放这里的作用(只允许绑定厂在设置态进入，逼员工必须开机全显后进入)
@@ -103,18 +106,18 @@ void App_SetMode(void)
 
         if (eMain_Task == Task_Setmode)
         {
-#if Have_VoiceLang_Change
+            #if Have_VoiceLang_Change
                 if (eSetTask > Set_VoiceLang)	//删除设置界面对声音开关的设置
                     eSetTask = Set_End;
-#else
-    #if Screen_Time
-                if (eSetTask > Set_Day)
-                    eSetTask = Set_End;
-    #else
-                if (eSetTask > Set_Unit)
-					eSetTask = Set_End;
-    #endif
-#endif		
+            #else
+                #if Screen_Time
+                    if (eSetTask > Set_Day)
+                        eSetTask = Set_End;
+                #else
+                    if (eSetTask > Set_Unit)
+                        eSetTask = Set_End;
+                #endif
+            #endif		
         }
         else
         {
@@ -152,7 +155,7 @@ void App_SetMode(void)
         F_UpdateMenu = 1;								//修改参数后必须立刻更新显示
         switch( eSetTask )								//当前的模式
         {
-#if Screen_Time
+        #if Screen_Time
             //时制
             case Set_TimeFormate:						//12或者24小时设置模式
                 uSetFlag.bits.TimeFormat = ~uSetFlag.bits.TimeFormat;
@@ -195,15 +198,11 @@ void App_SetMode(void)
                 g_Day ++;
                 if( g_Day > L_MaxDay )
                     g_Day = 1;
-                break;
 
-              //发射率
-            // case Set_Emission:
-            //    g_Emission ++;
-            //    if( g_Emission > 100 )
-            //        g_Emission = 96;
-            //    break;
-#endif
+                Data_Handle();
+                break;
+        #endif
+        
               //单位
             case Set_Unit:
                 uSetFlag.bits.Unit = ~uSetFlag.bits.Unit;
@@ -211,25 +210,31 @@ void App_SetMode(void)
 
               //语种
             #if Have_Voice_Func
-            case Set_VoiceLang:
-                if( g_LLCode == lang_En)
-                    g_LLCode = lang_Ch;
-                else
-                    g_LLCode = lang_En;
-                break;
+                case Set_VoiceLang:
+                    if( g_LLCode == lang_En)
+                        g_LLCode = lang_Ch;
+                    else
+                        g_LLCode = lang_En;
+                    break;
 
-              //语音开关
-            /*case Set_VoiceOnOff:
-                uSetFlag.bits.Voiceflag = ~uSetFlag.bits.Voiceflag;
-                break;*/
             #endif
 
 
+              //发射率
+            #if ET_FT !=1
+            case Set_Emission:
+               g_Emission ++;
+               if( g_Emission > 100 )
+                   g_Emission = 96;
+               break;
+            #endif
 
              //表格选项
+            #if OffsetTable2open
             case Set_TableNum:
                 uStaFlag.bits.TableNum = ~uStaFlag.bits.TableNum;
                 break;
+            #endif
 
               //关机
             default:
@@ -243,7 +248,7 @@ void App_SetMode(void)
         F_UpdateMenu = 0;
         switch( eSetTask )
         {
-#if Screen_Time
+        #if Screen_Time
             //时制
             case Set_TimeFormate:
                 if( uSetFlag.bits.TimeFormat )
@@ -281,44 +286,19 @@ void App_SetMode(void)
                 Disp_Time(0,uSetFlag.bits.TimeFormat,g_Month,g_Day);
                 g_Blink = right;	//右消隐
                 break;
-
-              //发射率
-            // case Set_Emission:
-            //    Clr_Disp();
-            //    Disp_Temp(0,0,0, (uint16)g_Emission*10);
-            //    break;
-#endif
+        #endif
 
               //语种
             #if Have_Voice_Func
-            case Set_VoiceLang:
-                if( g_LLCode == lang_En)
-                    Disp_En();
-                else
-                    Disp_Ch();
-                lcd_voice_en();
-    
-                break;
-
-              //语音开关
-            /*case Set_VoiceOnOff:
-                if(  uSetFlag.bits.Voiceflag )
-                {
-                    Disp_On();
+                case Set_VoiceLang:
+                    if( g_LLCode == lang_En)
+                        Disp_En();
+                    else
+                        Disp_Ch();
                     lcd_voice_en();
+        
+                    break;
 
-                    AM5BA_SPI_Init();
-                    AM5BA_Power_Enable();
-                    PlayStatueParam(2 , 0 , 0);
-                    PlayStatueParam(1 , Play_VolumeMax,0);
-                    PlayStatueParam(1 , Play_Di,0);
-                }
-                else
-                {
-                    Disp_OFF();
-                    lcd_voice_en();
-                }
-                break;*/
             #endif
 
               //单位
@@ -330,21 +310,34 @@ void App_SetMode(void)
                 F_UpdateMenu =1;	
                 break;
 
+              //发射率
+            #if ET_FT !=1
+                case Set_Emission:
+                    Clr_Disp();
+                    Disp_Temp(0,0,0, (uint16)g_Emission*10);
+                    break;
+            #endif
 
              //表格选项
-            case Set_TableNum:
-                if( uStaFlag.bits.TableNum )
-                    Disp_Table2();
-                else
-                    Disp_Table1();
-                break;
+            #if OffsetTable2open
+                case Set_TableNum:
+                    if( uStaFlag.bits.TableNum )
+                        Disp_Table2();
+                    else
+                        Disp_Table1();
+                    break;
+            #endif
 
               //关机保存参数，并还原当前任务变量
             default:
+            
                 I2C_masterInit();
-                L_Buf = (uStaFlag.g_StatusFlag >> 2) & 0x01;
-                I2C_Byte_W(I2C_Add_Table, L_Buf);				//保存黑体修正表格
-                Delay1ms(5);
+
+                #if OffsetTable2open
+                    L_Buf = (uStaFlag.g_StatusFlag >> 2) & 0x01;
+                    I2C_Byte_W(I2C_Add_Table, L_Buf);				//保存黑体修正表格
+                    Delay1ms(5);
+                #endif
 
                 //语种
                 #if Have_Voice_Func
@@ -360,7 +353,6 @@ void App_SetMode(void)
 
                 //还原变量，保证下次进入首先初始化起始设置项
                 F_FirstEnter_SetMode = 0;
-                //Port_Ble_En = 1;  //蓝牙断电，失能
                 Port_Power = 1; //蓝牙断电，失能
                 
                 //进入关机
@@ -438,6 +430,7 @@ void Time_Blink(void)
 }
 
 
+//判断日期是否超过最大值，如果超过就回到当月的第一天
 void Data_Handle(void)
 {
 	L_MaxDay = MonthTable[g_Month-1];

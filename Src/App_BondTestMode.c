@@ -36,19 +36,27 @@ void App_BondTestMode(void)
             Drv_Adc_Channel_Set(ACM_ACM);
 
             Disp_All();
+            LED_CloseAll();
+            #if Func_LED_White //白色背光
+                LED_White_En();
+            #endif
             while( Port_Test )
+            {
+                //喂狗
+				WDTR = 0x5A;
+            }
             eBondTestTask = BondTest_Disp1;
             break;
 
         //显示测试画面1
         case BondTest_Disp1:
-            LED_White_Dis();
-            Disp_Debug1();
-            #if Soft_Code == 494    //494为单白色
-                LED_White_En();
-            #else
+            #if Func_LED_White //白色背光
+                LED_White_Dis();
+            #endif
+            #if Func_3color
                 LED_Green_En();
             #endif
+            Disp_Debug1();
             Delay10ms(30);
                 #if Have_Voice_Func
 					AM5BA_SPI_Init();
@@ -63,15 +71,15 @@ void App_BondTestMode(void)
 					BZ_Beep125();
 				#endif
 
-            while( !Get_Adc_Avg() )
-            {
-			}
+            while( !Get_Adc_Avg() );
             g_AdcDoff = g_AdcSum;
             while( Port_Test )
             {
 				#if Have_Voice_Func
 					App_PlayVoice3();
 				#endif
+                //喂狗
+				WDTR = 0x5A;
 			}
             eBondTestTask = BondTest_Disp2;
             break;
@@ -79,20 +87,26 @@ void App_BondTestMode(void)
         //显示测试画面2，并进行Ntc采集
         case BondTest_Disp2:
             Disp_Debug2();
-            #if Soft_Code == 494    //494为单白色
-                LED_White_Dis();
-            #else
-                LED_Green_Dis();
-            #endif
             #if Func_3color
+                LED_Green_Dis();
                 LED_Yellow_En();
             #endif
             g_MotorSystick =Vibration_time;
             Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
             while( !Get_Ntc_Count() )
-            Motor_Run();
+            {
+                //喂狗
+				WDTR = 0x5A;
+                Motor_Run();
+            }
+            
             while( Port_Test )
-            Motor_Run();
+            {
+                //喂狗
+				WDTR = 0x5A;
+                Motor_Run();
+            }
+            
             Ntc_Caculate();
             eBondTestTask = BondTest_Ntc;
             break;
@@ -100,6 +114,10 @@ void App_BondTestMode(void)
         //进行Ntc判定显示相应画面
         case BondTest_Ntc:
             Clr_Disp();
+            #if Func_3color
+                LED_Yellow_Dis();
+                LED_Red_En();
+            #endif
             if( Port_Debug == 0 )
             {
                 //绑定厂检测
@@ -149,10 +167,6 @@ void App_BondTestMode(void)
 					Disp_Version(Soft_Internal_Version);
                 } 
             }
-            #if Func_3color
-                LED_Yellow_Dis();
-                LED_Red_En();
-            #endif
             Drv_PGA_Init(Adc_PGA_Gain);
             Drv_Adc_Channel_Set(AI3_AI4);		//切换到Tp采集
             while( !Get_Adc_Avg());
@@ -160,6 +174,8 @@ void App_BondTestMode(void)
             Delay10ms(50);
             while( Port_Test )
             {
+                //喂狗
+				WDTR = 0x5A;
 				// 设定绑定厂无法进入
 				if( !Port_Cal )
 				{
@@ -177,6 +193,8 @@ void App_BondTestMode(void)
 					Delay10ms(100);
 					Disp_Temp(0,1,0,g_Cali41Data);
 					Delay10ms(100);
+                    Disp_Temp(0,1,0,g_Distance);
+                    Delay10ms(100);	
 					//产线检测
 					NtcTable_Check();
 

@@ -113,6 +113,10 @@ void App_MemModeTKeyProcess(void)
         eReadyTask_Sta = Ready_DistanceCheck;
         eMain_Task = Task_ReadyMode;
         g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
+        if(eTestmode_num != Insptectmode)
+        {
+            Disp_Time_Date_Ambient();
+        }
         lcd_mem_clr();
     }
 }
@@ -129,7 +133,7 @@ void App_SKeyProcess(void)
 {
     if(Port_Set)
     {
-        if(!uSetFlag.bits.Voiceflag)
+        if(!uSetFlag.bits.Voiceflag && !uErrFlag.bits.Er2)
         {
             #if Have_Voice_Func
                 PlayStatueParam(2 , 0 , 0);
@@ -143,10 +147,11 @@ void App_SKeyProcess(void)
         }
         uSetFlag.bits.Voiceflag = 1;
         lcd_voice_en();				//显示喇叭
+
     }
     else
     {
-        if(uSetFlag.bits.Voiceflag)
+        if(uSetFlag.bits.Voiceflag && !uErrFlag.bits.Er2)
         {
             #if Have_Voice_Func
                 PlayStatueParam(2 , 0 , 0);
@@ -157,6 +162,7 @@ void App_SKeyProcess(void)
         }
         uSetFlag.bits.Voiceflag = 0;
         lcd_voice_clr();				//关闭喇叭
+
     }
 
 }
@@ -192,8 +198,8 @@ void App_KeysReleaseClear(void)
 ****************************************************************************/
 void App_MKeyProcess(void)
 {
-    static int KEY_Forehead_Obj_Save = 0; //额温和物温切换标志
-    static int KEY_Blackbody_Save = 0;	
+    static int KEY_Forehead_Obj_Save = 0; //额温和物温切换标志 ，0表示刚进入记忆模式；1表示不是刚入记忆模式或不是记忆模式；2表示进行额物温切换
+    static int KEY_Blackbody_Save = 0;	  //黑体切换标志位，0表示不能进行黑体切换，1表示可以进行黑体切换
     if(eReadyTask_Sta == Ready_DisEr2)
     {
         KEY_Forehead_Obj_Save = 0;
@@ -202,17 +208,19 @@ void App_MKeyProcess(void)
     if(uKeyPress.bits.MKeyPress && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk  )
     {
         eMain_Task = Task_Memorymode;
-        KEY_Forehead_Obj_Save = 0;
+        KEY_Forehead_Obj_Save = 0; //第一次进入记忆，额物标志位为0，表示可以进行模式切换
     }
-    else if(uKeyHold.bits.MKeyHold && KEY_Forehead_Obj_Save == 0)
+    else if(uKeyHold.bits.MKeyHold && KEY_Forehead_Obj_Save == 0) //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
     {
         KEY_Forehead_Obj_Save = 2;
-        uKeyPress.bits.MKeyPress = 0;
+        #if Func_Obj //没有物温长按抬起会在显示记忆序号的同时显示时间
+            uKeyPress.bits.MKeyPress = 0;
+        #endif 
         uKeyRelease.bits.MKeyRelease = 0;
     }
     if(uKeyRelease.bits.MKeyRelease)
     {
-        KEY_Forehead_Obj_Save = 1;
+        KEY_Forehead_Obj_Save = 1;  //额物标志位为1,表示不是刚进入记忆；该标志位在刚进入记忆是置0
         KEY_Blackbody_Save = 0;
         HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
     }
@@ -233,13 +241,14 @@ void App_MKeyProcess(void)
     if( KEY_Forehead_Obj_Save == 2 && KEY_Blackbody_Save == 0 && eTestmode_num !=Insptectmode && eTestmode_num !=Blackbodymode)
     {
         KEY_Forehead_Obj_Save = 1;//额温和物温切换完成后为1
-        KEY_Blackbody_Save = 1;
-        HalKey_Set_KeyMode(Func_Super_Long, &sModeKey);	//测量键设为超长按
+        KEY_Blackbody_Save = 1; 
+        HalKey_Set_KeyMode(Func_Super_Long, &sModeKey);	//记忆键设为超长按
         uKeyHold.bits.MKeyHold = 0;
         sModeKey.g_Key_Hold_cnt = 0;//重新计数
         #if Func_Obj
-        if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) && eReadyTask_Sta == Ready_ReadyOk )
+        if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) && !uErrFlag.bits.Er2 )
         {
+            lcd_mem_clr();	//M熄灭
             Disp_Testing();
             if( eTestmode_num == Objectmode )
             {
@@ -302,27 +311,25 @@ void App_MKeyProcess(void)
                 BZ_Beep400();
             #endif
         }
-        else
+        while( !Port_Mode )	//等待释放进入
         {
-            #if Vibration
-                g_MotorSystick =Vibration_time;
-            #endif
+            //喂狗
+            WDTR = 0x5A;
         }
-        while( !Port_Mode );	//等待释放进入
         Disp_CAL();	//显示CAL表示进入黑体模式
         Delay10ms(100);
         Disp_Code(Soft_Code);	//显示程序编码
         #if !Screen_Time //有时间的屏，不需要等待。
-        Delay10ms(100);
+            Delay10ms(100);
         #endif
         Disp_Version(Soft_External_Version);	//显示对外程序版本
         Delay10ms(100);
         HalKey_KeyClr();
         Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换	//某些模式会只采集tp故必须切回ntc采集
         #if Func_Ble
-        eBle_Sta = Ble_Disable;	
-        F_Ble_En = Disable;
-        F_Ble_Blink = Disable;	//关闪烁
+            eBle_Sta = Ble_Disable;	
+            F_Ble_En = Disable;
+            F_Ble_Blink = Disable;	//关闪烁
         #endif
         eTestmode_num = Blackbodymode;	//代表进入黑体模式
         eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态

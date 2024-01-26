@@ -25,6 +25,7 @@ eBleModeTask eBle_Sta;
 bit F_Ble_En;		//蓝牙使能
 bit F_Uart_Receive;		//uart接收成功
 bit F_Ble_Blink;		//蓝牙标志闪烁
+bit F_Ble_FirstEnter;
 uint8 g_ble_timeout;	//蓝牙超时变量
 uint8 g_ble_ack_timeout;	//蓝牙数据传输超时变量
 uint8 g_Ble_RxData[DataLenth];		//蓝牙接收数据缓冲区
@@ -335,7 +336,7 @@ uint8 App_UploadData(uint8 L_Upload_func)
 	switch( L_Upload_func )
 	{
 		case TxFunc_Temperature:
-            if(App_Upload_Temperature(RUN))
+            if(App_Upload_Temperature())
             {
                 return 1;
             }
@@ -474,19 +475,20 @@ void App_Upload_DeviceInfo(void)
 **************************************************************************/
 uint8 L_MemTotalNo;
 uint8 L_MemNo;
-uint8 App_Upload_Temperature(bit cmd)
+uint8 App_Upload_Temperature()
 {
 	static uint8 index = 1;
 	static uint8 L_datalenth;
-	static bit F_Ble_FirstEnter = 0;
 	static uint8 L_Checksum = 0;
 	uint16 L_Temp;
     uint8 L_MemAdd;
-	if(cmd == RESET)
-	{
-		F_Ble_FirstEnter = 0;
-		return 0;
-	}
+
+	uint8 L_HourMem;				//用于表示记忆态下显示测量时间小时寄存器
+	uint8 L_MinuteMem;			//用于表示记忆态下显示测量时间分钟寄存器
+	uint8 L_DayMem;				//用于表示记忆态下显示测量时间日期寄存器
+	uint8 L_MonthMem;			//用于表示记忆态下显示测量时间月份寄存器
+	uint16 L_YearMem;				//用于表示记忆态下显示测量时间年份寄存器
+
 	//读取总记录号和记忆号的EEPROM存放地址（注意耳温、额温、物温不是每款都有）
     if(F_Ble_FirstEnter == 0)
     {
@@ -518,28 +520,28 @@ uint8 App_Upload_Temperature(bit cmd)
         L_Temp |= I2C_Random_R(L_MemAdd);
         //获取时
         L_MemAdd++;
-        g_HourMem = I2C_Random_R(L_MemAdd);
+        L_HourMem = I2C_Random_R(L_MemAdd);
         //获取分
         L_MemAdd++;
-        g_MinuteMem = I2C_Random_R(L_MemAdd);
+        L_MinuteMem = I2C_Random_R(L_MemAdd);
         //获取月
         L_MemAdd++;
-        g_MonthMem = I2C_Random_R(L_MemAdd);
+        L_MonthMem = I2C_Random_R(L_MemAdd);
         //获取日
         L_MemAdd++;
-        g_DayMem = I2C_Random_R(L_MemAdd);
+        L_DayMem = I2C_Random_R(L_MemAdd);
         //获取年
         L_MemAdd++;
-        g_YearMem = I2C_Random_R(L_MemAdd);		//只传20xx-2000后的值
+        L_YearMem = I2C_Random_R(L_MemAdd);		//只传20xx-2000后的值
         I2C_Disable();
 
         //测量部位
-        if( (g_MonthMem & 0x20) == 0x20 )		//耳温
+        if( (L_MonthMem & 0x20) == 0x20 )		//耳温
         {
             g_Ble_TxData[L_datalenth++] = 0x01;
             L_Checksum += 0x01;
         }
-        else if( (g_MonthMem & 0x40) == 0x40 )	//额温
+        else if( (L_MonthMem & 0x40) == 0x40 )	//额温
         {
             g_Ble_TxData[L_datalenth++] = 0x02;
             L_Checksum += 0x02;
@@ -560,16 +562,16 @@ uint8 App_Upload_Temperature(bit cmd)
         L_Checksum += L_Temp >> 8;
         g_Ble_TxData[L_datalenth++] = L_Temp;
         L_Checksum += L_Temp;
-        g_Ble_TxData[L_datalenth++] = g_YearMem;
-        L_Checksum += g_YearMem;
-        g_Ble_TxData[L_datalenth++] = g_MonthMem & 0x0F;
-        L_Checksum += g_MonthMem & 0x0F;
-        g_Ble_TxData[L_datalenth++] = g_DayMem;
-        L_Checksum += g_DayMem;
-        g_Ble_TxData[L_datalenth++] = g_HourMem;
-        L_Checksum += g_HourMem;
-        g_Ble_TxData[L_datalenth++] = g_MinuteMem;
-        L_Checksum += g_MinuteMem;
+        g_Ble_TxData[L_datalenth++] = L_YearMem;
+        L_Checksum += L_YearMem;
+        g_Ble_TxData[L_datalenth++] = L_MonthMem & 0x0F;
+        L_Checksum += L_MonthMem & 0x0F;
+        g_Ble_TxData[L_datalenth++] = L_DayMem;
+        L_Checksum += L_DayMem;
+        g_Ble_TxData[L_datalenth++] = L_HourMem;
+        L_Checksum += L_HourMem;
+        g_Ble_TxData[L_datalenth++] = L_MinuteMem;
+        L_Checksum += L_MinuteMem;
 
         //计算下个查询地址
         L_MemNo --;

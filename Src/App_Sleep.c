@@ -35,7 +35,7 @@ void App_Sleep(void)
                 eTestmode_num = Foreheadmode; //防止生产模式关机后直接进入设置模式自动关机时间错误
 			}
             //主要变量初始化（错误清0）
-            uStaFlag.g_StatusFlag = 0;
+            uStaFlag.g_StatusFlag &= 0x02;
             uErrFlag.g_ErrFlag = 0;
             F_Er2_First = 0;
             g_MotorSystick =0;
@@ -135,7 +135,9 @@ void App_Sleep(void)
             {
                 #if Nation
                     while(Port_Test && Port_Mode)//如果按键没有按下 && Port_Test
-                    {					
+                    {	
+                        //喂狗
+		                WDTR = 0x5A;				
                         if( FT0IRQ )
                         {
                             FT0IRQ = 0;
@@ -152,7 +154,9 @@ void App_Sleep(void)
                 #else
                     #if Soft_Code == 751
                         while(Port_Test && Port_Mode)//如果按键没有按下 && Port_Test
-                        {					
+                        {		
+                            //喂狗
+		                    WDTR = 0x5A;				
                             if( FT0IRQ )
                             {
                                 FT0IRQ = 0;
@@ -168,7 +172,9 @@ void App_Sleep(void)
                         } 
                     #else 
                         while(Port_Test)//如果按键没有按下 && Port_Test
-                        {					
+                        {	
+                            //喂狗
+		                    WDTR = 0x5A;					
                             if( FT0IRQ )
                             {
                                 FT0IRQ = 0;
@@ -199,6 +205,7 @@ void App_Sleep(void)
 
             HalKey_KeyClr();	//清所有按键信息
             HalKey_Set_KeyMode(Func_Long, &sModeKey);	//测量键设为长按
+            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
             l_buf = 0;
             eSleepTask_Sta = Sleep_wakeup;
             break;
@@ -212,7 +219,7 @@ void App_Sleep(void)
                 //模式键长按3s切换单位进入设置
                 if( uKeyPress.bits.MKeyPress )
                 {
-                    if( uKeyHold.bits.MKeyHold )
+                    if( uKeyHold.bits.MKeyHold && !uStaFlag.bits.LowBat)
                     {
                         eSleepTask_Sta = Sleep_false;	//还原当前任务状态
                         eMain_Task = Task_Setmode;
@@ -247,7 +254,11 @@ void App_Sleep(void)
                             Disp_24H();
                         }
                         
-                        while(!Port_Mode);
+                        while(!Port_Mode)
+                        {
+                            //喂狗
+		                    WDTR = 0x5A;
+                        }
                         //F_MemoryMode=1;
                     }
                 }

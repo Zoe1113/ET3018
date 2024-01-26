@@ -42,7 +42,6 @@ uint8 g_MonthMem_momeory;  //记忆更新下的模式记忆
 备    注：	无
 **************************************************************************/
 uint8 First_Memory=0;
-uint8  First_Voice=0;
 void App_Memory(void)
 {
     int16 L_Temp;
@@ -55,20 +54,11 @@ void App_Memory(void)
         F_Mem_FirstEnter = 1;	//置已进入标志位
         F_MemNo_Disp = 0;		//首次进入显示记忆序号
         Mem_Init();				//初始化记忆参数
-        First_Voice = 0;
+
         lcd_mem_en();
 
         /******** 短按 ************/
-        if( First_Voice==0 )
-        {
-            if(  uSetFlag.bits.Voiceflag==1 )
-            {
-               #if !Have_Voice_Func
-                    BZ_Beep50();
-                #endif	
-            }
-                First_Voice = 1;
-        }
+
         lcd_obj_clr();										//清除物温标志
         lcd_forehead_clr();									//清除额温标志		
         F_MemNo_Disp = 0;		//清记忆值刷新标志位
@@ -89,16 +79,7 @@ void App_Memory(void)
     //如果按下，且未更新过记忆序号，则更新记忆序号
     if ( uKeyPress.bits.MKeyPress && !F_MemNo_Disp )
     {
-        if( First_Voice==0 )
-        {
-            if(  uSetFlag.bits.Voiceflag==1 )
-            {
-               #if !Have_Voice_Func
-                    BZ_Beep50();
-                #endif	
-            }
-                First_Voice = 1;
-        }
+
         lcd_obj_clr();										//清除物温标志
         lcd_forehead_clr();									//清除额温标志		
         F_MemNo_Disp = 1;		//清记忆值刷新标志位
@@ -215,20 +196,13 @@ static void Disp_MemNo(void)
     //有几组显示几组的方法，当完全为空时，就只显示---
     if(F_MemNull)
     {
-        //Clr_Disp();
         Disp_Null();
-        //lcd_unit_c_clr();
-        //lcd_unit_f_clr();
         if(  uSetFlag.bits.Voiceflag ==1 )
         {
             #if Have_Voice_Func
                 PlayStatueParam(2 , 0 , 0);
                 PlayStatueParam(1 , Play_Stop,0);
                 PlayStatueParam(1 , Play_NoMem,0);
-                /*eAMK_PlayStatus = Play_Stop;
-                App_PlayVoice3();
-                Delay1ms(6);
-                eAMK_PlayStatus = Play_NoMem;*/
             #endif			
         }
 
@@ -250,13 +224,9 @@ static void Disp_MemNo(void)
         if( !Port_Ble_Link && (eTestmode_num == Foreheadmode || eTestmode_num == Objectmode))
             lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
         #endif
-#if Nation
-        if(uStaFlag.bits.midBat!=1 && uStaFlag.bits.LowBat!=1)
-        {//正常电压
-            lcd_fullbat_en();
-            lcd_bat_en();
-        }
-#endif
+        #if Nation
+            LVD_Display();
+        #endif
         j = i/10;
         if( j )
         {
@@ -267,7 +237,6 @@ static void Disp_MemNo(void)
         lcd7 = DispTable[ j ] >> 8;
         lcd8 = DispTable[ j ];
         lcd_mem_en();	//M点亮
-        // Disp_ModeSign();
 
         if(  uSetFlag.bits.Voiceflag ==1 )
         {
@@ -275,12 +244,8 @@ static void Disp_MemNo(void)
                 lcd_voice_en();			//显示喇叭
                 PlayStatueParam(2 , 0 , 0);
                 PlayStatueParam(1 , Play_Stop,0);
-                /*eAMK_PlayStatus = Play_Stop;
-                App_PlayVoice3();
-                Delay1ms(6);*/
                 g_DiDo = i;
                 PlayStatueParam(1 , Play_MemNum,0);
-                //eAMK_PlayStatus = Play_MemNum;
             #endif	
         }
 

@@ -21,6 +21,7 @@ enum eDiscaliTask
 
 
 //此流程属于顺序执行的死循环程序，所有主程序所有时间轮询函数失效，请留意！
+#if Distence_En
 void App_Discali(void)
 {
     uint16 distance_get;
@@ -95,3 +96,4 @@ void App_Discali(void)
             break;
     }
 }
+#endif

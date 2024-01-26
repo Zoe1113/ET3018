@@ -131,5 +131,6 @@ void LCD_Location_Hints_Show(void);
 void LCD_Location_Hints_Disshow(void);
 //void LCD_Location_Pause(void);
 void Disp_High_Precision(bit Unit, int16 Temp);
+void LVD_Display(void);
 #endif
 /*************************************************************************/

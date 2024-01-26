@@ -20,6 +20,8 @@ uint16 distance_get;
 uint16 Key_Time_Count;					//测量键按下的时间计数
 void main(void)
 {
+	//喂狗
+	WDTR = 0x5A;
 	//系统时钟设定
  	OSCM = 0x00;		//开启内置IHRC=8M，外置低速晶振32768，Fcpu=Normal mode
 	Delay1ms(5);
@@ -57,12 +59,12 @@ void main(void)
 	//eeprom参数校验
 	Parm_AutoCheck();
 
-	if( !Port_Debug && Port_Cal )
-	{
-		eSetTask = Set_Unit;		//设置态恢复状态
-		F_FirstEnter_SetMode = 0;
-		eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
-	}
+	// if( !Port_Debug && Port_Cal )
+	// {
+	// 	eSetTask = Set_Unit;		//设置态恢复状态
+	// 	F_FirstEnter_SetMode = 0;
+	// 	eMain_Task = Task_BondTestmode;	//用户模式下短路debug进入绑定检测模式
+	// }
 
 
     #if Have_Voice_Func
@@ -84,6 +86,8 @@ void main(void)
 
 	while(1)
 	{
+		//喂狗
+		WDTR = 0x5A;
 		//10ms基本定时器
 		if(F_10ms)
 		{
@@ -169,30 +173,23 @@ void main(void)
 			{
 				Disp_Colon();
 			}
-	#if Nation
-			//低电压闪烁
-			if( eMain_Task==Task_InitMode|| eMain_Task == Task_BondTestmode )//避免全显时闪烁
-			{
-			}
-			else if( eMain_Task==Task_Setmode || eMain_Task==Task_Sleepmode|| eMain_Task==Task_Calimode)//设置和关机，校准时不显示
-			{
-				lcd_bat_clr();
-				lcd_fullbat_clr();
-			}
-			else
-			{
-				if(uStaFlag.bits.midBat != 1 && uStaFlag.bits.LowBat != 1)
-				{//正常电压
-					lcd_fullbat_en();
-					lcd_bat_en();
-				}
-				else if(uStaFlag.bits.LowBat != 1 && uStaFlag.bits.midBat == 1)
+
+			#if Nation
+				//低电压闪烁
+				if( eMain_Task==Task_InitMode|| eMain_Task == Task_BondTestmode )//避免全显时闪烁
 				{
-					lcd_bat_xor();
+				}
+				else if( eMain_Task==Task_Setmode || eMain_Task==Task_Sleepmode|| eMain_Task==Task_Calimode)//设置和关机，校准时不显示
+				{
+					lcd_bat_clr();
 					lcd_fullbat_clr();
 				}
-			}
-	#endif
+				else
+				{
+ 					LVD_Display();
+				}
+			#endif
+
 			#if Func_Ble
 				//蓝牙超时时间累加
 				g_ble_timeout ++;
