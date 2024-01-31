@@ -221,6 +221,27 @@ void App_Sleep(void)
                 {
                     if( uKeyHold.bits.MKeyHold && !uStaFlag.bits.LowBat)
                     {
+                        Voice_Check();
+                        if( uSetFlag.bits.Voiceflag == 1 )
+                        {
+                            #if Have_Voice_Func
+                                PlayStatueParam(2 , 0 , 0);
+                                PlayStatueParam(1 , Play_Stop,0);
+                                PlayStatueParam(1 , Play_Di,0);
+                            #else		
+                                BZ_Beep125();
+                            #endif
+                        }
+                        #if Vibration
+                            else
+                            {
+                                //振动
+                                Port_Motor = 1;
+                                Delay10ms(25);
+                                Port_Motor = 0;
+                                
+                            }
+                        #endif  
                         eSleepTask_Sta = Sleep_false;	//还原当前任务状态
                         eMain_Task = Task_Setmode;
                         #if !Nation

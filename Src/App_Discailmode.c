@@ -81,7 +81,11 @@ void App_Discali(void)
         //校准出错等待关机
         case Discali_Err:
             Delay10ms(100);
-            while( Port_Test );
+            while( Port_Test )
+            {
+                //喂狗
+		        WDTR = 0x5A;
+            }
             eDiscaliTask = Discail_Dis;			//恢复当前任务以便下回从第一个任务开始
             eMain_Task = Task_Sleepmode;        //ER9 报错按键关机
             break;

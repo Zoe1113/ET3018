@@ -158,6 +158,10 @@ void App_SKeyProcess(void)
                 PlayStatueParam(1 , Play_Stop,0);
                 App_PlayVoice3();
             #endif
+
+            #if Vibration
+                g_MotorSystick = Vibration_time;   
+            #endif  
             Auto_TurnOff_Time_Sel();
         }
         uSetFlag.bits.Voiceflag = 0;
@@ -287,6 +291,12 @@ void App_MKeyProcess(void)
                     BZ_Beep50();		//·äÃù2Éù
                 #endif						
             }
+            #if Vibration
+            else
+            {              
+			    g_MotorSystick = Vibration_time;                    
+            }
+            #endif
         }
         #endif
     }
@@ -302,9 +312,9 @@ void App_MKeyProcess(void)
         if( uSetFlag.bits.Voiceflag )
         {
             #if Have_Voice_Func
-                PlayStatueParam(2 , 0 , 0);
-                PlayStatueParam(1 , Play_Stop,0);
-                PlayStatueParam(1 , Play_Di,0);
+                AM5BA_Send_Cmd(LL_Stop, SS_Stop, Nodata);
+                Delay10ms(5);
+                AM5BA_Send_Cmd(LL_Broadcast, SS_Di, Nodata);
             #else
                 BZ_Beep400();
                 BZ_Beep400();

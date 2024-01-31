@@ -34,7 +34,18 @@ void App_BondTestMode(void)
             #endif
             Drv_Adc_Init();
             Drv_Adc_Channel_Set(ACM_ACM);
-
+            #if Have_Voice_Func
+                AM5BA_SPI_Init();
+                AM5BA_Power_Enable();
+                PlayStatueParam(2 , 0 , 0);
+                App_PlayVoice3();
+                PlayStatueParam(1 , Play_VolumeMax,0);
+                App_PlayVoice3();
+                PlayStatueParam(1 , Play_Di,0);
+                App_PlayVoice3();
+			#else
+                BZ_Beep125();
+            #endif
             Disp_All();
             LED_CloseAll();
             #if Func_LED_White //°×É«±³¹â
@@ -58,18 +69,7 @@ void App_BondTestMode(void)
             #endif
             Disp_Debug1();
             Delay10ms(30);
-                #if Have_Voice_Func
-					AM5BA_SPI_Init();
-					AM5BA_Power_Enable();
-                    PlayStatueParam(2 , 0 , 0);
-                    App_PlayVoice3();
-                    PlayStatueParam(1 , Play_VolumeMax,0);
-                    App_PlayVoice3();
-                    PlayStatueParam(1 , Play_Di,0);
-                    App_PlayVoice3();
-				#else
-					BZ_Beep125();
-				#endif
+
 
             while( !Get_Adc_Avg() );
             g_AdcDoff = g_AdcSum;

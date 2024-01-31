@@ -51,15 +51,11 @@ void App_SetMode(void)
         /*******************************/
 
         //上电复位由于未使能，故无法播报（设计就是无法播报）
-        Voice_Check();
-        if(  uSetFlag.bits.Voiceflag ==1 )
-        {
-            #if Have_Voice_Func
-            PlayStatueParam(2 , 0 , 0);
-                PlayStatueParam(1 , Play_Stop,0);
-                PlayStatueParam(1 , Play_Di,0);
-            #endif			
-        }
+        
+        // if(  uSetFlag.bits.Voiceflag ==1 )
+        // {
+	
+        // }
 		if( eMain_Task == Task_ParamModifymode )
 		{
 				#if ParamModif 

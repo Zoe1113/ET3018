@@ -30,9 +30,9 @@ void Tone_Init(void)
     if(  uSetFlag.bits.Voiceflag ==1 )
     {
         #if Have_Voice_Func
-        PlayStatueParam(2 , 0 , 0);
-        PlayStatueParam(1 , Play_Stop,0);
-        PlayStatueParam(1 , Play_Di,0);
+        AM5BA_Send_Cmd(LL_Stop, SS_Stop, Nodata);
+        Delay10ms(5);
+        AM5BA_Send_Cmd(LL_Broadcast, SS_Di, Nodata);
         #else
             BZ_Beep125();
         #endif

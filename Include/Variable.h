@@ -47,7 +47,7 @@
 
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 751
+#define Soft_Code 456
 
 #if Soft_Code == 999   //四色背光/测距
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
@@ -67,6 +67,9 @@
 #endif
 
 #if Soft_Code == 715   //四色背光/测距
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
@@ -84,10 +87,12 @@
 #endif
 
 #if Soft_Code == 716   //四色背光/汇聚灯
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 1			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
-    #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
     #define Screen_Time    0			//0"无时间显示屏  1"有时间显示屏
     #define Func_Ble 0					//蓝牙功能开启（0未开启，1开启）
     #define Func_Obj 0					//0:无物温功能，1:有物温功能
@@ -102,6 +107,9 @@
 #endif
 
 #if Soft_Code == 717   //四色背光/测距/振动/语音/蓝牙
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1    			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
@@ -119,6 +127,9 @@
 #endif
 
 #if Soft_Code == 718   //四色背光/汇聚灯/振动/语音/蓝牙
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 1			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     0				//0"国内  1"国外
@@ -155,6 +166,9 @@
 #endif
 
 #if Soft_Code == 403   //国外/四色背光/汇聚灯/振动/语音
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 1			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -172,6 +186,9 @@
 #endif
 
 #if Soft_Code == 404   //国外/四色背光/测距/振动/语音
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -228,6 +245,9 @@
 #endif
 
 #if Soft_Code == 414   //国外/三色背光
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -264,6 +284,9 @@
 #endif
 
 #if Soft_Code == 446   //国外/三色背光/测距/振动/无语音
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -281,6 +304,9 @@
 #endif
 
 #if Soft_Code == 448   //国外/三色背光/无测距/无汇聚灯/蓝牙/无语音
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3017	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -298,6 +324,9 @@
 #endif
 
 #if Soft_Code == 453   //国外/三色背光/测距/振动/语音/蓝牙
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -316,6 +345,9 @@
 
 
 #if Soft_Code == 454   //国外/三色背光/测距/蓝牙/英语/振动
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3017	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 1     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -332,7 +364,10 @@
     #define Func_unit 1                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
-#if Soft_Code == 503   //国外/三色背光/测距/蓝牙/英语/振动
+#if Soft_Code == 503   //国外/三色背光/振动
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 0			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外
@@ -370,6 +405,9 @@
 #endif
 
 #if Soft_Code == 456   //国外/四色背光/汇聚灯/振动/无语音
+    #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
+    #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
+
     #define Focus_Distance 1			//1:汇聚灯	0:测距款
     #define Distence_En 0     			//1:开启测距功能   0:关闭测距功能
     #define Nation     1				//0"国内  1"国外

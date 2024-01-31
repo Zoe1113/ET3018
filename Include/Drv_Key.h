@@ -21,7 +21,6 @@
 //连续按使能码
 #define En_Cp	0x01		//使能加速按标志位
 
-extern uint8 Text_Readyok;			//准备进入测量模式
 //各按键按下标志位结构体
 typedef union
 {

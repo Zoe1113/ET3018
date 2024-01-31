@@ -15,9 +15,7 @@ V1.0：
 #include "Include.h"
 extern uint8 Ble_Waittostart;      //等待重连的延时
 //主程序
-uint8 Text_Readyok;			//准备进入测量模式
 uint16 distance_get;	
-uint16 Key_Time_Count;					//测量键按下的时间计数
 void main(void)
 {
 	//喂狗
