@@ -221,7 +221,7 @@ static void Disp_MemNo(void)
         //显示记忆序号
         Clr_Disp();
         #if Func_Ble
-        if( !Port_Ble_Link && (eTestmode_num == Foreheadmode || eTestmode_num == Objectmode))
+         if( !Port_Ble_Link && eTestmode_num != Insptectmode)
             lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
         #endif
         #if Nation

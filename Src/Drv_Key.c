@@ -337,9 +337,9 @@ void App_MKeyProcess(void)
         HalKey_KeyClr();
         Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换	//某些模式会只采集tp故必须切回ntc采集
         #if Func_Ble
-            eBle_Sta = Ble_Disable;	
-            F_Ble_En = Disable;
-            F_Ble_Blink = Disable;	//关闪烁
+            F_Ble_En = Enable;
+            if( !Port_Ble_Link && eTestmode_num != Insptectmode)
+                lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
         #endif
         eTestmode_num = Blackbodymode;	//代表进入黑体模式
         eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态

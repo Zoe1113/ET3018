@@ -213,7 +213,7 @@ void main(void)
 		#if Func_Ble
 			if( uSetFlag.bits.BleEnable == Enable )
 			{
-				if( eMain_Task != Task_BondTestmode && ( eTestmode_num == Foreheadmode || eTestmode_num == Objectmode ) )
+				if( eMain_Task != Task_BondTestmode &&  eTestmode_num != Insptectmode )
 					App_BleMode();
 			}
 		#endif

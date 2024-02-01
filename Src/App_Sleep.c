@@ -204,7 +204,7 @@ void App_Sleep(void)
             FGIE = 1;
 
             HalKey_KeyClr();	//清所有按键信息
-            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//测量键设为长按
+            HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
             HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
             l_buf = 0;
             eSleepTask_Sta = Sleep_wakeup;

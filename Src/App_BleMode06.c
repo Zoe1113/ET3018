@@ -77,7 +77,15 @@ void App_BleMode(void)
 				lcd_ble_en();
 				g_ble_timeout = 0;
 				g_ble_ack_timeout = 0;
-				g_AutoTurnOff_Count = CountDown_1min;   //此处可能为OTA时候造成的断线，然他保持至少一分钟在线的时间完成OTA
+				if(eTestmode_num == Blackbodymode)
+				{
+					g_AutoTurnOff_Count = CountDown_6min;   //此处可能为OTA时候造成的断线，然他保持至少一分钟在线的时间完成OTA
+				}
+				else
+				{
+					g_AutoTurnOff_Count = CountDown_30sec;
+				}
+
 				eBle_Sta = BLE_UpdateTime;
 			}
 			break;
@@ -427,18 +435,10 @@ void App_Upload_DeviceInfo(void)
 	g_Ble_TxData[L_lenth++] = Ble_Name;
 	L_Checksum += Ble_Name;
 	
-    #if Project_Name == 3018
-        #if Focus_Distance
-            g_Ble_TxData[L_lenth++] = ASCII_c;
-            L_Checksum += ASCII_c;
-        #else
-            g_Ble_TxData[L_lenth++] = ASCII_b;
-            L_Checksum += ASCII_b;
-        #endif
-    #else
-        g_Ble_TxData[L_lenth++] = ASCII_Sapce;
-        L_Checksum += ASCII_Sapce;
-    #endif
+
+	g_Ble_TxData[L_lenth++] = ASCII_Sapce;
+	L_Checksum += ASCII_Sapce;
+
 
 
 	//发送程序编码
