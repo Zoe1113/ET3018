@@ -144,7 +144,7 @@ void App_BondTestMode(void)
                 }
                 if( !Port_Set )
                 {
-                    lcd_ble_en();
+                    lcd_mem_en();
                 }
                 
 

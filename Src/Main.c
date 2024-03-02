@@ -137,11 +137,11 @@ void main(void)
 		{
 			F_50ms = 0;
 
-			//开机全显外都可以使能日期、时间、环温循环显示
-			if( (eMain_Task == Task_Memorymode || eMain_Task == Task_ReadyMode || eMain_Task == Task_Testingmode) && (eTestmode_num != Insptectmode))
-			{
-				Disp_Time_Date_Ambient();
-			}
+			// //开机全显外都可以使能日期、时间、环温循环显示
+			// if( (eMain_Task == Task_Memorymode || eMain_Task == Task_ReadyMode || eMain_Task == Task_Testingmode) && (eTestmode_num != Insptectmode))
+			// {
+			// 	Disp_Time_Date_Ambient();
+			// }
 			
 			//额温滚屏
 			if(F_Disp_Dash)
@@ -159,7 +159,7 @@ void main(void)
 			F_500ms = 0;
 
 			//系统时间更新
-			Update_SysTime();
+			//Update_SysTime();
 
 			#if !Screen_Time
 				if(High_Precision_Flag)
@@ -167,10 +167,10 @@ void main(void)
 			#endif
 
 			//开机全显外都可以使能闪烁
-			if( (eMain_Task == Task_ReadyMode || eMain_Task == Task_Testingmode) && (eTestmode_num != Insptectmode))
-			{
-				Disp_Colon();
-			}
+			// if( (eMain_Task == Task_ReadyMode || eMain_Task == Task_Testingmode) && (eTestmode_num != Insptectmode))
+			// {
+			// 	Disp_Colon();
+			// }
 
 			#if Nation
 				//低电压闪烁

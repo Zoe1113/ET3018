@@ -141,7 +141,7 @@ void App_Sleep(void)
                         if( FT0IRQ )
                         {
                             FT0IRQ = 0;
-                            Update_SysTime();	//系统时间更新
+                            //Update_SysTime();	//系统时间更新
                             FCPUM1 = 1;		//Green mode（不能关T0模块）
                             NOP(2);
                         }
@@ -302,6 +302,7 @@ void App_Sleep(void)
             eMain_Task = Task_InitMode;
             eTestmode_num = Foreheadmode;	//开机进入额温模式
             Port_Ble_En = 0;  //蓝牙使能准备
+            g_AgeSelectNum = 3;//开机时默认年龄选择36+
             HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
             HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
             #if Have_Voice_Func

@@ -202,15 +202,10 @@ void App_InitMode(void)
 
             Clr_Disp888();
             Disp_Ready();	//首次开机必须显示_ _._
-            if(eTestmode_num != Insptectmode)
-            {
-                g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
-                Disp_Time_Date_Ambient();
-            }
             Disp_Unit();		//显示单位
             Disp_ModeSign();	//显示模式符号	
             App_SKeyProcess(); //设置键
-        
+            Disp_Gge_Select(3);
 
             HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
             #if Distence_En==1								//带距离功能

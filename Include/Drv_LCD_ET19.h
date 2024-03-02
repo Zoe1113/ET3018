@@ -21,63 +21,71 @@ sfr	lcd15 = 0xf0f ;
 sfr lcd16 = 0xf10 ;
 
 //常用lcd符号宏定义
-#define lcd_mem 0x08        //记忆符号
+#define lcd_mem 0x02        //记忆符号
 #define lcd_bat 0x04        //低电压标志
 #define lcd_full_bat 0x08       //电池内部显示
-#define lcd_colon 0x08      //时间的冒号
+
 #define lcd_dash 0x02       //- (数字8中间的一横)
-#define lcd_am  0x08        //AM标志
-#define lcd_pm  0x08        //PM标志
-#define lcd_timedash 0x08   //日期的横杠
+
 #define lcd_point 0x08      //小数点的标志
 #define lcd_forehead 0x08   //额温标志
 #define lcd_obj 0x01        //物温标志
 #define lcd_voice 0x04      //语音标志
-//#define lcd_voiceban 0x08   //禁止标志（语音）
-#define lcd_ble 0x02        //蓝牙标志
+
 #define lcd_c 0x02          //摄氏度标志
 #define lcd_f 0x01          //华氏度标志
 
+#define lcd_age1 0x04          //0-3月图标
+#define lcd_age2 0x02          //3-36月图标
+#define lcd_age3 0x01          //36+图标
+#define lcd_age4 0x08          //年龄分段外框
+
 
 //显示指定lcd图标
-#define lcd_mem_en()        { lcd9 |= lcd_mem; }	            //记忆符号点亮
+#define lcd_mem_en()        { lcd0 |= lcd_mem; }	            //记忆符号点亮
 #define lcd_bat_en()        { lcd1|= lcd_bat; }                 //低电压符号点亮
-#define lcd_fullbat_en()        { lcd0|= lcd_full_bat; }                 //电池内部符号点亮
-#define lcd_colon_en()      { lcd11 |= lcd_colon; }             //点亮时间值的冒号
-#define lcd_am_en()         { lcd15 |= lcd_am; }                //AM
-#define lcd_pm_en()         { lcd1 |= lcd_pm; }                 //PM
-#define lcd_timedash_en()   { lcd13 |= lcd_timedash; }          //点亮日期的横杠    //time - sign
+#define lcd_fullbat_en()    { lcd1|= lcd_full_bat; }                 //电池内部符号点亮
+
+
 #define lcd_point_en()      { lcd5 |= lcd_point; }              //点亮小数点
 #define lcd_forehead_en()   { lcd2 |= lcd_forehead; }           //点亮额温标志
 #define lcd_obj_en()        { lcd0|= lcd_obj; }                 //点亮物温标志
 #define lcd_voice_en()      { lcd0|= lcd_voice; }               //语音标志显示     
 //#define lcd_voiceban_en()   { lcd0|= lcd_voiceban; }            //点亮语音禁止符号  
-#define lcd_ble_en()        { lcd0 |= lcd_ble; }                //显示蓝牙符号
+
 #define lcd_unit_c_en()     { lcd1 |= lcd_c; }                  //显示摄氏度
 #define lcd_unit_f_en()     { lcd1 |= lcd_f; }                  //显示华氏度
 
+#define lcd_age1_en()       {lcd9 |= lcd_age1;}     //显示0-3月图标
+#define lcd_age2_en()       {lcd9 |= lcd_age2;}     //显示3-6月图标
+#define lcd_age3_en()       {lcd9 |= lcd_age3;}     //显示36+月图标
+#define lcd_age4_en()       {lcd9 |= lcd_age4;}     //显示年龄外框图标
+
 //清除指定lcd图标
-#define lcd_mem_clr() 	    { lcd9 &= ~lcd_mem; }	            //记忆符号熄灭
+#define lcd_mem_clr() 	    { lcd0 &= ~lcd_mem; }	            //记忆符号熄灭
 #define lcd_bat_clr()       { lcd1 &= ~lcd_bat; }               //低电压符号关闭
-#define lcd_fullbat_clr()        { lcd0 &= ~lcd_full_bat; }                 //电池内部符号关闭
-#define lcd_colon_clr()     { lcd11 &= ~lcd_colon; }            //清除时间的冒号
-#define lcd_am_clr()        { lcd15 &= ~lcd_am; }               //AM标志清除
-#define lcd_pm_clr()        { lcd1 &= ~lcd_pm; }                //PM标志清除
-#define lcd_timedash_clr()  { lcd13 &= ~lcd_timedash; }         //日期的横杠清除
+#define lcd_fullbat_clr()   { lcd1 &= ~lcd_full_bat; }           //电池内部符号关闭
+
+
 #define lcd_point_clr()     { lcd5 &= ~lcd_point; }             //点亮小数点
 #define lcd_forehead_clr()  { lcd2 &= ~lcd_forehead; }          //额温标志
 #define lcd_obj_clr()       { lcd0 &= ~lcd_obj; }               //物温标志
 #define lcd_voice_clr()     { lcd0 &= ~lcd_voice; }             //语音标志
 //#define lcd_voiceban_clr()  { lcd0 &= ~lcd_voiceban; }          //熄灭语音关闭符号     
-#define lcd_ble_clr()       { lcd0 &= ~lcd_ble; }               //关闭蓝牙
+
 #define lcd_unit_c_clr()    { lcd1 &= ~lcd_c;}                  //清除摄氏度标志
 #define lcd_unit_f_clr()    { lcd1 &= ~lcd_f; }                 //清除华氏度标志
+
+#define lcd_age1_clr()       {lcd9 &= ~lcd_age1;}       //清除0-3月图标
+#define lcd_age2_clr()       {lcd9 &= ~lcd_age2;}       //清除3-36月图标
+#define lcd_age3_clr()       {lcd9 &= ~lcd_age3;}       //清除36+月图标
+#define lcd_age4_clr()       {lcd9 &= ~lcd_age4;}       //清除年龄外框
 
 
 
 //消隐指定lcd图标
-#define lcd_colon_xor()     { lcd11 ^= lcd_colon; }
-#define lcd_ble_xor()       { lcd0 ^= lcd_ble; }
+// #define lcd_colon_xor()     { lcd11 ^= lcd_colon; }
+// #define lcd_ble_xor()       { lcd0 ^= lcd_ble; }
 #define lcd_bat_xor()        { lcd1 ^= lcd_bat; } 
 
 extern uint16 	DispTable[];
@@ -132,5 +140,7 @@ void LCD_Location_Hints_Disshow(void);
 //void LCD_Location_Pause(void);
 void Disp_High_Precision(bit Unit, int16 Temp);
 void LVD_Display(void);
+void Disp_Gge_Select(uint8 num);
+void Disp_Gge_Select_Clr(void);
 #endif
 /*************************************************************************/

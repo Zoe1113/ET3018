@@ -47,10 +47,12 @@ void App_ReadyMode(void)
     App_SKeyProcess(); //设置键
     App_MKeyProcess(); //模式键
     App_KeysReleaseClear(); //清除按键抬起标志位
-
-
     
     Cal_Inspect_Detect(); //进入绑定和校准
+
+    Disp_Gge_Select(g_AgeSelectNum);
+
+
 
     static uint8 Far_Count=0;			//距离过远计时
     switch( eReadyTask_Sta )
@@ -61,16 +63,10 @@ void App_ReadyMode(void)
                 lcd_bat_clr();
             #endif
             HalKey_KeyClr();	//清除所有按键信息		
-            g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
-            if(eTestmode_num != Insptectmode)
-            {
-                Disp_Time_Date_Ambient();
-            }
             Far_Count = 0;
             #if Func_Ble
                 F_Ble_En = Enable;		//开启蓝牙
             #endif
-
 			eReadyTask_Sta = Ready_Refresh; 
             break;
 

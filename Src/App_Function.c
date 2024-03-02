@@ -53,7 +53,6 @@ void Fever_alarm(int16 Temp)
 {
     LED_CloseAll();
     uStaFlag.bits.Fever = 0;
-    //LED_White_Dis();
 
 #if Func_3color
     if (uSetFlag.bits.Unit)

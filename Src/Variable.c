@@ -46,7 +46,7 @@ eTask eMain_Task;
 uStatus uStaFlag;
 uErr uErrFlag;
 
-
+uint8 g_AgeSelectNum;	    //ÄêÁäÑ¡Ôñ
 
 #pragma rambank off
 /*************************************************************************/

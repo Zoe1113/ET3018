@@ -57,6 +57,24 @@ uint8 g_voicenum;
 9、长按开机、两次按下测量进入生产态；ok；
 **************************************************************************
 
+/**************************************************************************
+    函数名称：	void Select_Age(void)
+    函数功能：	选择不同年龄分段
+    输入参数：	g_AgeSelectNum
+    输出参数：	g_AgeSelectNum
+    返回值  ：	无
+    占用空间：	TBD
+****************************************************************************/
+void  Select_Age(void)
+{
+    g_AgeSelectNum ++;
+    if(g_AgeSelectNum >3)
+    {
+        g_AgeSelectNum = 1;
+    }
+
+}
+
 
 
 /**************************************************************************
@@ -112,11 +130,7 @@ void App_MemModeTKeyProcess(void)
         #endif
         eReadyTask_Sta = Ready_DistanceCheck;
         eMain_Task = Task_ReadyMode;
-        g_50ms_Count = DispTime_Init;	//循环显示时间、日期、ntc计时器赋初值
-        if(eTestmode_num != Insptectmode)
-        {
-            Disp_Time_Date_Ambient();
-        }
+
         lcd_mem_clr();
     }
 }
@@ -209,12 +223,7 @@ void App_MKeyProcess(void)
         KEY_Forehead_Obj_Save = 0;
     }
     //记忆键按下进入记忆模式
-    if(uKeyPress.bits.MKeyPress && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk  )
-    {
-        eMain_Task = Task_Memorymode;
-        KEY_Forehead_Obj_Save = 0; //第一次进入记忆，额物标志位为0，表示可以进行模式切换
-    }
-    else if(uKeyHold.bits.MKeyHold && KEY_Forehead_Obj_Save == 0) //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
+    if(uKeyHold.bits.MKeyHold &&eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk) //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
     {
         KEY_Forehead_Obj_Save = 2;
         #if Func_Obj //没有物温长按抬起会在显示记忆序号的同时显示时间
@@ -222,8 +231,18 @@ void App_MKeyProcess(void)
         #endif 
         uKeyRelease.bits.MKeyRelease = 0;
     }
+    else if(uKeyRelease.bits.MKeyRelease &&  KEY_Blackbody_Save == 0)
+    {
+        if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode)
+        {
+            Select_Age();// 年龄选择
+            Disp_Gge_Select(g_AgeSelectNum);
+            BZ_Beep125();
+        }
+    }
     if(uKeyRelease.bits.MKeyRelease)
     {
+        uKeyRelease.bits.MKeyRelease = 0;
         KEY_Forehead_Obj_Save = 1;  //额物标志位为1,表示不是刚进入记忆；该标志位在刚进入记忆是置0
         KEY_Blackbody_Save = 0;
         HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
@@ -275,8 +294,8 @@ void App_MKeyProcess(void)
                 LED_Green_En();		//开启绿光
             #endif
             g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-            g_50ms_Count = DispTime_Init;
-            
+
+            Disp_Gge_Select(g_AgeSelectNum);
             eMain_Task = Task_ReadyMode;
             eReadyTask_Sta = Ready_NoRefresh;      //等待时间到后不需要更新显示
             if( uSetFlag.bits.Voiceflag)

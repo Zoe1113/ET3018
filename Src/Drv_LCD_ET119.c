@@ -70,68 +70,68 @@ void Lcd_Init( void )
 备    注:	其中月1-12，日1-31，时最大0-23，分0-59
 特规品:	一般就是月日调换，形参传递互换left和right即可
 **************************************************************************/
-void Disp_Time( bit F_time, bit F_Format, uint8 left, uint8 right)
-{
-    uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4;
+// void Disp_Time( bit F_time, bit F_Format, uint8 left, uint8 right)
+// {
+//     uint8 R_LCD1,R_LCD2,R_LCD3,R_LCD4;
 
-    //如果是时间且12小时制则进行转换
-    if( F_Format )
-    {
-        if ( left > 12 )
-        {
-            left = left - 12;
-            lcd_pm_en();		//点亮PM
-            lcd_am_clr();
-        }
-        else if ( left == 12 )
-        {
-            lcd_pm_en();		//点亮PM
-            lcd_am_clr();
-        }
-        else if ( left == 0 )
-        {
-            left = 12;
-            lcd_am_en();		//点亮AM
-            lcd_pm_clr();
-        }
-        else
-        {
-            lcd_am_en();		//点亮AM
-            lcd_pm_clr();
-        }
-    }
+//     //如果是时间且12小时制则进行转换
+//     if( F_Format )
+//     {
+//         if ( left > 12 )
+//         {
+//             left = left - 12;
+//             lcd_pm_en();		//点亮PM
+//             lcd_am_clr();
+//         }
+//         else if ( left == 12 )
+//         {
+//             lcd_pm_en();		//点亮PM
+//             lcd_am_clr();
+//         }
+//         else if ( left == 0 )
+//         {
+//             left = 12;
+//             lcd_am_en();		//点亮AM
+//             lcd_pm_clr();
+//         }
+//         else
+//         {
+//             lcd_am_en();		//点亮AM
+//             lcd_pm_clr();
+//         }
+//     }
 
-    //取十位
-    R_LCD1 = left / 10;
-    //取个位
-    R_LCD2 = left % 10;
-    //取十位
-    R_LCD3 = right / 10;
-    //取个位
-    R_LCD4 = right % 10;
+//     //取十位
+//     R_LCD1 = left / 10;
+//     //取个位
+//     R_LCD2 = left % 10;
+//     //取十位
+//     R_LCD3 = right / 10;
+//     //取个位
+//     R_LCD4 = right % 10;
 
-    lcd9 &= 0X08;
-    lcd9 |= DispTable[ R_LCD1 ] >> 8;
-    lcd10 = DispTable[ R_LCD1 ];
-    lcd11 = DispTable[ R_LCD2 ] >> 8;
-    lcd12 = DispTable[ R_LCD2 ];
-    lcd13 = DispTable[ R_LCD3 ] >> 8;
-    lcd14 = DispTable[ R_LCD3 ];
-    lcd15 &= 0X08;
-    lcd15 |= DispTable[ R_LCD4 ] >> 8;
-    lcd16 = DispTable[ R_LCD4 ];
+//     lcd9 &= 0X08;
+//     lcd9 |= DispTable[ R_LCD1 ] >> 8;
+//     lcd10 = DispTable[ R_LCD1 ];
+//     lcd11 = DispTable[ R_LCD2 ] >> 8;
+//     lcd12 = DispTable[ R_LCD2 ];
+//     lcd13 = DispTable[ R_LCD3 ] >> 8;
+//     lcd14 = DispTable[ R_LCD3 ];
+//     lcd15 &= 0X08;
+//     lcd15 |= DispTable[ R_LCD4 ] >> 8;
+//     lcd16 = DispTable[ R_LCD4 ];
 
-    if(F_time)
-    {
-        lcd_colon_en();	//点亮:
-    }
-    else
-    {
-        lcd_pm_clr();
-        lcd_am_clr();	//清除AM PM
-        lcd_timedash_en();	//点亮-
-    }
-}
+//     if(F_time)
+//     {
+//         lcd_colon_en();	//点亮:
+//     }
+//     else
+//     {
+//         lcd_pm_clr();
+//         lcd_am_clr();	//清除AM PM
+//         lcd_timedash_en();	//点亮-
+//     }
+// }
 
 /**************************************************************************
 函数名称:	Disp_Year()
@@ -142,30 +142,30 @@ void Disp_Time( bit F_time, bit F_Format, uint8 left, uint8 right)
 占用空间:	TBD
 备    注:	无
 **************************************************************************/
-void Disp_Year(uint16 L_buf)
-{
-    uint8 R_LCD1,R_LCD2;
+// void Disp_Year(uint16 L_buf)
+// {
+//     uint8 R_LCD1,R_LCD2;
 
-    L_buf -= 2000;
+//     L_buf -= 2000;
 
-    //取十位
-    R_LCD1 = L_buf /10;
-    //取个位
-    R_LCD2 = L_buf % 10;
+//     //取十位
+//     R_LCD1 = L_buf /10;
+//     //取个位
+//     R_LCD2 = L_buf % 10;
 
-    lcd_pm_clr();
-    lcd_am_clr();	//清除AM PM
+//     lcd_pm_clr();
+//     lcd_am_clr();	//清除AM PM
 
-    lcd9 = DispTable[ 2 ] >> 8;
-    lcd10 = DispTable[ 2 ];
-    lcd11 = DispTable[ 0 ] >> 8;
-    lcd12 = DispTable[ 0 ];
-    lcd13 = DispTable[ R_LCD1 ] >> 8;
-    lcd14 = DispTable[ R_LCD1 ];
-    lcd15 &= 0X08;
-    lcd15 |= DispTable[ R_LCD2 ] >> 8;
-    lcd16 = DispTable[ R_LCD2 ];
-}
+//     lcd9 = DispTable[ 2 ] >> 8;
+//     lcd10 = DispTable[ 2 ];
+//     lcd11 = DispTable[ 0 ] >> 8;
+//     lcd12 = DispTable[ 0 ];
+//     lcd13 = DispTable[ R_LCD1 ] >> 8;
+//     lcd14 = DispTable[ R_LCD1 ];
+//     lcd15 &= 0X08;
+//     lcd15 |= DispTable[ R_LCD2 ] >> 8;
+//     lcd16 = DispTable[ R_LCD2 ];
+// }
 
 /**************************************************************************
 函数名称:	void Clr_SetTime( uint8 L_Blink )
@@ -468,24 +468,14 @@ void Disp_Version(uint16 num)
     //取个位
     R_LCD2 = num % 10;
 
-    #if Screen_Time
-        lcd9 = 0x05;
-        lcd10 = 0x0E;
-        lcd11 = DispTable[ R_LCD1 ] >> 8;
-        lcd12 = DispTable[ R_LCD1 ];
-        lcd13 = DispTable[ R_LCD2 ] >> 8;
-        lcd14 = DispTable[ R_LCD2 ];
-        lcd15 = 0X00;
-        lcd16 = 0x00;
-    #else
-        lcd3 = 0x05;
-        lcd4 = 0x0E;
-        lcd5 = DispTable[ R_LCD1 ] >> 8;
-        lcd6 = DispTable[ R_LCD1 ];
-        lcd7 = DispTable[ R_LCD2 ] >> 8;
-        lcd8 = DispTable[ R_LCD2 ];
-        lcd5 |= 0x08;
-    #endif
+
+    lcd3 = 0x05;
+    lcd4 = 0x0E;
+    lcd5 = DispTable[ R_LCD1 ] >> 8;
+    lcd6 = DispTable[ R_LCD1 ];
+    lcd7 = DispTable[ R_LCD2 ] >> 8;
+    lcd8 = DispTable[ R_LCD2 ];
+    lcd5 |= 0x08;
 }
 
 
@@ -510,13 +500,6 @@ void Clr_Disp(void)
     lcd7 = 0x00;
     lcd8 = 0x00;
     lcd9 = 0x00;
-    lcd10 = 0x00;
-    lcd11 = 0x00;
-    lcd12 = 0x00;
-    lcd13 = 0x00;
-    lcd14 = 0x00;
-    lcd15 = 0x00;
-    lcd16 = 0x00;
 }
 
 /**************************************************************************
@@ -549,7 +532,7 @@ void Clr_Disp888(void)
 **************************************************************************/
 void Disp_All(void)
 {
-    lcd0 = 0xff;
+    lcd0 = 0xf7;
     lcd1 = 0xff;
     lcd2 = 0xff;
     lcd3 = 0xff;
@@ -559,56 +542,65 @@ void Disp_All(void)
     lcd7 = 0xff;
     lcd8 = 0xff;
     lcd9 = 0xff;
-    lcd10 = 0xff;
-    lcd11 = 0xff;
-    lcd12 = 0xff;
-    lcd13 = 0xff;
-    lcd14 = 0xff;
-    lcd15 = 0xff;
-    lcd16 = 0xff;
+}
 
-    if(eMain_Task != Task_BondTestmode) //绑定全显显示所有字段
+/**************************************************************************
+函数名称:	Disp_Gge_Select()
+函数功能:	选择不同的年龄段
+输入参数:	num年龄选择
+输出参数:	LCD
+返回值  :	无
+占用空间:	TBD
+备    注:	无
+**************************************************************************/
+void Disp_Gge_Select(uint8 num)
+{
+    if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode)
     {
-        #if !Focus_Distance
-            #if Nation==0		 //国内测距显示1-5，屏蔽斜杠那一条
-                lcd7 &=0x07;
-            #endif
-
-            #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
-                lcd7 &=0x07;
-            #endif
-        #else
-            lcd7 &=0x07;
-        #endif
-
-        #if !Func_Obj						// 无物温功能
-            lcd_obj_clr()
-        #endif
-
-        /*#if Distence_En==0
-            lcd9 &= 0x01;
-        #endif*/
-
-        if( uSetFlag.bits.Unit_Change )		//如果单位不可切换
+        lcd_age4_en(); //
+        if(num == 1)
         {
-            Disp_Unit();					//只显示对应的温度
+            lcd_age1_en();
+            lcd_age2_clr();
+            lcd_age3_clr();
         }
-
-        #if !Distence_En
-            lcd2 &= 0x08;
-        #endif
-
-        #if !Func_Ble						//没有蓝牙功能
-            lcd_ble_clr();
-        #endif
-        
-        #if !Nation						//满电符号
-            lcd_fullbat_clr();
-        #endif
+        else if(num == 2)
+        {
+            lcd_age2_en();
+            lcd_age1_clr();
+            lcd_age3_clr();
+            
+        }else if(num == 3)
+        {
+            lcd_age3_en();
+            lcd_age1_clr();
+            lcd_age2_clr();
+        }
     }
-    
+    else
+    {
+        Disp_Gge_Select_Clr();
+    }
 
 }
+
+/**************************************************************************
+函数名称:	Disp_Gge_Select_Clr()
+函数功能:	清除年龄选择
+输入参数:	无
+输出参数:	LCD
+返回值  :	无
+占用空间:	TBD
+备    注:	无
+**************************************************************************/
+void Disp_Gge_Select_Clr(void)
+{
+    lcd_age1_clr();
+    lcd_age2_clr();
+    lcd_age3_clr();
+    lcd_age4_clr();
+}
+
 
 /**************************************************************************
 函数名称:	Disp_Unit()

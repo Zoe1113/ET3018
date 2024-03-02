@@ -201,52 +201,52 @@ void Led_CountDown_3s(void)
 占用空间：	TBD
 备    注：	20ms作为时基（500ms作为时基有更新延迟问题）
 **************************************************************************/
-void Disp_Time_Date_Ambient(void)
-{
-	g_50ms_Count ++;
+// void Disp_Time_Date_Ambient(void)
+// {
+// 	g_50ms_Count ++;
 
-	//记忆模式非空时日期/时间循环显示
-	if( eMain_Task == Task_Memorymode && !F_MemNull && !uKeyPress.bits.MKeyPress)
-	{
-		F_Colon_Blink = Disable;
-		switch(g_50ms_Count)
-		{
-			case DispTime_MemTime:
-				Disp_Time(1,uSetFlag.bits.TimeFormat,g_HourMem,g_MinuteMem);	//时间显示2s
-				break;
-			case DispTime_MemDate:
-				Disp_Time(0,uSetFlag.bits.TimeFormat,g_MonthMem,g_DayMem);		//日期显示2s
-				break;
-			case DispTime_MemEnd:
-				g_50ms_Count = DispTime_Init;
-				break;
-			default:
-				break;
-  		}
-	}
+// 	//记忆模式非空时日期/时间循环显示
+// 	if( eMain_Task == Task_Memorymode && !F_MemNull && !uKeyPress.bits.MKeyPress)
+// 	{
+// 		F_Colon_Blink = Disable;
+// 		switch(g_50ms_Count)
+// 		{
+// 			case DispTime_MemTime:
+// 				Disp_Time(1,uSetFlag.bits.TimeFormat,g_HourMem,g_MinuteMem);	//时间显示2s
+// 				break;
+// 			case DispTime_MemDate:
+// 				Disp_Time(0,uSetFlag.bits.TimeFormat,g_MonthMem,g_DayMem);		//日期显示2s
+// 				break;
+// 			case DispTime_MemEnd:
+// 				g_50ms_Count = DispTime_Init;
+// 				break;
+// 			default:
+// 				break;
+//   		}
+// 	}
 
-	//当测量准备好时，或，当记忆为空时，日期时间循环3s显示
-	if( ( eMain_Task == Task_ReadyMode) || (eMain_Task == Task_Testingmode ))
-	{
-		switch(g_50ms_Count)
-		{
-			case DispTime_SysTime:
-				F_Colon_Blink = Enable;
-				Disp_Time(1,uSetFlag.bits.TimeFormat,g_Hour,g_Minute);	//时间显示3s
-				break;
-			case DispTime_SysDate:
-				F_Colon_Blink = Disable;
-				Disp_Time(0,uSetFlag.bits.TimeFormat,g_Month,g_Day);	//日期显示3s
-				break;
-			case DispTime_SysEnd:
-				F_Colon_Blink = Disable;
-				g_50ms_Count = DispTime_Init;
-				break;
-			default:
-				break;
-  		}
-	}
-}
+// 	//当测量准备好时，或，当记忆为空时，日期时间循环3s显示
+// 	if( ( eMain_Task == Task_ReadyMode) || (eMain_Task == Task_Testingmode ))
+// 	{
+// 		switch(g_50ms_Count)
+// 		{
+// 			case DispTime_SysTime:
+// 				F_Colon_Blink = Enable;
+// 				Disp_Time(1,uSetFlag.bits.TimeFormat,g_Hour,g_Minute);	//时间显示3s
+// 				break;
+// 			case DispTime_SysDate:
+// 				F_Colon_Blink = Disable;
+// 				Disp_Time(0,uSetFlag.bits.TimeFormat,g_Month,g_Day);	//日期显示3s
+// 				break;
+// 			case DispTime_SysEnd:
+// 				F_Colon_Blink = Disable;
+// 				g_50ms_Count = DispTime_Init;
+// 				break;
+// 			default:
+// 				break;
+//   		}
+// 	}
+// }
 
 /**************************************************************************
 函数名称：	void Disp_Colon(void)
@@ -257,14 +257,14 @@ void Disp_Time_Date_Ambient(void)
 占用空间：	TBD
 备    注：	500ms触发一次（50ms时基）
 **************************************************************************/
-void Disp_Colon(void)
-{
-	//当时间显示状态时冒号以0.5s频率闪烁
-	if( F_Colon_Blink )
-	{
-		lcd_colon_xor();	//冒号异或
-	}
-}
+// void Disp_Colon(void)
+// {
+// 	//当时间显示状态时冒号以0.5s频率闪烁
+// 	if( F_Colon_Blink )
+// 	{
+// 		lcd_colon_xor();	//冒号异或
+// 	}
+// }
 
 /**************************************************************************
 函数名称：	void Disp_Dash(void)
@@ -313,46 +313,46 @@ void Disp_Dash(void)
 占用空间：	TBD
 备    注：	500ms时基
 **************************************************************************/
-void Update_SysTime(void)
-{
-	uint8 L_MaxDay;
+// void Update_SysTime(void)
+// {
+// 	uint8 L_MaxDay;
 
-	g_500ms_Count ++;
-	if( (g_500ms_Count & 0x01) == 0x00 )
-	{
-		g_Second ++;
-		if( g_Second == 60 )
-		{
-			g_Second = 0;
-			g_Minute ++;
-			if( g_Minute == 60 )
-			{
-				g_Minute = 0;
-				g_Hour ++;
-				if( g_Hour == 24 )
-				{
-					g_Hour =0;
-					g_Day ++;
-					L_MaxDay = MonthTable[g_Month-1];
-					if( g_Month == 2)
-					{
-						if( LeapYear_Judge(g_Year) )
-							L_MaxDay ++;	//闰年2月份加1天
-					}
-					if( g_Day > L_MaxDay )
-					{
-						g_Day = 1;
-						g_Month ++;
-						if( g_Month == 13)
-						{
-							g_Month = 1;
-							g_Year ++;
-							if( g_Year > 2099 )
-								g_Year = Default_Year;
-						}
-					}
-				}
-			}
-		}
-	}
-}
+// 	g_500ms_Count ++;
+// 	if( (g_500ms_Count & 0x01) == 0x00 )
+// 	{
+// 		g_Second ++;
+// 		if( g_Second == 60 )
+// 		{
+// 			g_Second = 0;
+// 			g_Minute ++;
+// 			if( g_Minute == 60 )
+// 			{
+// 				g_Minute = 0;
+// 				g_Hour ++;
+// 				if( g_Hour == 24 )
+// 				{
+// 					g_Hour =0;
+// 					g_Day ++;
+// 					L_MaxDay = MonthTable[g_Month-1];
+// 					if( g_Month == 2)
+// 					{
+// 						if( LeapYear_Judge(g_Year) )
+// 							L_MaxDay ++;	//闰年2月份加1天
+// 					}
+// 					if( g_Day > L_MaxDay )
+// 					{
+// 						g_Day = 1;
+// 						g_Month ++;
+// 						if( g_Month == 13)
+// 						{
+// 							g_Month = 1;
+// 							g_Year ++;
+// 							if( g_Year > 2099 )
+// 								g_Year = Default_Year;
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 	}
+// }
