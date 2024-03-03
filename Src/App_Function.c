@@ -9,10 +9,23 @@
 #include "Include.h"
 
 //只在本文件内使用的宏定义
-#define SlightTempC	0x0E92		//37.3
-#define FeverTempC	0x0EC4		//37.8
-#define SlightTempF	0x26B6		//99.1
-#define FeverTempF	0x2710		//100.0
+//0-3月年龄分段的发烧报警范围
+#define SlightTempC0	0x0E9C		//37.4
+#define FeverTempC0	    0x0E9C		//37.4
+#define SlightTempF0	0x26CA		//99.3
+#define FeverTempF0 	0x26CA		//99.3
+
+//3-36月年龄分段的发烧报警范围
+#define SlightTempC3	0x0EB0		//37.6
+#define FeverTempC3	    0x0F0A		//38.5
+#define SlightTempF3	0x26E8		//99.6
+#define FeverTempF3	    0x2792		//101.3
+
+//36+月年龄分段的发烧报警范围
+#define SlightTempC36	0x0EBA		//37.7
+#define FeverTempC36	0x0F64		//39.4
+#define SlightTempF36	0x2706		//99.9
+#define FeverTempF36	    0x283C		//103.0
 
 uint8 Hex2Bcd[3];	//hex转bcd后bcd码存储区
 
@@ -42,7 +55,7 @@ void Tone_Init(void)
 
 /**************************************************************************
 函数名称：	void Fever_alarm(uint16 Temp)
-函数功能：	发烧报警判断子程序
+函数功能：	发烧报警判断子程序 ,根据不同年龄段选择发烧报警
 输入参数：	g_TpStep
 输出参数：	无
 返回值  ：	无
@@ -54,16 +67,40 @@ void Fever_alarm(int16 Temp)
     LED_CloseAll();
     uStaFlag.bits.Fever = 0;
 
-#if Func_3color
-    if (uSetFlag.bits.Unit)
+    if(g_AgeSelectNum == 1)
     {
-        //温度＜37.3显示绿光
-        if ( Temp < (int16)SlightTempF )
+        Select_Age0_alarm(Temp);
+    }
+    else if(g_AgeSelectNum == 2)
+    {
+        Select_Age3_alarm(Temp);
+    }
+    else if(g_AgeSelectNum == 3)
+    {
+        Select_Age36_alarm(Temp);
+    }
+}
+
+/**************************************************************************
+函数名称：	void Select_Age0_alarm(int16 L_Temp)
+函数功能：	0-3个月年龄分段的发烧报警
+输入参数：	g_TpStep
+输出参数：	无
+返回值  ：	无
+占用空间：	TBD
+备    注：	必须在摄氏华氏转化之后，且调整为0.1分辨率后使用
+**************************************************************************/
+void Select_Age0_alarm(int16 L_Temp)
+{
+    if (uSetFlag.bits.Unit)//Unit=1单位是F
+    {
+        //温度＜=99.3显示绿光
+        if ( L_Temp <= (int16)SlightTempF0 )
         {
             LED_Green_En();
         }
-        //温度>=37.8显示红光
-        else if ( Temp >= (int16)FeverTempF )
+        //温度>99.3显示红光
+        else if ( L_Temp > (int16)FeverTempF0 )
         {
             LED_Red_En();
             uStaFlag.bits.Fever = 1;
@@ -76,13 +113,13 @@ void Fever_alarm(int16 Temp)
     }
     else
     {
-        //温度＜37.3显示绿光
-        if ( Temp < (int16)SlightTempC )
+        //温度<=37.4显示绿光
+        if ( L_Temp <= (int16)SlightTempC0 )
         {
             LED_Green_En();
         }
-        //温度>=37.8显示红光
-        else if ( Temp >= (int16)FeverTempC )
+        //温度>37.4显示红光
+        else if ( L_Temp > (int16)FeverTempC0 )
         {
             LED_Red_En();
             uStaFlag.bits.Fever = 1;
@@ -93,35 +130,108 @@ void Fever_alarm(int16 Temp)
             LED_Yellow_En();
         }
     }
-#else
-    #if Soft_Code == 494
-        LED_White_En();
-    #else
-        LED_Green_En();
-    #endif
-    if (uSetFlag.bits.Unit)
+}
+
+/**************************************************************************
+函数名称：	void Select_Age3_alarm(int16 L_Temp)
+函数功能：	3-36个月年龄分段的发烧报警
+输入参数：	g_TpStep
+输出参数：	无
+返回值  ：	无
+占用空间：	TBD
+备    注：	必须在摄氏华氏转化之后，且调整为0.1分辨率后使用
+**************************************************************************/
+void Select_Age3_alarm(int16 L_Temp)
+{
+    if (uSetFlag.bits.Unit)//Unit=1单位是F
     {
-        //温度>=37.8显示哭脸
-        if ( Temp >= (int16)FeverTempF )
+        //温度＜=99.6显示绿光
+        if ( L_Temp <= (int16)SlightTempF3 )
         {
+            LED_Green_En();
+        }
+        //温度>101.3显示红光
+        else if ( L_Temp > (int16)FeverTempF3 )
+        {
+            LED_Red_En();
             uStaFlag.bits.Fever = 1;
         }
+        //其他显示黄光
         else
         {
+            LED_Yellow_En();
         }
     }
     else
     {
-        //温度>=37.8显示哭脸
-        if ( Temp >= (int16)FeverTempC )
+        //温度<=37.6显示绿光
+        if ( L_Temp <= (int16)SlightTempC3 )
         {
+            LED_Green_En();
+        }
+        //温度>38.5显示红光
+        else if ( L_Temp > (int16)FeverTempC3 )
+        {
+            LED_Red_En();
             uStaFlag.bits.Fever = 1;
         }
+        //其他显示黄光
         else
         {
+            LED_Yellow_En();
         }
     }
-#endif
+}
+
+/**************************************************************************
+函数名称：	void Select_Age36_alarm(int16 L_Temp)
+函数功能：	36+个月年龄分段的发烧报警
+输入参数：	g_TpStep
+输出参数：	无
+返回值  ：	无
+占用空间：	TBD
+备    注：	必须在摄氏华氏转化之后，且调整为0.1分辨率后使用
+**************************************************************************/
+void Select_Age36_alarm(int16 L_Temp)
+{
+    if (uSetFlag.bits.Unit)//Unit=1单位是F
+    {
+        //温度＜=99.9显示绿光
+        if ( L_Temp <= (int16)SlightTempF36 )
+        {
+            LED_Green_En();
+        }
+        //温度>103.0显示红光
+        else if ( L_Temp > (int16)FeverTempF36 )
+        {
+            LED_Red_En();
+            uStaFlag.bits.Fever = 1;
+        }
+        //其他显示黄光
+        else
+        {
+            LED_Yellow_En();
+        }
+    }
+    else
+    {
+        //温度<=37.7显示绿光
+        if ( L_Temp <= (int16)SlightTempC36 )
+        {
+            LED_Green_En();
+        }
+        //温度>39.4显示红光
+        else if ( L_Temp > (int16)FeverTempC36 )
+        {
+            LED_Red_En();
+            uStaFlag.bits.Fever = 1;
+        }
+        //其他显示黄光
+        else
+        {
+            LED_Yellow_En();
+        }
+    }
 }
 
 /**************************************************************************

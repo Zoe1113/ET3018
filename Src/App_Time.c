@@ -40,7 +40,7 @@ const uint8 __ROM MonthTable[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30,
 占用空间：	TBD
 备    注：	10ms作为时基
 **************************************************************************/
-void Time_Creat_20ms_50ms(void)
+void Time_Creat_20ms_50ms_500ms(void)
 {
 	g_10ms_Count++;
 
@@ -52,6 +52,11 @@ void Time_Creat_20ms_50ms(void)
 	if(g_10ms_Count%5 == 0)
 	{
 		F_50ms = 1;
+	}
+
+	if(g_10ms_Count%50 == 0)
+	{
+		F_500ms =1;
 	}
 }
 

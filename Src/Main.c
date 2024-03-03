@@ -27,13 +27,13 @@ void main(void)
 	//部分参数设置，如年月日时分秒
     Set_Reset();
 	uSetFlag.bits.Unit = Unit_C;	//默认C单位
-
+	g_AgeSelectNum = 3;
 	GPIO_Init();//IO口设置
 	Lcd_Init();	//Lcd设置
 	CF_Check();	//单位状态确认
 
 	TC1Init();	//TC1设置（10ms）
-	T0Init();	//开启RTC中断
+	//T0Init();	//开启RTC中断
 	FGIE = 1;	//使能总中断等
 
 	eTestmode_num = Foreheadmode;	//默认额温模式
@@ -90,7 +90,7 @@ void main(void)
 		if(F_10ms)
 		{
 			F_10ms=0;
-			Time_Creat_20ms_50ms();
+			Time_Creat_20ms_50ms_500ms();
             #if Vibration	//震动
 				Motor_Run();
             #endif

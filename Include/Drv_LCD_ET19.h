@@ -23,7 +23,7 @@ sfr lcd16 = 0xf10 ;
 //常用lcd符号宏定义
 #define lcd_mem 0x02        //记忆符号
 #define lcd_bat 0x04        //低电压标志
-#define lcd_full_bat 0x08       //电池内部显示
+#define lcd_full_bat 0x04       //电池内部显示
 
 #define lcd_dash 0x02       //- (数字8中间的一横)
 
@@ -35,10 +35,10 @@ sfr lcd16 = 0xf10 ;
 #define lcd_c 0x02          //摄氏度标志
 #define lcd_f 0x01          //华氏度标志
 
-#define lcd_age1 0x04          //0-3月图标
-#define lcd_age2 0x02          //3-36月图标
-#define lcd_age3 0x01          //36+图标
-#define lcd_age4 0x08          //年龄分段外框
+#define lcd_age0 0x04          //0-3月图标
+#define lcd_age3 0x02          //3-36月图标
+#define lcd_age36 0x01          //36+图标
+#define lcd_age 0x08          //年龄分段外框
 
 
 //显示指定lcd图标
@@ -56,10 +56,10 @@ sfr lcd16 = 0xf10 ;
 #define lcd_unit_c_en()     { lcd1 |= lcd_c; }                  //显示摄氏度
 #define lcd_unit_f_en()     { lcd1 |= lcd_f; }                  //显示华氏度
 
-#define lcd_age1_en()       {lcd9 |= lcd_age1;}     //显示0-3月图标
-#define lcd_age2_en()       {lcd9 |= lcd_age2;}     //显示3-6月图标
-#define lcd_age3_en()       {lcd9 |= lcd_age3;}     //显示36+月图标
-#define lcd_age4_en()       {lcd9 |= lcd_age4;}     //显示年龄外框图标
+#define lcd_age0_en()       {lcd9 |= lcd_age0;}     //显示0-3月图标
+#define lcd_age3_en()       {lcd9 |= lcd_age3;}     //显示3-6月图标
+#define lcd_age36_en()       {lcd9 |= lcd_age36;}     //显示36+月图标
+#define lcd_age_en()       {lcd9 |= lcd_age;}     //显示年龄外框图标
 
 //清除指定lcd图标
 #define lcd_mem_clr() 	    { lcd0 &= ~lcd_mem; }	            //记忆符号熄灭
@@ -76,10 +76,10 @@ sfr lcd16 = 0xf10 ;
 #define lcd_unit_c_clr()    { lcd1 &= ~lcd_c;}                  //清除摄氏度标志
 #define lcd_unit_f_clr()    { lcd1 &= ~lcd_f; }                 //清除华氏度标志
 
-#define lcd_age1_clr()       {lcd9 &= ~lcd_age1;}       //清除0-3月图标
-#define lcd_age2_clr()       {lcd9 &= ~lcd_age2;}       //清除3-36月图标
-#define lcd_age3_clr()       {lcd9 &= ~lcd_age3;}       //清除36+月图标
-#define lcd_age4_clr()       {lcd9 &= ~lcd_age4;}       //清除年龄外框
+#define lcd_age0_clr()       {lcd9 &= ~lcd_age0;}       //清除0-3月图标
+#define lcd_age3_clr()       {lcd9 &= ~lcd_age3;}       //清除3-36月图标
+#define lcd_age36_clr()       {lcd9 &= ~lcd_age36;}       //清除36+月图标
+#define lcd_age_clr()       {lcd9 &= ~lcd_age;}       //清除年龄外框
 
 
 
@@ -104,7 +104,7 @@ void Disp_Unit(void);                                           //显示温度单位
 //void Disp_SmileFace(void);                                      //显示笑脸
 void Disp_ModeSign(void);                                       //显示额温还是物温的标志
 //void Clr_ModeSign(void);                                        //清除额温物温标志
-//void Disp_VoiceFlag(void);                                      //显示声音的标志
+void Disp_VoiceFlag(void);                                      //显示声音的标志
 void Disp_OFF(void);                                            //显示关闭符号 OFF
 void Disp_On(void);                                             //显示打开标志 On
 void Disp_Lo(void);                                             //显示低温

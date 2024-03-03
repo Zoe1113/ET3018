@@ -38,7 +38,7 @@ extern uint16 g_AutoTurnOff_Count;
 
 extern eDispTime g_50ms_Count;
 
-void Time_Creat_20ms_50ms(void);
+void Time_Creat_20ms_50ms_500ms(void);
 void Disp_Time_Date_Ambient(void);
 void Led_CountDown_3s(void);
 void Disp_Colon(void);

@@ -151,7 +151,6 @@ void App_TestingMode(void)
                     #if !Nation
 					    LowTemp_Compensate();
 				    #endif
-
                     //选择额温测量方法
                     #if Measure_Method
                     /*******额温长按保持释放结束写法********/

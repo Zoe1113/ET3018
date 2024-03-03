@@ -285,7 +285,7 @@ void Disp_Temp(bit Point, bit High, bit Unit, int16 Temp)
     lcd7 = DispTable[ R_LCD4 ] >> 8;
     lcd8 = DispTable[ R_LCD4 ];
 
-    //Disp_VoiceFlag();
+
 
     //最高位置1
     if( R_LCD1 )
@@ -388,7 +388,6 @@ void Disp_High_Precision(bit Unit, int16 Temp)
                 lcd7 |= DispTable[ R_LCD5 ] >> 8;
                 lcd8 = DispTable[ R_LCD5 ];
             }
-            //Disp_VoiceFlag();
             //小数点点亮
             //lcd_point_en();
         }
@@ -412,7 +411,6 @@ void Disp_High_Precision(bit Unit, int16 Temp)
 	        	lcd3 &= 0x07;
 	        }
 	        lcd_point_clr();
-	        //Disp_VoiceFlag();
         }
     }
 }
@@ -557,24 +555,24 @@ void Disp_Gge_Select(uint8 num)
 {
     if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode)
     {
-        lcd_age4_en(); //
-        if(num == 1)
+        lcd_age_en(); //年龄分段外框
+        if(num == 1)    //显示0-3月的图标
         {
-            lcd_age1_en();
-            lcd_age2_clr();
+            lcd_age0_en();
             lcd_age3_clr();
+            lcd_age36_clr();
         }
-        else if(num == 2)
-        {
-            lcd_age2_en();
-            lcd_age1_clr();
-            lcd_age3_clr();
-            
-        }else if(num == 3)
+        else if(num == 2)   //显示3-36月的图标
         {
             lcd_age3_en();
-            lcd_age1_clr();
-            lcd_age2_clr();
+            lcd_age0_clr();
+            lcd_age36_clr();
+            
+        }else if(num == 3)  //显示36+月的图标
+        {
+            lcd_age36_en();
+            lcd_age0_clr();
+            lcd_age3_clr();
         }
     }
     else
@@ -595,10 +593,10 @@ void Disp_Gge_Select(uint8 num)
 **************************************************************************/
 void Disp_Gge_Select_Clr(void)
 {
-    lcd_age1_clr();
-    lcd_age2_clr();
-    lcd_age3_clr();
-    lcd_age4_clr();
+    lcd_age_clr();      //清除年龄外框
+    lcd_age0_clr();     //清除0-3月年龄图标
+    lcd_age3_clr();     //清除3-36月年龄图标
+    lcd_age36_clr();    //清除36+月年龄图标
 }
 
 
@@ -767,8 +765,6 @@ void Disp_Lo(void)
     lcd6 = 0x08;
     lcd7 = 0x06;
     lcd8 = 0x0C;
-
-    //Disp_VoiceFlag();
 }
 
 /**************************************************************************
@@ -788,8 +784,6 @@ void Disp_Hi(void)
     lcd6 = 0x06;
     lcd7 = 0x04;
     lcd8 = 0x00;
-
-    //Disp_VoiceFlag();
 }
 
 /**************************************************************************
@@ -824,7 +818,7 @@ void Disp_Ready(void)
 占用空间:	TBD
 备    注:	无
 **************************************************************************/
-/*void Disp_VoiceFlag(void)
+void Disp_VoiceFlag(void)
 {
     if( uSetFlag.bits.Voiceflag )		//	如果声音打开了
     {
@@ -834,7 +828,7 @@ void Disp_Ready(void)
     {
         lcd_voice_clr();					//显示喇叭
     }
-}*/
+}
 
 /**************************************************************************
 函数名称:	Disp_Null()
@@ -864,7 +858,6 @@ void Disp_Null(void)
     lcd16 = 0x00;
     lcd_mem_en();  //显示M标志
     Disp_Unit();
-    //Disp_VoiceFlag();
 }
 
 void Disp_Testing(void)
@@ -895,7 +888,6 @@ void Disp_ErN(uint8 num)
     lcd6 = 0x00;
     lcd7 = DispTable[ num ] >> 8;
     lcd8 = DispTable[ num ];
-    //Disp_VoiceFlag();
 }
 
 /**************************************************************************

@@ -219,78 +219,22 @@ void App_Sleep(void)
                 //模式键长按3s切换单位进入设置
                 if( uKeyPress.bits.MKeyPress )
                 {
-                    if( uKeyHold.bits.MKeyHold && !uStaFlag.bits.LowBat)
-                    {
-                        Voice_Check();
-                        if( uSetFlag.bits.Voiceflag == 1 )
-                        {
-                            #if Have_Voice_Func
-                                PlayStatueParam(2 , 0 , 0);
-                                PlayStatueParam(1 , Play_Stop,0);
-                                PlayStatueParam(1 , Play_Di,0);
-                            #else		
-                                BZ_Beep125();
-                            #endif
-                        }
-                        #if Vibration
-                            else
-                            {
-                                //振动
-                                Port_Motor = 1;
-                                Delay10ms(25);
-                                Port_Motor = 0;
-                                
-                            }
-                        #endif  
-                        eSleepTask_Sta = Sleep_false;	//还原当前任务状态
-                        eMain_Task = Task_Setmode;
-                        #if !Nation
-                            if( uSetFlag.bits.Unit_Change == Unit_Change_En)
-                            {
-                                Disp_Unit();
-                            }
-                            #if Have_VoiceLang_Change
-                                else
-                                {
-                                    if( g_LLCode == lang_En)
-                                        Disp_En();
-                                    else
-                                        Disp_Ch();
-                                }
-                            #else
-                                else
-                                #if Soft_Code == 751
-                                    eMain_Task = Task_Setmode;
-                                #else 
-                                    eMain_Task = Task_Sleepmode;
-                                #endif
-                            #endif
-                        #endif
-                        //进入设置态和快进为同一按键适用（当然非同一个按键也适用这样的写法）
-                        HalKey_KeyClr();	//清除所有按键信息
-                        if( uSetFlag.bits.Unit_Change == Unit_Change_En)
-                            Disp_Unit();
-                        else
-                        {
-                            Disp_24H();
-                        }
-                        
-                        while(!Port_Mode)
-                        {
-                            //喂狗
-		                    WDTR = 0x5A;
-                        }
-                        //F_MemoryMode=1;
-                    }
+
+                    g_Memorymode_Flag =1;//为1时，表示开机进入记忆模式
+                    F_Mem_FirstEnter = 0;
+                    eSleepTask_Sta = Sleep_End;	//只有开机键运行开机
+                    Auto_TurnOff_Time_Sel();
                 }
                 else
                 {
+
                     eSleepTask_Sta = Sleep_true;	//默认关机
                     if( uKeyPress.bits.TKeyPress )
                     {
                         eSleepTask_Sta = Sleep_End;	//只有开机键运行开机
                         Auto_TurnOff_Time_Sel();
                     }
+
                 }
 
             }
@@ -304,7 +248,7 @@ void App_Sleep(void)
             Port_Ble_En = 0;  //蓝牙使能准备
             g_AgeSelectNum = 3;//开机时默认年龄选择36+
             HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
-            HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
+            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
             #if Have_Voice_Func
                 AM5BA_SPI_Init();
                 AM5BA_Power_Enable();

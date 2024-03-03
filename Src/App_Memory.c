@@ -45,14 +45,15 @@ uint8 First_Memory=0;
 void App_Memory(void)
 {
     int16 L_Temp;
-    App_MKeyProcess();
-    App_MemModeTKeyProcess();
+    //App_MKeyProcess();
+   // App_MemModeTKeyProcess();
     App_SKeyProcess();
     //首次进入吗？
     if(F_Mem_FirstEnter==0)
     {
         F_Mem_FirstEnter = 1;	//置已进入标志位
         F_MemNo_Disp = 0;		//首次进入显示记忆序号
+        First_Memory =0;
         Mem_Init();				//初始化记忆参数
 
         lcd_mem_en();
@@ -63,7 +64,6 @@ void App_Memory(void)
         lcd_forehead_clr();									//清除额温标志		
         F_MemNo_Disp = 0;		//清记忆值刷新标志位
         F_Mem_Disp = 0;
-
         #if Have_Voice_Func
             PlayStatueParam(2 , 0 , 0);  
         #endif
@@ -79,12 +79,15 @@ void App_Memory(void)
     //如果按下，且未更新过记忆序号，则更新记忆序号
     if ( uKeyPress.bits.MKeyPress && !F_MemNo_Disp )
     {
-
         lcd_obj_clr();										//清除物温标志
         lcd_forehead_clr();									//清除额温标志		
         F_MemNo_Disp = 1;		//清记忆值刷新标志位
         F_Mem_Disp = 0;
         Disp_MemNo();
+        if(uSetFlag.bits.Voiceflag && !First_Memory)
+        {
+            BZ_Beep125();
+        }
         uKeyRelease.bits.MKeyRelease = 0;
         LED_CloseAll();
         #if Func_LED_White
@@ -97,20 +100,9 @@ void App_Memory(void)
                 LED_White_Dis();
                 LED_Green_Dis();
             #endif
-            #if Soft_Code == 494    //494为单白色
-                LED_White_En();
-                g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-            #endif
         #endif
         Auto_TurnOff_Time_Sel();
         g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-//       uKeyPress.bits.MKeyPress = 0;
-//       if( First_Voice==0 )
-//       {	
-//           First_Voice = 1;
-//           return;
-//       }
-
     }
 
     //如果抬起，且未更新过记忆值，则更新记忆值
@@ -123,7 +115,6 @@ void App_Memory(void)
         if( L_Temp )
         {
             if( g_MonthMem_momeory & 0x40 )                  //额温
-//			if ( eTestmode_num == Foreheadmode )
                 Fever_alarm(L_Temp);
             else
             {
@@ -142,6 +133,29 @@ void App_Memory(void)
             g_3s_Count = CountDown_3s;		//开启背光3s倒计时
         }
         Auto_TurnOff_Time_Sel();
+    }
+
+    if(uKeyHold.bits.MKeyHold && !First_Memory)//进入记忆模式后继续长按进入设置模式
+    {
+        eMain_Task = Task_Setmode;
+        HalKey_KeyClr();	//清除所有按键信息
+        Clr_Disp();
+        if( uSetFlag.bits.Unit_Change == Unit_Change_En)
+            Disp_Unit();
+        else
+        {
+            Disp_24H();
+        }
+        if(uSetFlag.bits.Voiceflag)
+        {
+            BZ_Beep125();
+        }
+        while(!Port_Mode)
+        {
+            //喂狗
+            WDTR = 0x5A;
+        }
+                        
     }
 
     if( uKeyHold.bits.MKeyHold && First_Memory)
@@ -220,6 +234,7 @@ static void Disp_MemNo(void)
 
         //显示记忆序号
         Clr_Disp();
+        Disp_VoiceFlag();
         #if Func_Ble
          if( !Port_Ble_Link && eTestmode_num != Insptectmode)
             lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失

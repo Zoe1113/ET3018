@@ -34,7 +34,6 @@ void App_SetMode(void)
         F_FirstEnter_SetMode = 1;								//打开标志位，防止多次执行
         F_UpdateMenu = 1;										//首次需显示设置项
         g_Blink_count = 0;										//10ms消隐用计数器清空
-
 /*初始化侧按键为短按 （之前为开机键，新款3011由于改为旋转头开机取消了开机按钮，改为侧按键）*/
          HalKey_Set_KeyMode(Func_Short, &sModeKey);
 

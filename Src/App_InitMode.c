@@ -57,18 +57,21 @@ void App_InitMode(void)
             }
             else
             {
-                Disp_All();
-                F_LED_Enable = Enable;	//开启背光
-                lcd_voice_en();				//显示喇叭
-                if(  uSetFlag.bits.Voiceflag ==1 )
+                if(!g_Memorymode_Flag)
                 {
-                    #if Have_Voice_Func
-                    PlayStatueParam(2 , 0 , 0);
-                    PlayStatueParam(1 , Play_VolumeMax,0);
-                    PlayStatueParam(1 , Play_Di,0);
-                    #else
-                        BZ_Beep125();
-                    #endif					
+                    Disp_All();
+                    F_LED_Enable = Enable;	//开启背光
+                    lcd_voice_en();				//显示喇叭
+                    if(  uSetFlag.bits.Voiceflag ==1 )
+                    {
+                        #if Have_Voice_Func
+                        PlayStatueParam(2 , 0 , 0);
+                        PlayStatueParam(1 , Play_VolumeMax,0);
+                        PlayStatueParam(1 , Play_Di,0);
+                        #else
+                            BZ_Beep125();
+                        #endif					
+                    }
                 }
                 //默认跳到下个状态
                 eInitTask_Sta = Init_ADDoff;
@@ -112,7 +115,14 @@ void App_InitMode(void)
                 {
                     NtcTable_Find();
                 }
-                eInitTask_Sta = Init_Wait;
+                if(g_Memorymode_Flag)
+                {
+                    eInitTask_Sta = Init_End;
+                }
+                else
+                {
+                    eInitTask_Sta = Init_Wait;
+                }
             }
             break;
 
@@ -191,33 +201,40 @@ void App_InitMode(void)
 
         //初始化任务结束，还原当前任务为初始状态
         case Init_End:
-            HalKey_KeyClr();	//清除所有按键信息
+        
             eInitTask_Sta = Init_Set;		//任务切换必须将当前任务状态设定为初始状态
-            eMain_Task = Task_ReadyMode;	//切换到下一个任务
-            eReadyTask_Sta = Ready_Init;
-            #if !Nation
-                lcd_bat_clr();
-            #endif
-            //白色背光亮起时，显示待测量界面
+            if(g_Memorymode_Flag)
+            {
+                eMain_Task = Task_Memorymode;	//切换到下一个任务
+                g_Memorymode_Flag = 0;
+            }else
+            {
+                HalKey_KeyClr();	//清除所有按键信息
+                eMain_Task = Task_ReadyMode;	//切换到下一个任务
+                eReadyTask_Sta = Ready_Init;
+                #if !Nation
+                    lcd_bat_clr();
+                #endif
+                //白色背光亮起时，显示待测量界面
 
-            Clr_Disp888();
-            Disp_Ready();	//首次开机必须显示_ _._
-            Disp_Unit();		//显示单位
-            Disp_ModeSign();	//显示模式符号	
-            App_SKeyProcess(); //设置键
-            Disp_Gge_Select(3);
+                Clr_Disp888();
+                Disp_Ready();	//首次开机必须显示_ _._
+                Disp_Unit();		//显示单位
+                Disp_ModeSign();	//显示模式符号	
+                App_SKeyProcess(); //设置键
+                Disp_Gge_Select(3);
 
-            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
-            #if Distence_En==1								//带距离功能
-                LTR553_DisInit();	
-            #endif
-            #if Vibration
-                if(uSetFlag.bits.Voiceflag == 0)                
-			        g_MotorSystick =Vibration_time;                
-                else
-                    g_MotorSystick =0;
-            #endif
-            
+                HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+                #if Distence_En==1								//带距离功能
+                    LTR553_DisInit();	
+                #endif
+                #if Vibration
+                    if(uSetFlag.bits.Voiceflag == 0)                
+                        g_MotorSystick =Vibration_time;                
+                    else
+                        g_MotorSystick =0;
+                #endif
+           } 
             break;
 
         //默认保留

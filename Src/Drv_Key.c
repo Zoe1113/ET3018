@@ -233,11 +233,15 @@ void App_MKeyProcess(void)
     }
     else if(uKeyRelease.bits.MKeyRelease &&  KEY_Blackbody_Save == 0)
     {
-        if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode)
+        if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) 
         {
             Select_Age();// ƒÍ¡‰—°‘Ò
             Disp_Gge_Select(g_AgeSelectNum);
-            BZ_Beep125();
+            if(uSetFlag.bits.Voiceflag)
+            {
+                BZ_Beep125();
+            }
+            
         }
     }
     if(uKeyRelease.bits.MKeyRelease)

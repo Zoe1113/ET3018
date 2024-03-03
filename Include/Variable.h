@@ -131,6 +131,7 @@ extern uint16 g_NtcStep;		//NTC查表步长的高字节(NTC温度)
 extern int16 g_TpStep;			//TP查表步长的高字节(目标温度)
 
 extern uint8 g_AgeSelectNum;	    //年龄选择
+extern uint8 g_Memorymode_Flag;	//记忆模式标志位
 
 //掉电不能清除
 typedef union
