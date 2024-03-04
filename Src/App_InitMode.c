@@ -54,6 +54,12 @@ void App_InitMode(void)
                     #endif					
                 }
 
+                if(g_Memorymode_Flag)
+                {
+                    uKeyRelease.bits.TKeyRelease = 1;	//防止上电低电按两下才关机
+                    g_Memorymode_Flag = 0;
+                    g_MemoryToTest_counter = 0;
+                }
             }
             else
             {
@@ -78,6 +84,7 @@ void App_InitMode(void)
                 if(g_Memorymode_Flag)
                 {
                     eInitTask_Sta = Init_End;
+                    Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
                 }
             }
             break;

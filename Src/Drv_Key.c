@@ -251,6 +251,15 @@ void App_MKeyProcess(void)
             {
                 BZ_Beep125();
             }
+            #if Vibration
+            else
+            {                
+                if(uSetFlag.bits.Voiceflag == 0)                    
+                    g_MotorSystick = Vibration_time;                    
+                else
+                    g_MotorSystick =0;
+            }
+            #endif
             
         }
     }

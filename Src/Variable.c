@@ -48,5 +48,6 @@ uErr uErrFlag;
 
 uint8 g_AgeSelectNum;	    //年龄选择
 uint8 g_Memorymode_Flag;	//记忆模式标志位
+uint8 g_MemoryToTest_counter;	//记忆模式进测量模式计数器
 #pragma rambank off
 /*************************************************************************/
