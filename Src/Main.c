@@ -100,8 +100,11 @@ void main(void)
     			ReadyMode_NtcMeas();            //F_ReadyOk置位则采集NTC
 				if(uErrFlag.bits.Er2 && eReadyTask_Sta > 0)
 				{
-					eReadyTask_Sta = Ready_DisEr2;
-					eMain_Task = Task_ReadyMode;
+					if(eMain_Task != Task_Memorymode)	//记忆模式只采集NTC不报错
+					{
+						eReadyTask_Sta = Ready_DisEr2;
+						eMain_Task = Task_ReadyMode;
+					}
 				}
 			}
 		}

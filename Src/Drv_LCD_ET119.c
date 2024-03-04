@@ -577,13 +577,13 @@ void Disp_Gge_Select(uint8 num)
     }
     else
     {
-        Disp_Gge_Select_Clr();
+        Clr_Gge_Select();
     }
 
 }
 
 /**************************************************************************
-函数名称:	Disp_Gge_Select_Clr()
+函数名称:	Clr_Gge_Select()
 函数功能:	清除年龄选择
 输入参数:	无
 输出参数:	LCD
@@ -591,7 +591,7 @@ void Disp_Gge_Select(uint8 num)
 占用空间:	TBD
 备    注:	无
 **************************************************************************/
-void Disp_Gge_Select_Clr(void)
+void Clr_Gge_Select(void)
 {
     lcd_age_clr();      //清除年龄外框
     lcd_age0_clr();     //清除0-3月年龄图标
@@ -1047,13 +1047,6 @@ void Disp_Err(void)
 void Disp_Debug1(void)
 {
     lcd9 = 0x06;
-    lcd10 = 0x05;
-    lcd11 = 0x0E;
-    lcd12 = 0x05;
-    lcd13 = 0x06;
-    lcd14 = 0x05;
-    lcd15 = 0x06;
-    lcd16 = 0x05;
     lcd1 = 0x03;
     lcd2 = 0x07;
     lcd3 = 0x06;
@@ -1076,14 +1069,8 @@ void Disp_Debug1(void)
 **************************************************************************/
 void Disp_Debug2(void)
 {
-    lcd9 = 0x09;
-    lcd10 = 0x0A;
-    lcd11 = 0x01;
-    lcd12 = 0x0A;
-    lcd13 = 0x09;
-    lcd14 = 0x0A;
-    lcd15 = 0x09;
-    lcd16 = 0x0A;
+    
+    lcd0 = 0x06;
     lcd1 = 0x0C;
     lcd2 = 0x08;
     lcd3 = 0x09;
@@ -1092,7 +1079,8 @@ void Disp_Debug2(void)
     lcd6 = 0x0A;
     lcd7 = 0x01;
     lcd8 = 0x0A;
-    lcd0 = 0x0E;
+
+    lcd9 = 0x09;
 
 }
 
@@ -1403,6 +1391,6 @@ void LVD_Display(void)
     else if(uStaFlag.bits.LowBat != 1 && uStaFlag.bits.midBat == 1)
     {
         lcd_bat_xor();
-        lcd_fullbat_clr();
+        //lcd_fullbat_clr();
     }
 }

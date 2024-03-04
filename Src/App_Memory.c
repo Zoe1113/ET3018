@@ -31,7 +31,7 @@ uint8 g_DayMem;			//用于表示记忆态下显示测量时间日期寄存器
 uint8 g_MonthMem;		//用于表示记忆态下显示测量时间月份寄存器
 uint16 g_YearMem;		//用于表示记忆态下显示测量时间年份寄存器
 uint8 g_MonthMem_momeory;  //记忆更新下的模式记忆
-
+uint8 g_mode;
 /**************************************************************************
 函数名称：	App_Memory()
 函数功能：	记忆处理子程序
@@ -45,9 +45,9 @@ uint8 First_Memory=0;
 void App_Memory(void)
 {
     int16 L_Temp;
-    //App_MKeyProcess();
-   // App_MemModeTKeyProcess();
+
     App_SKeyProcess();
+    App_MemModeTKeyProcess();
     //首次进入吗？
     if(F_Mem_FirstEnter==0)
     {
@@ -114,7 +114,7 @@ void App_Memory(void)
         L_Temp = Disp_Mem();
         if( L_Temp )
         {
-            if( g_MonthMem_momeory & 0x40 )                  //额温
+            if( g_mode == 1 )                  //额温
                 Fever_alarm(L_Temp);
             else
             {
@@ -137,25 +137,25 @@ void App_Memory(void)
 
     if(uKeyHold.bits.MKeyHold && !First_Memory)//进入记忆模式后继续长按进入设置模式
     {
-        eMain_Task = Task_Setmode;
-        HalKey_KeyClr();	//清除所有按键信息
-        Clr_Disp();
+
         if( uSetFlag.bits.Unit_Change == Unit_Change_En)
+        {
+            eMain_Task = Task_Setmode;
+            HalKey_KeyClr();	//清除所有按键信息
+            Clr_Disp();
             Disp_Unit();
-        else
-        {
-            Disp_24H();
+            if(uSetFlag.bits.Voiceflag)
+            {
+                BZ_Beep125();
+            }
+
+            while(!Port_Mode)
+            {
+                //喂狗
+                WDTR = 0x5A;
+            }
         }
-        if(uSetFlag.bits.Voiceflag)
-        {
-            BZ_Beep125();
-        }
-        while(!Port_Mode)
-        {
-            //喂狗
-            WDTR = 0x5A;
-        }
-                        
+                             
     }
 
     if( uKeyHold.bits.MKeyHold && First_Memory)
@@ -280,7 +280,6 @@ static int16 Disp_Mem(void)
 {
     int16 L_Temp = 0;
     uint8 L_MemAdd;
-
     if(!F_MemNull)
     {
         //读取记忆地址
@@ -292,17 +291,15 @@ static int16 Disp_Mem(void)
         L_Temp = L_Temp << 8;
         L_MemAdd++;
         L_Temp |= I2C_Random_R(L_MemAdd);
-        //获取时
+        
         L_MemAdd++;
-        g_HourMem = I2C_Random_R(L_MemAdd);
-        //获取分
+        //获取获取年龄分段
+        g_AgeSelectNum = I2C_Random_R(L_MemAdd);
+        Disp_Gge_Select(g_AgeSelectNum);
+        //获取模式
         L_MemAdd++;
-        g_MinuteMem = I2C_Random_R(L_MemAdd);
-        //获取月
-        L_MemAdd++;
-        g_MonthMem = I2C_Random_R(L_MemAdd);
-        g_MonthMem_momeory = g_MonthMem;
-        if( g_MonthMem & 0x40 )        //额温   2020-0620 修改，适配记忆缓存
+        g_mode = I2C_Random_R(L_MemAdd);
+        if(g_mode == 1 )        //额温   2020-0620 修改，适配记忆缓存
         {
             lcd_obj_clr();		//清除物温标志
             lcd_forehead_en();	//显示额温标志
@@ -310,13 +307,10 @@ static int16 Disp_Mem(void)
         else                                      //物体温度标志
         {
             lcd_forehead_clr();	//清除额温标志
-            lcd_obj_en();       //显示物体温度			
+            lcd_obj_en();       //显示物体温度
+            Clr_Gge_Select();			
         }
 
-        g_MonthMem &= 0x0F;
-        //获取日
-        L_MemAdd++;
-        g_DayMem =  I2C_Random_R(L_MemAdd);
         I2C_Disable();
 
         //显示记忆值
@@ -403,7 +397,6 @@ static int16 Disp_Mem(void)
 void Mem_Store(int16 L_Temp)
 {
     uint8 L_MemAdd;
-    uint8 L_tempbuf;
 
     Mem_Init();
     if ( g_MemTotalNo < MemMaxArray )            //如果当前模式下数组存储没有满30组
@@ -420,20 +413,6 @@ void Mem_Store(int16 L_Temp)
         }
     }
 
-    // //读取总记录号和记忆号的EEPROM存放地址
-    // switch (eTestmode_num)
-    // {
-    // 	case Foreheadmode:
-    // 		L_MemAdd = 	I2C_Add_ForeMem;
-    // 		break;
-    // 	case Objectmode:
-    // 		L_MemAdd = 	I2C_Add_ObjMem;
-    // 		break;
-    // 	//生产、黑体模式均放obj存储区域
-    // 	default:
-    // 		L_MemAdd = 	I2C_Add_ObjMem;
-    // 		break;
-    // }
     L_MemAdd = I2C_Add_EarMem;                  //读取地址选择为耳温的总记录号
     I2C_masterInit();
 
@@ -455,44 +434,16 @@ void Mem_Store(int16 L_Temp)
     Delay1ms(5);
     //存储时
     L_MemAdd++;
-    I2C_Byte_W(L_MemAdd, g_Hour);               //第三字节 小时
+    I2C_Byte_W(L_MemAdd, g_AgeSelectNum);        //第三字节 储存年龄分段
     Delay1ms(5);
     //存储分
     L_MemAdd++;
-    I2C_Byte_W(L_MemAdd, g_Minute);             //第四字节分钟
+    I2C_Byte_W(L_MemAdd, eTestmode_num);             //第四字节存储模式
     Delay1ms(5);
-    //存储月
-    L_MemAdd++;
-
-    L_tempbuf = g_Month;
-
-    //读取总记录号和记忆号的EEPROM存放地址
-    switch (eTestmode_num)
-    {
-        // case Earmode:
-        // 	L_tempbuf = g_Month | 0x20;
-        // 	break;
-        case Foreheadmode:
-            L_tempbuf = g_Month | 0x40;
-            break;
-        case Objectmode:
-            L_tempbuf = g_Month;
-            break;
-        //生产、黑体模式均放obj存储区域
-        default:
-            L_tempbuf = g_Month;
-            break;
-    }
-
-    I2C_Byte_W(L_MemAdd, L_tempbuf);             //第五字节，存储温度
-    Delay1ms(5);
-    //存储日
-    L_MemAdd++;
-    I2C_Byte_W(L_MemAdd, g_Day);                 //第六子街，存储日
-    Delay1ms(5);
-    //存储年(存放格式为g_Year-2000)
-    L_MemAdd++;
-    I2C_Byte_W(L_MemAdd, g_Year-2000);           //第七字节，存储年
+    // //存储月
+    // L_MemAdd++;
+    // L_MemAdd++;
+    // L_MemAdd++;
     Delay1ms(5);
     I2C_Disable();
 }

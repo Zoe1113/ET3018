@@ -75,6 +75,10 @@ void App_InitMode(void)
                 }
                 //默认跳到下个状态
                 eInitTask_Sta = Init_ADDoff;
+                if(g_Memorymode_Flag)
+                {
+                    eInitTask_Sta = Init_End;
+                }
             }
             break;
 
@@ -115,14 +119,10 @@ void App_InitMode(void)
                 {
                     NtcTable_Find();
                 }
-                if(g_Memorymode_Flag)
-                {
-                    eInitTask_Sta = Init_End;
-                }
-                else
-                {
-                    eInitTask_Sta = Init_Wait;
-                }
+
+                eInitTask_Sta = Init_Wait;
+                HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
+    
             }
             break;
 
@@ -206,8 +206,10 @@ void App_InitMode(void)
             if(g_Memorymode_Flag)
             {
                 eMain_Task = Task_Memorymode;	//切换到下一个任务
+                eReadyTask_Sta = Ready_ReadyOk;
                 g_Memorymode_Flag = 0;
-            }else
+            }
+            else
             {
                 HalKey_KeyClr();	//清除所有按键信息
                 eMain_Task = Task_ReadyMode;	//切换到下一个任务

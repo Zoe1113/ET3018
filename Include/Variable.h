@@ -26,7 +26,7 @@
 #endif
 
 /***********************************************/
-#define Soft_Internal_Version 12 //对内程序版本
+#define Soft_Internal_Version 10 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
 
 #define ET_FT 1 	//0:耳温枪，1:额温枪，2：耳额温             //ET_FT定义为1时，必须再加Distence_En的宏定义

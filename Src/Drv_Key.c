@@ -120,6 +120,13 @@ void App_MemModeTKeyProcess(void)
 {
     if(uKeyPress.bits.TKeyPress  && eMain_Task == Task_Memorymode && eReadyTask_Sta == Ready_ReadyOk)
     {
+        if(eTestmode_num != Insptectmode)
+        {
+            g_AgeSelectNum = 3;
+            eTestmode_num = Foreheadmode;
+        }
+        lcd_mem_clr();
+        Disp_ModeSign();	//显示模式符号
         #if Have_Voice_Func  //关闭语音
             PlayStatueParam(2 , 0 , 0);
             PlayStatueParam(1 , Play_Stop,0);
@@ -130,8 +137,6 @@ void App_MemModeTKeyProcess(void)
         #endif
         eReadyTask_Sta = Ready_DistanceCheck;
         eMain_Task = Task_ReadyMode;
-
-        lcd_mem_clr();
     }
 }
 
@@ -222,8 +227,12 @@ void App_MKeyProcess(void)
     {
         KEY_Forehead_Obj_Save = 0;
     }
+    if(uKeyPress.bits.MKeyPress && eTestmode_num == Insptectmode && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk)
+    {
+        eMain_Task = Task_Memorymode;
+    }
     //记忆键按下进入记忆模式
-    if(uKeyHold.bits.MKeyHold &&eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk) //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
+    if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk) //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
     {
         KEY_Forehead_Obj_Save = 2;
         #if Func_Obj //没有物温长按抬起会在显示记忆序号的同时显示时间
@@ -233,10 +242,11 @@ void App_MKeyProcess(void)
     }
     else if(uKeyRelease.bits.MKeyRelease &&  KEY_Blackbody_Save == 0)
     {
-        if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) 
+        if((eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) && !uErrFlag.bits.Er2 ) 
         {
             Select_Age();// 年龄选择
             Disp_Gge_Select(g_AgeSelectNum);
+            Auto_TurnOff_Time_Sel(); // 自动关机
             if(uSetFlag.bits.Voiceflag)
             {
                 BZ_Beep125();

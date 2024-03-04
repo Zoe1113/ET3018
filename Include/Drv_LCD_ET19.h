@@ -141,6 +141,6 @@ void LCD_Location_Hints_Disshow(void);
 void Disp_High_Precision(bit Unit, int16 Temp);
 void LVD_Display(void);
 void Disp_Gge_Select(uint8 num);
-void Disp_Gge_Select_Clr(void);
+void Clr_Gge_Select(void);
 #endif
 /*************************************************************************/
