@@ -54,38 +54,26 @@ void App_InitMode(void)
                     #endif					
                 }
 
-                if(g_Memorymode_Flag)
-                {
-                    uKeyRelease.bits.TKeyRelease = 1;	//防止上电低电按两下才关机
-                    g_Memorymode_Flag = 0;
-                    g_MemoryToTest_counter = 0;
-                }
             }
             else
             {
-                if(!g_Memorymode_Flag)
+         
+                Disp_All();
+                F_LED_Enable = Enable;	//开启背光
+                lcd_voice_en();				//显示喇叭
+                if(  uSetFlag.bits.Voiceflag ==1 )
                 {
-                    Disp_All();
-                    F_LED_Enable = Enable;	//开启背光
-                    lcd_voice_en();				//显示喇叭
-                    if(  uSetFlag.bits.Voiceflag ==1 )
-                    {
-                        #if Have_Voice_Func
-                        PlayStatueParam(2 , 0 , 0);
-                        PlayStatueParam(1 , Play_VolumeMax,0);
-                        PlayStatueParam(1 , Play_Di,0);
-                        #else
-                            BZ_Beep125();
-                        #endif					
-                    }
+                    #if Have_Voice_Func
+                    PlayStatueParam(2 , 0 , 0);
+                    PlayStatueParam(1 , Play_VolumeMax,0);
+                    PlayStatueParam(1 , Play_Di,0);
+                    #else
+                        BZ_Beep125();
+                    #endif					
                 }
+            
                 //默认跳到下个状态
                 eInitTask_Sta = Init_ADDoff;
-                if(g_Memorymode_Flag)
-                {
-                    eInitTask_Sta = Init_End;
-                    Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
-                }
             }
             break;
 
@@ -126,10 +114,7 @@ void App_InitMode(void)
                 {
                     NtcTable_Find();
                 }
-
                 eInitTask_Sta = Init_Wait;
-                HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
-    
             }
             break;
 
@@ -210,40 +195,33 @@ void App_InitMode(void)
         case Init_End:
         
             eInitTask_Sta = Init_Set;		//任务切换必须将当前任务状态设定为初始状态
-            if(g_Memorymode_Flag)
-            {
-                eMain_Task = Task_Memorymode;	//切换到下一个任务
-                eReadyTask_Sta = Ready_ReadyOk;
-                g_Memorymode_Flag = 0;
-            }
-            else
-            {
-                HalKey_KeyClr();	//清除所有按键信息
-                eMain_Task = Task_ReadyMode;	//切换到下一个任务
-                eReadyTask_Sta = Ready_Init;
-                #if !Nation
-                    lcd_bat_clr();
-                #endif
-                //白色背光亮起时，显示待测量界面
 
-                Clr_Disp888();
-                Disp_Ready();	//首次开机必须显示_ _._
-                Disp_Unit();		//显示单位
-                Disp_ModeSign();	//显示模式符号	
-                App_SKeyProcess(); //设置键
-                Disp_Gge_Select(3);
+            HalKey_KeyClr();	//清除所有按键信息
+            eMain_Task = Task_ReadyMode;	//切换到下一个任务
+            eReadyTask_Sta = Ready_Init;
+            #if !Nation
+                lcd_bat_clr();
+            #endif
+            //白色背光亮起时，显示待测量界面
 
-                HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
-                #if Distence_En==1								//带距离功能
-                    LTR553_DisInit();	
-                #endif
-                #if Vibration
-                    if(uSetFlag.bits.Voiceflag == 0)                
-                        g_MotorSystick =Vibration_time;                
-                    else
-                        g_MotorSystick =0;
-                #endif
-           } 
+            Clr_Disp888();
+            Disp_Ready();	//首次开机必须显示_ _._
+            Disp_Unit();		//显示单位
+            Disp_ModeSign();	//显示模式符号	
+            App_SKeyProcess(); //设置键
+            Disp_Gge_Select(3);
+
+            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+            #if Distence_En==1								//带距离功能
+                LTR553_DisInit();	
+            #endif
+            #if Vibration
+                if(uSetFlag.bits.Voiceflag == 0)                
+                    g_MotorSystick =Vibration_time;                
+                else
+                    g_MotorSystick =0;
+            #endif
+           
             break;
 
         //默认保留

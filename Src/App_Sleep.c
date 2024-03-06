@@ -219,11 +219,36 @@ void App_Sleep(void)
                 //模式键长按3s切换单位进入设置
                 if( uKeyPress.bits.MKeyPress )
                 {
+					if( uStaFlag.bits.LowBat )
+					{
+						Clr_Disp();
+						lcd_bat_en();	//显示低电压符号；
+						Auto_TurnOff_Time_Sel();	//关机时间选择
+						eSleepTask_Sta = Sleep_false;
+						eMain_Task = Task_InitMode;
+						eInitTask_Sta = Init_Err;
+						uKeyRelease.bits.TKeyRelease = 1;
+					}
+					else
+					{
+						F_Mem_FirstEnter = 0;
+                        HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
+                        HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+						eMain_Task = Task_Memorymode;
+						if(!uStaFlag.bits.LowBat)
+						{
+							if(uSetFlag.bits.Voiceflag)
+							{
+								g_MotorSystick = 0;
+							}
+							else
+							{
+								g_MotorSystick = 25;
+							}
 
-                    g_Memorymode_Flag =1;//为1时，表示开机进入记忆模式
-                    F_Mem_FirstEnter = 0;
-                    eSleepTask_Sta = Sleep_End;	//只有开机键运行开机
-                    Auto_TurnOff_Time_Sel();
+						}
+						Auto_TurnOff_Time_Sel();
+					}
                 }
                 else
                 {
@@ -244,6 +269,7 @@ void App_Sleep(void)
         case Sleep_End:
             eSleepTask_Sta = Sleep_false;
             eMain_Task = Task_InitMode;
+            eInitTask_Sta = Init_Set;
             eTestmode_num = Foreheadmode;	//开机进入额温模式
             Port_Ble_En = 0;  //蓝牙使能准备
             g_AgeSelectNum = 3;//开机时默认年龄选择36+

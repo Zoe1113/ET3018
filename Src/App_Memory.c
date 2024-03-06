@@ -45,16 +45,11 @@ uint8 First_Memory=0;
 void App_Memory(void)
 {
     int16 L_Temp;
-    if(g_MemoryToTest_counter<70)
-    {
-        g_MemoryToTest_counter++;
-    }
     
     App_SKeyProcess();
-    if( g_MemoryToTest_counter==70) //这是为了防止刚进记忆就按测量键，报er2问题
-    {
-        App_MemModeTKeyProcess();
-    }
+
+    App_MemModeTKeyProcess();
+
     
     //首次进入吗？
     if(F_Mem_FirstEnter==0)
@@ -63,7 +58,7 @@ void App_Memory(void)
         F_MemNo_Disp = 0;		//首次进入显示记忆序号
         First_Memory =0;
         Mem_Init();				//初始化记忆参数
-
+        eSleepTask_Sta = Sleep_false;
         lcd_mem_en();
 
         /******** 短按 ************/
