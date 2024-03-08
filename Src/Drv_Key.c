@@ -242,11 +242,18 @@ void App_MKeyProcess(void)
     }
     else if(uKeyRelease.bits.MKeyRelease &&  KEY_Blackbody_Save == 0)
     {
-        if((eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) && !uErrFlag.bits.Er2 ) 
+        if((eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) && !uErrFlag.bits.Er2 && eReadyTask_Sta == Ready_ReadyOk) 
         {
             Select_Age();// 年龄选择
             Disp_Gge_Select(g_AgeSelectNum);
             Auto_TurnOff_Time_Sel(); // 自动关机
+            LED_CloseAll();
+            LED_Green_En();		//开启绿光
+            g_3s_Count = CountDown_3s;	//开启背光3s倒计时
+            Clr_Disp888();
+			Disp_Ready();	//首次开机必须显示_ _._
+            eMain_Task = Task_ReadyMode;
+            eReadyTask_Sta = Ready_Refresh;      //等待时间到后不需要更新显示
             if(uSetFlag.bits.Voiceflag)
             {
                 BZ_Beep125();
