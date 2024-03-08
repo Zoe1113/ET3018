@@ -118,10 +118,25 @@ void App_ReadymodeTKeyProcess(void)
 //记忆模式下按测量键的功能
 void App_MemModeTKeyProcess(void) 
 {
-    if(uKeyPress.bits.TKeyPress)
+    if(uKeyPress.bits.TKeyPress && eTestmode_num != Insptectmode)
     {
         eSleepTask_Sta = Sleep_false;
         eMain_Task = Task_Sleepmode;
+    }
+
+    if(uKeyPress.bits.TKeyPress  && eTestmode_num == Insptectmode && eMain_Task == Task_Memorymode && eReadyTask_Sta == Ready_ReadyOk)
+    {
+        #if Have_Voice_Func  //关闭语音
+            PlayStatueParam(2 , 0 , 0);
+            PlayStatueParam(1 , Play_Stop,0);
+        #endif
+
+        #if Distence_En				//带距离功能
+            LTR553_Init();			//初始化测距传感器
+        #endif
+        eReadyTask_Sta = Ready_DistanceCheck;
+        eMain_Task = Task_ReadyMode;
+        lcd_mem_clr();
     }
 }
 

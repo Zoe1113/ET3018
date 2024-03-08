@@ -137,14 +137,14 @@ void App_Sleep(void)
                     while(Port_Test && Port_Mode)//如果按键没有按下 && Port_Test
                     {	
                         // //喂狗
-		                // WDTR = 0x5A;				
-                        // if( FT0IRQ )
-                        // {
-                        //     FT0IRQ = 0;
-                        //     //Update_SysTime();	//系统时间更新
-                        //     FCPUM1 = 1;		//Green mode（不能关T0模块）
-                        //     NOP(2);
-                        // }
+		                WDTR = 0x5A;				
+                        if( FT0IRQ )
+                        {
+                            FT0IRQ = 0;
+                            //Update_SysTime();	//系统时间更新
+                            FCPUM1 = 1;		//Green mode（不能关T0模块）
+                            NOP(2);
+                        }
                     }
                     Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Mode || !Port_Test)
@@ -232,27 +232,15 @@ void App_Sleep(void)
 					else
 					{
 						F_Mem_FirstEnter = 0;
-                        HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
-                        HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
 						eMain_Task = Task_Memorymode;
-						if(!uStaFlag.bits.LowBat)
-						{
-							if(uSetFlag.bits.Voiceflag)
-							{
-								g_MotorSystick = 0;
-							}
-							else
-							{
-								g_MotorSystick = 25;
-							}
-
-						}
+                        eReadyTask_Sta = Ready_ReadyOk;
+                        App_Memory();
 						Auto_TurnOff_Time_Sel();
 					}
                 }
                 else
                 {
-
+                    eMain_Task = Task_Sleepmode;
                     eSleepTask_Sta = Sleep_true;	//默认关机
                     if( uKeyPress.bits.TKeyPress )
                     {
@@ -274,7 +262,7 @@ void App_Sleep(void)
             Port_Ble_En = 0;  //蓝牙使能准备
             g_AgeSelectNum = 3;//开机时默认年龄选择36+
             HalKey_Set_KeyMode(Func_Long, &sTestKey);	//测量键设为短长按
-            HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
+            HalKey_Set_KeyMode(Func_Short_Long, &sModeKey);	//模式键为短长按
             #if Have_Voice_Func
                 AM5BA_SPI_Init();
                 AM5BA_Power_Enable();

@@ -61,7 +61,7 @@ void Time_Creat_20ms_50ms_500ms(void)
 
 	if(g_10ms_Count == 100)
 	{
-		g_10ms_Count = 1;
+		g_10ms_Count = 0;
 	}
 }
 

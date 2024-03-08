@@ -56,9 +56,9 @@ void App_Memory(void)
     {
         F_Mem_FirstEnter = 1;	//置已进入标志位
         F_MemNo_Disp = 0;		//首次进入显示记忆序号
-        First_Memory =0;
+        
         Mem_Init();				//初始化记忆参数
-        eSleepTask_Sta = Sleep_false;
+
         lcd_mem_en();
 
         /******** 短按 ************/
@@ -67,6 +67,7 @@ void App_Memory(void)
         lcd_forehead_clr();									//清除额温标志		
         F_MemNo_Disp = 0;		//清记忆值刷新标志位
         F_Mem_Disp = 0;
+        First_Memory =0;
         #if Have_Voice_Func
             PlayStatueParam(2 , 0 , 0);  
         #endif
@@ -86,10 +87,19 @@ void App_Memory(void)
         lcd_forehead_clr();									//清除额温标志		
         F_MemNo_Disp = 1;		//清记忆值刷新标志位
         F_Mem_Disp = 0;
+
         Disp_MemNo();
-        if(uSetFlag.bits.Voiceflag && !First_Memory)
+        if(!First_Memory)
         {
-            BZ_Beep125();
+            if(uSetFlag.bits.Voiceflag)
+            {
+                g_MotorSystick = 0;
+                BZ_Beep125();
+            }
+            else
+            {
+                g_MotorSystick = 25;
+            }
         }
         uKeyRelease.bits.MKeyRelease = 0;
         LED_CloseAll();
@@ -138,7 +148,7 @@ void App_Memory(void)
         Auto_TurnOff_Time_Sel();
     }
 
-    if(uKeyHold.bits.MKeyHold && !First_Memory)//进入记忆模式后继续长按进入设置模式
+    if(uKeyHold.bits.MKeyHold && !First_Memory && eTestmode_num != Insptectmode)//进入记忆模式后继续长按进入设置模式
     {
 
         if( uSetFlag.bits.Unit_Change == Unit_Change_En)
@@ -151,6 +161,7 @@ void App_Memory(void)
             {
                 BZ_Beep125();
             }
+            LED_CloseAll();
 
             while(!Port_Mode)
             {
