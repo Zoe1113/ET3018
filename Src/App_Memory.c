@@ -154,6 +154,7 @@ void App_Memory(void)
         if( uSetFlag.bits.Unit_Change == Unit_Change_En)
         {
             eMain_Task = Task_Setmode;
+            eSleepTask_Sta = Sleep_false;
             HalKey_KeyClr();	//清除所有按键信息
             Clr_Disp();
             Disp_Unit();
@@ -175,6 +176,7 @@ void App_Memory(void)
     if( uKeyHold.bits.MKeyHold && First_Memory)
     {
         eMain_Task = Task_Sleepmode;
+        eSleepTask_Sta = Sleep_false;
         First_Memory =0;
     }
     else if(uKeyPress.bits.MKeyPress==0 ) 

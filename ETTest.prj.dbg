@@ -103,12 +103,12 @@ Item4=g_AgeSelectNum
 Item5=KEY_Blackbody_Save
 Item6=eTestmode_num
 [Watch_Window_3]
-Count=2
+Count=3
 Item0=g_10ms_Count
 Radix=10
 ShowCharacter=0
 Item1=g_TpStep
-Item2=Ble_Name
+Item2=First_Memory
 Item3=eReadyTask_Sta
 Item4=uKeyPress
 [Memory_Window_1]

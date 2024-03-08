@@ -138,13 +138,6 @@ void App_Sleep(void)
                     {	
                         // //喂狗
 		                WDTR = 0x5A;				
-                        if( FT0IRQ )
-                        {
-                            FT0IRQ = 0;
-                            //Update_SysTime();	//系统时间更新
-                            FCPUM1 = 1;		//Green mode（不能关T0模块）
-                            NOP(2);
-                        }
                     }
                     Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Mode || !Port_Test)
@@ -232,6 +225,7 @@ void App_Sleep(void)
 					else
 					{
 						F_Mem_FirstEnter = 0;
+                        eSleepTask_Sta = Sleep_false;
 						eMain_Task = Task_Memorymode;
                         eReadyTask_Sta = Ready_ReadyOk;
                         App_Memory();
