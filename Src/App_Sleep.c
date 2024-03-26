@@ -124,7 +124,7 @@ void App_Sleep(void)
             INTEN0 = 0;			//所有中断除能
             INTEN1 = 0;			//所有中断除能
             FGIE = 0 ;			//关总中断
-            FCPUM1 = 1;		//Green mode（不能关T0模块）
+            FCPUM0 = 1;		    //睡眠模式
             NOP(2);
 
             //无按键按下

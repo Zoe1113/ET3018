@@ -23,7 +23,7 @@ sfr lcd16 = 0xf10 ;
 //常用lcd符号宏定义
 #define lcd_mem 0x02        //记忆符号
 #define lcd_bat 0x04        //低电压标志
-#define lcd_full_bat 0x04       //电池内部显示
+#define lcd_full_bat 0x08       //电池内部显示
 
 #define lcd_dash 0x02       //- (数字8中间的一横)
 

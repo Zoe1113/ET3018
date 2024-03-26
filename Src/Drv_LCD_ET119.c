@@ -1396,6 +1396,6 @@ void LVD_Display(void)
     else if(uStaFlag.bits.LowBat != 1 && uStaFlag.bits.midBat == 1)
     {
         lcd_bat_xor();
-        //lcd_fullbat_clr();
+        lcd_fullbat_clr();
     }
 }

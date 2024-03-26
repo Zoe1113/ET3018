@@ -252,6 +252,7 @@ void App_MKeyProcess(void)
             g_3s_Count = CountDown_3s;	//开启背光3s倒计时
             Clr_Disp888();
 			Disp_Ready();	//首次开机必须显示_ _._
+            Disp_ModeSign();	//显示模式符号	
             eMain_Task = Task_ReadyMode;
             eReadyTask_Sta = Ready_Refresh;      //等待时间到后不需要更新显示
             if(uSetFlag.bits.Voiceflag)
