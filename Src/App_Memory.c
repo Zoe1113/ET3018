@@ -311,7 +311,9 @@ static int16 Disp_Mem(void)
         L_MemAdd++;
         //获取获取年龄分段
         g_AgeSelectNum = I2C_Random_R(L_MemAdd);
-        Disp_Gge_Select(g_AgeSelectNum);
+        #if AgeSelectFlag
+            Disp_Gge_Select(g_AgeSelectNum);
+        #endif
         //获取模式
         L_MemAdd++;
         g_mode = I2C_Random_R(L_MemAdd);

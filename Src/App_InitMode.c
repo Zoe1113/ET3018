@@ -209,7 +209,9 @@ void App_InitMode(void)
             Disp_Unit();		//显示单位
             Disp_ModeSign();	//显示模式符号	
             App_SKeyProcess(); //设置键
-            Disp_Gge_Select(3);
+            #if AgeSelectFlag
+                Disp_Gge_Select(3);
+            #endif
 
             HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按
             #if Distence_En==1								//带距离功能

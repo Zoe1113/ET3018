@@ -539,7 +539,11 @@ void Disp_All(void)
     lcd6 = 0xff;
     lcd7 = 0xff;
     lcd8 = 0xff;
-    lcd9 = 0xff;
+    #if AgeSelectFlag
+        lcd9 = 0xff;
+    #else
+        lcd9 = 0x00;
+    #endif
 
     #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
         lcd2  = 0xf8;

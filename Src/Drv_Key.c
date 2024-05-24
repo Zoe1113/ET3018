@@ -242,34 +242,36 @@ void App_MKeyProcess(void)
     }
     else if(uKeyRelease.bits.MKeyRelease &&  KEY_Blackbody_Save == 0)
     {
-        if((eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) && !uErrFlag.bits.Er2 && eReadyTask_Sta == Ready_ReadyOk) 
-        {
-            Select_Age();// 年龄选择
-            Disp_Gge_Select(g_AgeSelectNum);
-            Auto_TurnOff_Time_Sel(); // 自动关机
-            LED_CloseAll();
-            LED_Green_En();		//开启绿光
-            g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-            Clr_Disp888();
-			Disp_Ready();	//首次开机必须显示_ _._
-            Disp_ModeSign();	//显示模式符号	
-            eMain_Task = Task_ReadyMode;
-            eReadyTask_Sta = Ready_Refresh;      //等待时间到后不需要更新显示
-            if(uSetFlag.bits.Voiceflag)
+        #if AgeSelectFlag
+            if((eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) && !uErrFlag.bits.Er2 && eReadyTask_Sta == Ready_ReadyOk) 
             {
-                BZ_Beep125();
-            }
-            #if Vibration
-            else
-            {                
-                if(uSetFlag.bits.Voiceflag == 0)                    
-                    g_MotorSystick = Vibration_time;                    
+                Select_Age();// 年龄选择
+                Disp_Gge_Select(g_AgeSelectNum);
+                Auto_TurnOff_Time_Sel(); // 自动关机
+                LED_CloseAll();
+                LED_Green_En();		//开启绿光
+                g_3s_Count = CountDown_3s;	//开启背光3s倒计时
+                Clr_Disp888();
+                Disp_Ready();	//首次开机必须显示_ _._
+                Disp_ModeSign();	//显示模式符号	
+                eMain_Task = Task_ReadyMode;
+                eReadyTask_Sta = Ready_Refresh;      //等待时间到后不需要更新显示
+                if(uSetFlag.bits.Voiceflag)
+                {
+                    BZ_Beep125();
+                }
+                #if Vibration
                 else
-                    g_MotorSystick =0;
+                {                
+                    if(uSetFlag.bits.Voiceflag == 0)                    
+                        g_MotorSystick = Vibration_time;                    
+                    else
+                        g_MotorSystick =0;
+                }
+                #endif
+                
             }
-            #endif
-            
-        }
+        #endif
     }
     if(uKeyRelease.bits.MKeyRelease)
     {
@@ -325,8 +327,9 @@ void App_MKeyProcess(void)
                 LED_Green_En();		//开启绿光
             #endif
             g_3s_Count = CountDown_3s;	//开启背光3s倒计时
-
-            Disp_Gge_Select(g_AgeSelectNum);
+            #if AgeSelectFlag
+                Disp_Gge_Select(g_AgeSelectNum);
+            #endif
             eMain_Task = Task_ReadyMode;
             eReadyTask_Sta = Ready_NoRefresh;      //等待时间到后不需要更新显示
             if( uSetFlag.bits.Voiceflag)

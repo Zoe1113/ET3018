@@ -9,6 +9,12 @@
 #include "Include.h"
 
 //只在本文件内使用的宏定义
+#define SlightTempC	0x0E92		//37.3
+#define FeverTempC	0x0EC4		//37.8
+#define SlightTempF	0x26B6		//99.1
+#define FeverTempF	0x2710		//100.0
+
+
 //0-3月年龄分段的发烧报警范围
 #define SlightTempC0	0x0E9C		//37.4
 #define FeverTempC0	    0x0E9C		//37.4
@@ -66,7 +72,7 @@ void Fever_alarm(int16 Temp)
 {
     LED_CloseAll();
     uStaFlag.bits.Fever = 0;
-
+#if AgeSelectFlag
     if(g_AgeSelectNum == 1)
     {
         Select_Age0_alarm(Temp);
@@ -79,6 +85,72 @@ void Fever_alarm(int16 Temp)
     {
         Select_Age36_alarm(Temp);
     }
+#else
+    
+    #if Func_3color
+        if (uSetFlag.bits.Unit)
+        {
+            //温度＜37.3显示绿光
+            if ( Temp < (int16)SlightTempF )
+            {
+                LED_Green_En();
+            }
+            //温度>=37.8显示红光
+            else if ( Temp >= (int16)FeverTempF )
+            {
+                LED_Red_En();
+                uStaFlag.bits.Fever = 1;
+            }
+            //其他显示黄光
+            else
+            {
+                LED_Yellow_En();
+            }
+        }
+        else
+        {
+            //温度＜37.3显示绿光
+            if ( Temp < (int16)SlightTempC )
+            {
+                LED_Green_En();
+            }
+            //温度>=37.8显示红光
+            else if ( Temp >= (int16)FeverTempC )
+            {
+                LED_Red_En();
+                uStaFlag.bits.Fever = 1;
+            }
+            //其他显示黄光
+            else
+            {
+                LED_Yellow_En();
+            }
+        }
+    #else
+        if (uSetFlag.bits.Unit)
+        {
+            //温度>=37.8显示哭脸
+            if ( Temp >= (int16)FeverTempF )
+            {
+                uStaFlag.bits.Fever = 1;
+            }
+            else
+            {
+            }
+        }
+        else
+        {
+            //温度>=37.8显示哭脸
+            if ( Temp >= (int16)FeverTempC )
+            {
+                uStaFlag.bits.Fever = 1;
+            }
+            else
+            {
+            }
+        }
+    #endif
+#endif
 }
 
 /**************************************************************************

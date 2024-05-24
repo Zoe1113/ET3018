@@ -50,7 +50,9 @@ void App_ReadyMode(void)
     
     Cal_Inspect_Detect(); //进入绑定和校准
 
-    Disp_Gge_Select(g_AgeSelectNum);
+    #if AgeSelectFlag
+        Disp_Gge_Select(g_AgeSelectNum);
+    #endif
 
 
 
