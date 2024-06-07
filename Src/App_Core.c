@@ -104,7 +104,7 @@ uint8 Probe_Move( int16 *ptr, uint8 length )
 5、本程序发现过的bug，当lenth<=4时for循环继续导致除ptr外的ram全部被变掉，如果lenth<8笔，但4-7笔数据是不稳定的（未触发重排队列），应该丢弃末尾数据
 **************************************************************************/
 
-#if ET_FT ==1		//额温和耳温的滤波算法不同
+/*#if ET_FT ==1		//额温和耳温的滤波算法不同
 
 uint8 Adc_Filter( int16 *ptr, uint8 length )
 {
@@ -241,6 +241,39 @@ uint8 Adc_Filter( int16 *ptr, uint8 length )
 	return length ;
 }
 #endif
+*/
+
+
+/**************************************************************************
+函数名称：	uint8 Remove_Tp_Max_Min( int16 *ptr, uint8 length )
+函数功能：	获取额温tp count
+输入参数：	g_AdcData
+输出参数：	Forehead_array[]
+返回值  ：	无
+占用空间：	TBD
+备    注：	保密
+**************************************************************************/
+uint8 Remove_Tp_Max_Min( int16 *ptr, uint8 length )
+{
+	uint8 i=0, j;
+	uint8 Maxi, Mini;
+	Maxi = 0;
+	Mini = 0;
+	for( i = 1; i < length; i++)
+	{
+        if(ptr[Maxi]<ptr[i])
+			Maxi=i;
+        else if(ptr[Mini]>ptr[i])
+			Mini=i;
+	}
+	j = 0;
+    for( i = 0; i< length; i++ )
+	{
+        if(i!=Maxi && i!=Mini)
+            ptr[j++]=ptr[i];
+	}
+	return j;
+}
 
 /**************************************************************************
 函数名称：	void Get_Forehead_Tp( int16 L_buf )

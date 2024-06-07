@@ -26,7 +26,7 @@
 #endif
 
 /***********************************************/
-#define Soft_Internal_Version 10 //对内程序版本
+#define Soft_Internal_Version 13 //对内程序版本
 #define Soft_External_Version 10 //对外程序版本
 
 #define ET_FT 1 	//0:耳温枪，1:额温枪，2：耳额温             //ET_FT定义为1时，必须再加Distence_En的宏定义
@@ -47,7 +47,7 @@
 
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 547
+#define Soft_Code 522
 
 
 #if Soft_Code == 521   //国外/三色背光/测距
@@ -136,7 +136,7 @@
 #define TimeFormat_24H	0 	//0:24小时
 #define TimeFormat_12H	1 	//1:12小时
 
-#define Default_Year    2023   //上电默认年份
+#define Default_Year    2024   //上电默认年份
 
 #define uint8 	 unsigned char
 #define uint16 	 unsigned long
