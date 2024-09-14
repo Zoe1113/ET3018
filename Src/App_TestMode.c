@@ -113,10 +113,24 @@ void App_TestingMode(void)
                 Get_Forehead_Tp( g_AdcData );
                 if( g_AdcCount == Forehead_Num )
                 {
-                    g_AdcCount = Remove_Tp_Max_Min( Forehead_array, g_AdcCount );
-                    g_TpCount = Get_Forehead_Tp_Max_Avg(g_AdcCount);	//计算最大值平均值
-                    g_AdcCount = 0;		//清0保证下次可以继续循环
-                    eTestTask_Sta = Test_Calculate;		//额温不采集测量后ntc
+                    //2024.9.4改成去除最大最小值后走Adc_Filter函数
+                    g_AdcCount = Remove_Tp_Max_Min( Forehead_array, g_AdcCount );//去除最大值
+                    g_AdcCount = Adc_Filter(Forehead_array, g_AdcCount);
+                    if( g_AdcCount <= 8 )
+					{
+						g_AdcCount =0;
+						// lcd16 ^= lcd_bat;
+						// uErrFlag.g_ErrFlag = 0;		//清除其他错误
+						// uErrFlag.bits.Er3 = 1;
+						eTestTask_Sta = Test_Get_Tp;	//额温出错继续采集
+					}
+                    else
+                    {
+                        // uErrFlag.bits.Er3 = 0;
+                        g_TpCount = Get_Forehead_Tp_Max_Avg(g_AdcCount);	//计算最大值平均值
+                        g_AdcCount = 0;		//清0保证下次可以继续循环
+                        eTestTask_Sta = Test_Calculate;		//额温不采集测量后ntc
+                    }
 
                 }
             }

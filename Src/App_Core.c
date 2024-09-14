@@ -104,7 +104,7 @@ uint8 Probe_Move( int16 *ptr, uint8 length )
 5、本程序发现过的bug，当lenth<=4时for循环继续导致除ptr外的ram全部被变掉，如果lenth<8笔，但4-7笔数据是不稳定的（未触发重排队列），应该丢弃末尾数据
 **************************************************************************/
 
-/*#if ET_FT ==1		//额温和耳温的滤波算法不同
+#if ET_FT ==1		//额温和耳温的滤波算法不同
 
 uint8 Adc_Filter( int16 *ptr, uint8 length )
 {
@@ -155,6 +155,7 @@ uint8 Adc_Filter( int16 *ptr, uint8 length )
 			l_UnstableCount	=0;	                                        //清楚不稳定系数
 		}
 		i++;                       										//指针自加
+		l_AdcSum = ptr[i];						//取数组首笔数据
 
 	}
 
@@ -241,7 +242,6 @@ uint8 Adc_Filter( int16 *ptr, uint8 length )
 	return length ;
 }
 #endif
-*/
 
 
 /**************************************************************************

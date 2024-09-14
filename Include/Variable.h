@@ -47,7 +47,7 @@
 
 #define Func_debug 0 	//1:开启debug测试，0:未开启debug测试
 
-#define Soft_Code 522
+#define Soft_Code 547
 
 
 #if Soft_Code == 521   //国外/三色背光/测距
