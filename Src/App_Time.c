@@ -53,11 +53,12 @@ void Time_Creat_20ms_50ms_500ms(void)
 	{
 		F_50ms = 1;
 	}
-
+	#if !Func_Ble
 	if(g_10ms_Count%50 == 0)
 	{
 		F_500ms =1;
 	}
+	#endif
 
 	if(g_10ms_Count == 100)
 	{
@@ -323,46 +324,48 @@ void Disp_Dash(void)
 占用空间：	TBD
 备    注：	500ms时基
 **************************************************************************/
-// void Update_SysTime(void)
-// {
-// 	uint8 L_MaxDay;
+#if Func_Ble
+void Update_SysTime(void)
+{
+	uint8 L_MaxDay;
 
-// 	g_500ms_Count ++;
-// 	if( (g_500ms_Count & 0x01) == 0x00 )
-// 	{
-// 		g_Second ++;
-// 		if( g_Second == 60 )
-// 		{
-// 			g_Second = 0;
-// 			g_Minute ++;
-// 			if( g_Minute == 60 )
-// 			{
-// 				g_Minute = 0;
-// 				g_Hour ++;
-// 				if( g_Hour == 24 )
-// 				{
-// 					g_Hour =0;
-// 					g_Day ++;
-// 					L_MaxDay = MonthTable[g_Month-1];
-// 					if( g_Month == 2)
-// 					{
-// 						if( LeapYear_Judge(g_Year) )
-// 							L_MaxDay ++;	//闰年2月份加1天
-// 					}
-// 					if( g_Day > L_MaxDay )
-// 					{
-// 						g_Day = 1;
-// 						g_Month ++;
-// 						if( g_Month == 13)
-// 						{
-// 							g_Month = 1;
-// 							g_Year ++;
-// 							if( g_Year > 2099 )
-// 								g_Year = Default_Year;
-// 						}
-// 					}
-// 				}
-// 			}
-// 		}
-// 	}
-// }
+	g_500ms_Count ++;
+	if( (g_500ms_Count & 0x01) == 0x00 )
+	{
+		g_Second ++;
+		if( g_Second == 60 )
+		{
+			g_Second = 0;
+			g_Minute ++;
+			if( g_Minute == 60 )
+			{
+				g_Minute = 0;
+				g_Hour ++;
+				if( g_Hour == 24 )
+				{
+					g_Hour =0;
+					g_Day ++;
+					L_MaxDay = MonthTable[g_Month-1];
+					if( g_Month == 2)
+					{
+						if( LeapYear_Judge(g_Year) )
+							L_MaxDay ++;	//闰年2月份加1天
+					}
+					if( g_Day > L_MaxDay )
+					{
+						g_Day = 1;
+						g_Month ++;
+						if( g_Month == 13)
+						{
+							g_Month = 1;
+							g_Year ++;
+							if( g_Year > 2099 )
+								g_Year = Default_Year;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+#endif

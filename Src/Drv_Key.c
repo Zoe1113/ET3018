@@ -246,7 +246,7 @@ void App_MKeyProcess(void)
             if((eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode) && !uErrFlag.bits.Er2 && eReadyTask_Sta == Ready_ReadyOk) 
             {
                 Select_Age();// 年龄选择
-                Disp_Gge_Select(g_AgeSelectNum);
+                Disp_Gge_Select(g_AgeSelectNum , eTestmode_num);
                 Auto_TurnOff_Time_Sel(); // 自动关机
                 LED_CloseAll();
                 LED_Green_En();		//开启绿光
@@ -328,7 +328,7 @@ void App_MKeyProcess(void)
             #endif
             g_3s_Count = CountDown_3s;	//开启背光3s倒计时
             #if AgeSelectFlag
-                Disp_Gge_Select(g_AgeSelectNum);
+                Disp_Gge_Select(g_AgeSelectNum , eTestmode_num);
             #endif
             eMain_Task = Task_ReadyMode;
             eReadyTask_Sta = Ready_NoRefresh;      //等待时间到后不需要更新显示

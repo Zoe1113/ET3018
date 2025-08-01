@@ -210,7 +210,7 @@ void App_InitMode(void)
             Disp_ModeSign();	//显示模式符号	
             App_SKeyProcess(); //设置键
             #if AgeSelectFlag
-                Disp_Gge_Select(3);
+                Disp_Gge_Select(3 , eTestmode_num);
             #endif
 
             HalKey_Set_KeyMode(Func_Long, &sModeKey);	//模式键为短长按

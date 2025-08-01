@@ -530,7 +530,7 @@ void Clr_Disp888(void)
 **************************************************************************/
 void Disp_All(void)
 {
-    lcd0 = 0xf7;
+    lcd0 = 0xff;
     lcd1 = 0xff;
     lcd2 = 0xff;
     lcd3 = 0xff;
@@ -554,15 +554,15 @@ void Disp_All(void)
 /**************************************************************************
 函数名称:	Disp_Gge_Select()
 函数功能:	选择不同的年龄段
-输入参数:	num年龄选择
+输入参数:	num年龄选择,mode是模式
 输出参数:	LCD
 返回值  :	无
 占用空间:	TBD
 备    注:	无
 **************************************************************************/
-void Disp_Gge_Select(uint8 num)
+void Disp_Gge_Select(uint8 num , uint8 mode)
 {
-    if(eTestmode_num == Foreheadmode || eTestmode_num == Blackbodymode)
+    if(mode == Foreheadmode || mode == Blackbodymode)
     {
         lcd_age_en(); //年龄分段外框
         if(num == 1)    //显示0-3月的图标

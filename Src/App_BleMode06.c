@@ -530,18 +530,19 @@ uint8 App_Upload_Temperature()
         //获取日
         L_MemAdd++;
         L_DayMem = I2C_Random_R(L_MemAdd);
+		L_DayMem &= 0x1F;
         //获取年
         L_MemAdd++;
         L_YearMem = I2C_Random_R(L_MemAdd);		//只传20xx-2000后的值
         I2C_Disable();
 
         //测量部位
-        if( (L_MonthMem & 0x20) == 0x20 )		//耳温
+        if( ((L_MonthMem & 0xE0)>>5) == 0 )		//耳温
         {
             g_Ble_TxData[L_datalenth++] = 0x01;
             L_Checksum += 0x01;
         }
-        else if( (L_MonthMem & 0x40) == 0x40 )	//额温
+        else if( ((L_MonthMem & 0xE0)>>5) == 1 )	//额温
         {
             g_Ble_TxData[L_datalenth++] = 0x02;
             L_Checksum += 0x02;
@@ -551,7 +552,7 @@ uint8 App_Upload_Temperature()
             g_Ble_TxData[L_datalenth++] = 0x03;	//物温
             L_Checksum += 0x03;
         }
-
+		L_MonthMem &= 0x1F;
         //华氏第7位置1
         if( uSetFlag.bits.Unit )
         {

@@ -124,7 +124,12 @@ void App_Sleep(void)
             INTEN0 = 0;			//所有中断除能
             INTEN1 = 0;			//所有中断除能
             FGIE = 0 ;			//关总中断
-            FCPUM0 = 1;		    //睡眠模式
+            #if Func_Ble
+                FCPUM1 = 1;		    //绿色模式
+            #else
+                FCPUM0 = 1;		    //睡眠模式
+            #endif
+
             NOP(2);
 
             //无按键按下
@@ -136,8 +141,17 @@ void App_Sleep(void)
                 #if Nation
                     while(Port_Test && Port_Mode)//如果按键没有按下 && Port_Test
                     {	
-                        // //喂狗
-		                WDTR = 0x5A;				
+                        //喂狗
+		                WDTR = 0x5A;
+                        #if Func_Ble	
+                            if( FT0IRQ )
+                            {
+                                FT0IRQ = 0;
+                                Update_SysTime();	//系统时间更新
+                                FCPUM1 = 1;		//Green mode（不能关T0模块）
+                                NOP(2);
+                            }
+                        #endif			
                     }
                     Delayus(40);	//green mode fcpu=32768/4=8k，是normal模式的250分之一，故实际延迟去抖为50ms
                     if(!Port_Mode || !Port_Test)

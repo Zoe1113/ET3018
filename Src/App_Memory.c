@@ -31,7 +31,8 @@ uint8 g_DayMem;			//用于表示记忆态下显示测量时间日期寄存器
 uint8 g_MonthMem;		//用于表示记忆态下显示测量时间月份寄存器
 uint16 g_YearMem;		//用于表示记忆态下显示测量时间年份寄存器
 uint8 g_MonthMem_momeory;  //记忆更新下的模式记忆
-uint8 g_mode;
+uint8 m_AgeSelectNum;
+uint8 m_mode;
 /**************************************************************************
 函数名称：	App_Memory()
 函数功能：	记忆处理子程序
@@ -127,7 +128,7 @@ void App_Memory(void)
         L_Temp = Disp_Mem();
         if( L_Temp )
         {
-            if( g_mode == 1 )                  //额温
+            if( m_mode == 1 )                  //额温
                 Fever_alarm(L_Temp);
             else
             {
@@ -251,10 +252,10 @@ static void Disp_MemNo(void)
         //显示记忆序号
         Clr_Disp();
         Disp_VoiceFlag();
-        #if Func_Ble
-         if( !Port_Ble_Link && eTestmode_num != Insptectmode)
-            lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
-        #endif
+        // #if Func_Ble
+        //  if( !Port_Ble_Link && eTestmode_num != Insptectmode)
+        //     lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
+        // #endif
         #if Nation
             LVD_Display();
         #endif
@@ -308,16 +309,32 @@ static int16 Disp_Mem(void)
         L_MemAdd++;
         L_Temp |= I2C_Random_R(L_MemAdd);
         
-        L_MemAdd++;
-        //获取获取年龄分段
-        g_AgeSelectNum = I2C_Random_R(L_MemAdd);
-        #if AgeSelectFlag
-            Disp_Gge_Select(g_AgeSelectNum);
-        #endif
+		//获取时
+		L_MemAdd++;
+		g_HourMem = I2C_Random_R(L_MemAdd);
+		//获取分
+		L_MemAdd++;
+		g_MinuteMem = I2C_Random_R(L_MemAdd);
+		//获取月
+		L_MemAdd++;
+		g_MonthMem = I2C_Random_R(L_MemAdd);
+		//获取日
+		L_MemAdd++;
+		g_DayMem =  I2C_Random_R(L_MemAdd);
+        I2C_Disable();
+
+        //获取年龄分段
+        g_AgeSelectNum = g_DayMem >> 5;
+        g_DayMem &= 0x1F;
         //获取模式
-        L_MemAdd++;
-        g_mode = I2C_Random_R(L_MemAdd);
-        if(g_mode == 1 )        //额温   2020-0620 修改，适配记忆缓存
+        m_mode = g_MonthMem >> 5;
+        g_MonthMem &= 0x1F;
+        
+        #if AgeSelectFlag
+            Disp_Gge_Select(g_AgeSelectNum , m_mode);
+        #endif
+
+        if(m_mode == 1 )        //额温   2020-0620 修改，适配记忆缓存
         {
             lcd_obj_clr();		//清除物温标志
             lcd_forehead_en();	//显示额温标志
@@ -452,16 +469,26 @@ void Mem_Store(int16 L_Temp)
     Delay1ms(5);
     //存储时
     L_MemAdd++;
-    I2C_Byte_W(L_MemAdd, g_AgeSelectNum);        //第三字节 储存年龄分段
-    Delay1ms(5);
+    I2C_Byte_W(L_MemAdd, g_Hour);       
+	Delay1ms(5);
+
     //存储分
     L_MemAdd++;
-    I2C_Byte_W(L_MemAdd, eTestmode_num);             //第四字节存储模式
-    Delay1ms(5);
-    // //存储月
-    // L_MemAdd++;
-    // L_MemAdd++;
-    // L_MemAdd++;
+    I2C_Byte_W(L_MemAdd, g_Minute);
+	Delay1ms(5);
+
+    //存储月
+    L_MemAdd++;
+    I2C_Byte_W(L_MemAdd, g_Month + (eTestmode_num << 5));
+	Delay1ms(5);
+    L_MemAdd++;
+    //日期数值最大是31占5位，最高的3位存年龄分组
+	I2C_Byte_W(L_MemAdd, g_Day + (g_AgeSelectNum << 5));
+	Delay1ms(5);
+
+ 	//存储年(存放格式为g_Year-2000)
+	L_MemAdd++;
+	I2C_Byte_W(L_MemAdd, g_Year-2000);
     Delay1ms(5);
     I2C_Disable();
 }

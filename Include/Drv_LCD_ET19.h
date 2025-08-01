@@ -24,6 +24,9 @@ sfr lcd16 = 0xf10 ;
 #define lcd_mem 0x02        //记忆符号
 #define lcd_bat 0x04        //低电压标志
 #define lcd_full_bat 0x08       //电池内部显示
+#if Func_Ble
+#define lcd_ble 0x08        //蓝牙符号
+#endif
 
 #define lcd_dash 0x02       //- (数字8中间的一横)
 
@@ -45,7 +48,9 @@ sfr lcd16 = 0xf10 ;
 #define lcd_mem_en()        { lcd0 |= lcd_mem; }	            //记忆符号点亮
 #define lcd_bat_en()        { lcd1|= lcd_bat; }                 //低电压符号点亮
 #define lcd_fullbat_en()    { lcd1|= lcd_full_bat; }                 //电池内部符号点亮
-
+#if Func_Ble
+#define lcd_ble_en()        { lcd0 |= lcd_ble; }	            //蓝牙符号点亮
+#endif
 
 #define lcd_point_en()      { lcd5 |= lcd_point; }              //点亮小数点
 #define lcd_forehead_en()   { lcd2 |= lcd_forehead; }           //点亮额温标志
@@ -65,6 +70,9 @@ sfr lcd16 = 0xf10 ;
 #define lcd_mem_clr() 	    { lcd0 &= ~lcd_mem; }	            //记忆符号熄灭
 #define lcd_bat_clr()       { lcd1 &= ~lcd_bat; }               //低电压符号关闭
 #define lcd_fullbat_clr()   { lcd1 &= ~lcd_full_bat; }           //电池内部符号关闭
+#if Func_Ble
+#define lcd_ble_clr() 	    { lcd0 &= ~lcd_ble; }	            //记忆符号熄灭
+#endif
 
 
 #define lcd_point_clr()     { lcd5 &= ~lcd_point; }             //点亮小数点
@@ -85,7 +93,9 @@ sfr lcd16 = 0xf10 ;
 
 //消隐指定lcd图标
 // #define lcd_colon_xor()     { lcd11 ^= lcd_colon; }
-// #define lcd_ble_xor()       { lcd0 ^= lcd_ble; }
+#if Func_Ble
+#define lcd_ble_xor()        { lcd0 ^= lcd_ble; }
+#endif
 #define lcd_bat_xor()        { lcd1 ^= lcd_bat; } 
 
 extern uint16 	DispTable[];
@@ -140,7 +150,7 @@ void LCD_Location_Hints_Disshow(void);
 //void LCD_Location_Pause(void);
 void Disp_High_Precision(bit Unit, int16 Temp);
 void LVD_Display(void);
-void Disp_Gge_Select(uint8 num);
+void Disp_Gge_Select(uint8 num , uint8 mode);
 void Clr_Gge_Select(void);
 #endif
 /*************************************************************************/

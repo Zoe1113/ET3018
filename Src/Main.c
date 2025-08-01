@@ -33,7 +33,9 @@ void main(void)
 	CF_Check();	//单位状态确认
 
 	TC1Init();	//TC1设置（10ms）
-	//T0Init();	//开启RTC中断
+	#if Func_Ble
+		T0Init();	//开启RTC中断
+	#endif
 	FGIE = 1;	//使能总中断等
 
 	eTestmode_num = Foreheadmode;	//默认额温模式
@@ -162,7 +164,9 @@ void main(void)
 			F_500ms = 0;
 
 			//系统时间更新
-			//Update_SysTime();
+			#if Func_Ble
+				Update_SysTime();
+			#endif
 
 			#if !Screen_Time
 				if(High_Precision_Flag)
