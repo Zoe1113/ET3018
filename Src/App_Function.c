@@ -18,8 +18,8 @@
 //0-3月年龄分段的发烧报警范围
 #define SlightTempC0	0x0E9C		//37.4
 #define FeverTempC0	    0x0E9C		//37.4
-#define SlightTempF0	0x26CA		//99.3
-#define FeverTempF0 	0x26CA		//99.3
+#define SlightTempF0	0x26D4		//99.4
+#define FeverTempF0 	0x26D4		//99.4
 
 //3-36月年龄分段的发烧报警范围
 #define SlightTempC3	0x0EB0		//37.6

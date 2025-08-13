@@ -91,7 +91,7 @@
 #endif
 
 
-#if Soft_Code == 547   //国外/三色背光/汇聚灯/振动/没有年龄分段功能
+#if Soft_Code == 547   //国外/三色背光/汇聚灯/没有年龄分段功能
     #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
     #define Project_Name 3017	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
     #define AgeSelectFlag   0              //1：有年龄分段功能，0：没有年龄分段功能
@@ -170,6 +170,10 @@
     #define Func_unit 0                 //0:默认单位为℃  1：默认单位为℉    //只默认初始单位，是否可切换由短路决定
 #endif
 
+
+/**
+ * 注意：需要开启RTC晶振
+ */
 
 #if Soft_Code == 618   //国外/无背光/汇聚灯/蓝牙
     #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格

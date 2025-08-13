@@ -539,16 +539,24 @@ void Disp_All(void)
     lcd6 = 0xff;
     lcd7 = 0xff;
     lcd8 = 0xff;
-    #if AgeSelectFlag
-        lcd9 = 0xff;
-    #else
-        lcd9 = 0x00;
-    #endif
+    lcd9 = 0xff;
+    if(eMain_Task != Task_BondTestmode) //绑定全显显示所有字段
+    {
+        #if AgeSelectFlag
+            lcd9 = 0xff;
+        #else
+            lcd9 = 0x00;
+        #endif
 
-    #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
-        lcd2  = 0xf8;
-        lcd7 &=0x07;
-    #endif
+        #if Distence_En==0		 //无汇聚灯无测距则屏蔽斜杠那一条
+            lcd2  = 0xf8;
+            lcd7 &=0x07;
+        #endif
+
+        #if !Func_Ble
+            lcd_ble_clr();
+        #endif
+    }
 }
 
 /**************************************************************************

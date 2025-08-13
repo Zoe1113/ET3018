@@ -52,8 +52,17 @@ void __interrupt[0x08] Interrupt_pro(void)
 		FTC1IRQ = 0;
 		F_10ms = 1 ;	//set 10ms flag
 		F_10ms_task = 1;
+		#if Vibration
 		if( g_MotorSystick>0 )
-		g_MotorSystick--;
+		{
+			Port_Motor = 1;
+			g_MotorSystick--;
+		}
+		else
+		{
+			Port_Motor =0;
+		}
+		#endif
 	}
 	else if(FP00IRQ)
 	{

@@ -93,9 +93,9 @@ void main(void)
 		{
 			F_10ms=0;
 			Time_Creat_20ms_50ms_500ms();
-            #if Vibration	//震动
-				Motor_Run();
-            #endif
+            // #if Vibration	//震动
+			// 	Motor_Run();
+            // #endif
 			//NTC采集
 			if (eMain_Task == Task_Memorymode || eMain_Task == Task_ReadyMode)
 			{
