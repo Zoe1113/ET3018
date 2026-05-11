@@ -61,12 +61,12 @@ void App_BondTestMode(void)
             #if Have_Voice_Func
                 AM5BA_SPI_Init();
                 AM5BA_Power_Enable();
-                PlayStatueParam(2 , 0 , 0);
-                App_PlayVoice3();
-                PlayStatueParam(1 , Play_VolumeMax,0);
-                App_PlayVoice3();
-                PlayStatueParam(1 , Play_Di,0);
-                App_PlayVoice3();
+                AM5BA_Send_Cmd(LL_Stop, SS_Stop, Nodata);
+                Delay10ms(1);
+                AM5BA_Send_Cmd(LL_Volumn, SS_VolumeMax, Nodata);
+                Delay10ms(1);
+                AM5BA_Send_Cmd(LL_Broadcast, SS_Di, Nodata);
+                Delay10ms(1);
 			#else
                 BZ_Beep125();
             #endif

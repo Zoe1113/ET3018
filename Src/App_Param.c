@@ -225,13 +225,13 @@ void Parm_AutoCheck(void)
 {
 	//EEPROM参数校验(如果校验和识别码都错则初始化数据，如果仅校验和错误则报错)
 	Param_Check();
-	if( uErrFlag.bits.Er5 )
+	if( uErrFlag.bits.Er5 || uStaFlag.bits.Identify)
 	{
-		if( uStaFlag.bits.Identify )
+		if( uStaFlag.bits.Identify)
 		{
 			Param_Init();
 			Param_Check();
-			if( uErrFlag.bits.Er5 )
+			if( uErrFlag.bits.Er5 || uStaFlag.bits.Identify)
 			{
 				Clr_Disp();
 				Disp_ErrMsg();	//显示错误信息(此处设计为如果初始化成功，则不会显示错误信息，如果依然Er1则报错)

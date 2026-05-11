@@ -81,7 +81,10 @@ void main(void)
         I2C_Disable();
 	#endif
     // 绑定检测，因为修改上电进入模式的原因，移到此处；
-	Cal_Inspect_Detect();
+	if(!uStaFlag.bits.LowBat)//低电不让进校准
+	{
+		Cal_Inspect_Detect();
+	}
     Voice_Check();//声音拨动开关状态确认
 
 	while(1)
