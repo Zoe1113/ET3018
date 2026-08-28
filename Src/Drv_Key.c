@@ -98,6 +98,7 @@ void App_ReadymodeTKeyProcess(void)
             LTR553_Init();			//初始化测距传感器
         #endif
         eReadyTask_Sta = Ready_DistanceCheck;
+        Auto_TurnOff_Time_Sel();
     }
 
 
@@ -137,6 +138,7 @@ void App_MemModeTKeyProcess(void)
         eReadyTask_Sta = Ready_DistanceCheck;
         eMain_Task = Task_ReadyMode;
         lcd_mem_clr();
+         Auto_TurnOff_Time_Sel();
     }
 }
 

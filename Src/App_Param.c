@@ -233,6 +233,7 @@ void Parm_AutoCheck(void)
 			Param_Check();
 			if( uErrFlag.bits.Er5 || uStaFlag.bits.Identify)
 			{
+				uErrFlag.bits.Er5 = 1;	//强制报错
 				Clr_Disp();
 				Disp_ErrMsg();	//显示错误信息(此处设计为如果初始化成功，则不会显示错误信息，如果依然Er1则报错)
 				while ( Port_Test )
