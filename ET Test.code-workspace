@@ -2,6 +2,9 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "../../../2133b定规修改/Src"
 		}
 	],
 	"settings": {

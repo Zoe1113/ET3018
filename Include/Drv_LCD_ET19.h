@@ -26,13 +26,18 @@ sfr lcd16 = 0xf10 ;
 #define lcd_full_bat 0x08       //电池内部显示
 
 #define lcd_ble 0x08        //蓝牙符号
+#define lcd_ntc 0x01        //环温符号
 
 
 #define lcd_dash 0x02       //- (数字8中间的一横)
 
 #define lcd_point 0x08      //小数点的标志
 #define lcd_forehead 0x08   //额温标志
+#if Func_Ambient
+#define lcd_obj 0x08        //物温标志
+#else
 #define lcd_obj 0x01        //物温标志
+#endif
 #define lcd_voice 0x04      //语音标志
 
 #define lcd_c 0x02          //摄氏度标志
@@ -50,6 +55,7 @@ sfr lcd16 = 0xf10 ;
 #define lcd_fullbat_en()    { lcd1|= lcd_full_bat; }                 //电池内部符号点亮
 
 #define lcd_ble_en()        { lcd0 |= lcd_ble; }	            //蓝牙符号点亮
+#define lcd_ntc_en()        { lcd0 |= lcd_ntc; }                 //环温符号点亮
 
 #define lcd_point_en()      { lcd5 |= lcd_point; }              //点亮小数点
 #define lcd_forehead_en()   { lcd2 |= lcd_forehead; }           //点亮额温标志
@@ -71,6 +77,7 @@ sfr lcd16 = 0xf10 ;
 #define lcd_fullbat_clr()   { lcd1 &= ~lcd_full_bat; }           //电池内部符号关闭
 
 #define lcd_ble_clr() 	    { lcd0 &= ~lcd_ble; }	            //记忆符号熄灭
+#define lcd_ntc_clr()            { lcd0 &= ~lcd_ntc; }                   //环温符号熄灭
 
 
 

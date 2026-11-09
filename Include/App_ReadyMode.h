@@ -16,6 +16,9 @@ typedef enum
 	Ready_DisEr6,		//ÏÔÊ¾Er6
 	Ready_DistanceCheck
 	
+#if Func_Ambient
+    , Ready_DisAir
+#endif
 }eReadyModeTask;
 
 extern eReadyModeTask eReadyTask_Sta;

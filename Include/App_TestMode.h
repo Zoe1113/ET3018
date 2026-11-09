@@ -9,6 +9,9 @@ typedef enum
 	Objectmode,		//物温模式
 	Blackbodymode,	//黑体模式
 	Insptectmode	//生产检验模式
+#if Func_Ambient
+    , Airmode
+#endif
 }eTestmode;
 
 extern eTestmode eTestmode_num;

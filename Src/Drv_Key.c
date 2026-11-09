@@ -9,6 +9,17 @@
 **************************************************************************/
 #include "Include.h"
 
+#if Func_Ambient
+unsigned long L_Disp_Ntc;
+
+void Switch_Temp(void)
+{
+	L_Disp_Ntc = CToF(g_NtcStep);
+	L_Disp_Ntc = Temp_Resolution_Adjust(L_Disp_Ntc);
+	Disp_Temp(1,0,uSetFlag.bits.Unit,L_Disp_Ntc);
+}
+#endif
+
 //按键状态eKeySta
 enum eKeyStatus
 {
@@ -234,7 +245,13 @@ void App_MKeyProcess(void)
         eMain_Task = Task_Memorymode;
     }
     //记忆键按下进入记忆模式
-    if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk) //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
+    #if Func_Ambient
+    if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode &&
+        (eReadyTask_Sta == Ready_ReadyOk || eReadyTask_Sta == Ready_DisAir))
+    #else
+    if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk)
+    #endif
+     //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
     {
         KEY_Forehead_Obj_Save = 2;
         #if Func_Obj //没有物温长按抬起会在显示记忆序号的同时显示时间
@@ -304,10 +321,34 @@ void App_MKeyProcess(void)
         uKeyHold.bits.MKeyHold = 0;
         sModeKey.g_Key_Hold_cnt = 0;//重新计数
         #if Func_Obj
+        #if Func_Ambient
+        if((eTestmode_num == Objectmode || eTestmode_num == Foreheadmode ||
+            eTestmode_num == Airmode) && !uErrFlag.bits.Er2)
+        #else
         if( (eTestmode_num == Objectmode || eTestmode_num == Foreheadmode) && !uErrFlag.bits.Er2 )
+        #endif
         {
             lcd_mem_clr();	//M熄灭
             Disp_Testing();
+            #if Func_Ambient
+            if(eTestmode_num == Objectmode)
+            {
+                eTestmode_num = Airmode;
+            }
+            else if(eTestmode_num == Airmode)
+            {
+                eTestmode_num = Foreheadmode;
+            }
+            else
+            {
+                eTestmode_num = Objectmode;
+            }
+            High_Precision_Flag = 0;
+            Clr_Disp888();
+            if(eTestmode_num != Airmode)
+                Disp_Ready();
+            Disp_ModeSign();
+            #else
             if( eTestmode_num == Objectmode )
             {
                 eTestmode_num = Foreheadmode;
@@ -320,6 +361,7 @@ void App_MKeyProcess(void)
                 lcd_forehead_clr();	//清除额温标志
                 lcd_obj_en();		//清除物温标志					
             }
+            #endif
             Adc_Channel_Init(TPTONTC);//ADC初始化和通道切换
             LED_CloseAll();
             #if Func_LED_White

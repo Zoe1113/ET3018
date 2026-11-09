@@ -553,7 +553,9 @@ void Disp_All(void)
             lcd7 &=0x07;
         #endif
 
-        #if !Func_Ble
+        #if Func_Ambient
+            lcd_ntc_en();
+        #elif !Func_Ble
             lcd_ble_clr();
         #endif
     }
@@ -682,10 +684,19 @@ void Disp_Unit(void)
 **************************************************************************/
 void Disp_ModeSign(void)
 {
+    #if Func_Ambient
+    lcd_ntc_clr();
+    #endif
     lcd_forehead_clr();	//清除额温标志
     lcd_obj_clr();		//清除物温标志
     switch ( eTestmode_num )
     {
+        #if Func_Ambient
+        case Airmode:
+            lcd_ntc_en();
+            Clr_Gge_Select();
+            break;
+        #endif
         case Foreheadmode:
             lcd_forehead_en();
             break;

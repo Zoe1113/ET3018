@@ -20,6 +20,10 @@ void App_Sleep(void)
     {
         //关机初始化
         case Sleep_false:
+            #if Func_Ambient
+            if(eTestmode_num == Airmode)
+                eTestmode_num = Foreheadmode;
+            #endif
             //请养成习惯，还原主任务相关变量
             //如果进入过检验模式或黑体模式，则需初始化
             if( eTestmode_num == Insptectmode)

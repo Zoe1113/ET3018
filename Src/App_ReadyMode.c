@@ -95,10 +95,27 @@ void App_ReadyMode(void)
 			// 开机时如果为耳温模式需要做已就绪提示
 			uErrFlag.g_ErrFlag = 0;
             Auto_TurnOff_Time_Sel();//自动关机
-            eReadyTask_Sta = Ready_ReadyOk;		//当准备好，才可以跳到Ready_ReadyOk
+            eReadyTask_Sta = Ready_ReadyOk;
+            #if Func_Ambient
+            if(eTestmode_num == Airmode)
+                eReadyTask_Sta = Ready_DisAir;
+            #endif		//当准备好，才可以跳到Ready_ReadyOk
             break;
 
         //已就绪状态
+        #if Func_Ambient
+        case Ready_DisAir:
+            uStaFlag.bits.Fever = 0;
+            F_Mem_FirstEnter = 0;
+            if(!uErrFlag.bits.Er2)
+            {
+                Disp_Unit();
+                Disp_ModeSign();
+                Clr_Gge_Select();
+                Switch_Temp();
+            }
+            break;
+        #endif
         case Ready_ReadyOk:
             uStaFlag.bits.Fever = 0;
             F_Mem_FirstEnter = 0;

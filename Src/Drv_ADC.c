@@ -257,6 +257,10 @@ void ReadyMode_NtcMeas(void)
             {
                 NtcTableWider_Check();
             }
+            #if Func_Ambient
+            if(eTestmode_num == Airmode && uErrFlag.bits.Er2)
+                return;
+            #endif
             NtcTable_Find();
         }
 

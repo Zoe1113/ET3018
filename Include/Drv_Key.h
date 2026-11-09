@@ -115,6 +115,11 @@ void HalKey_Scan(uint8 L_Keydata,  strKey *sKey);
 void HalKey_Set_KeyMode(uint8 function,  strKey *sKey);
 void HalKey_KeyClr(void);
 
+#if Func_Ambient
+extern unsigned long L_Disp_Ntc;
+void Switch_Temp(void);
+#endif
+
 void App_MKeyProcess(void);
 void App_SKeyProcess(void);
 void App_ReadymodeTKeyProcess(void);
