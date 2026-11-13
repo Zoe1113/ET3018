@@ -139,7 +139,7 @@ void GPIO_Init(void)
 	//0: disable pullup, 1: enable pullup, pull resistor = 200k
 	P1UR = 0x40;		//0b0100 0000
 	//0: low level, 1: high level
-	P1 = 0xBD;			//0b1011 11101    //P16低电平语音使能
+	P1 = 0xFD;			//0b1111 1101，P16置高关闭语音供电，避免未使用的语音芯片耗电
 #endif
 
 	//LVD输入不上拉低电平,CF/C/F/CAL/Debug输入上拉高电平,RGB输出不上拉高电平

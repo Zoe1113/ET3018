@@ -247,9 +247,10 @@ void App_MKeyProcess(void)
     //记忆键按下进入记忆模式
     #if Func_Ambient
     if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode &&
-        (eReadyTask_Sta == Ready_ReadyOk || eReadyTask_Sta == Ready_DisAir))
+        (eReadyTask_Sta == Ready_ReadyOk || eReadyTask_Sta == Ready_DisAir || eReadyTask_Sta == Ready_DisEr2))
     #else
-    if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode && eReadyTask_Sta == Ready_ReadyOk)
+    if(uKeyHold.bits.MKeyHold && eMain_Task == Task_ReadyMode &&
+        (eReadyTask_Sta == Ready_ReadyOk || eReadyTask_Sta == Ready_DisEr2))
     #endif
      //额物标志位为0,且记忆键长按；额物标志位置2进行模式切换
     {
@@ -439,6 +440,7 @@ void App_MKeyProcess(void)
                 lcd_ble_en();//防止连接上之后进入记忆模式蓝牙符号丢失
         #endif
         eTestmode_num = Blackbodymode;	//代表进入黑体模式
+        Er2_Display_Sound(RESET);
         eSleepTask_Sta = Sleep_false;	//设置当前任务状态为初始状态
         eMain_Task = Task_ReadyMode;
         eReadyTask_Sta = Ready_Init;	//进入ready模式
