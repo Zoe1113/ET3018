@@ -1098,7 +1098,7 @@ void Disp_Debug1(void)
 void Disp_Debug2(void)
 {
     
-    lcd0 = 0x06;
+    lcd0 = 0x0A;
     lcd1 = 0x0C;
     lcd2 = 0x08;
     lcd3 = 0x09;

@@ -5,196 +5,196 @@ start listing elf file - .\Bin/ETTest.out
 
 Start   Length(Byte)  Type  Name                             Source File
 000000    0X03        Data  crt0@data                        
-0X0003    0X02        Data  _g_TpStep@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
+0X0003    0X02        Data  _g_TpStep@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
 0X0005    0X08        Data  _VirtualReg                      
-0X000D    0X02        Data  _g_Cali25TP@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X000F    0X02        Data  _g_RelateTemp@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0011    0X01        Data  _App_Memory_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
+0X000D    0X02        Data  _g_Cali25TP@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X000F    0X02        Data  _g_RelateTemp@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0011    0X01        Data  _App_Memory_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
 0X0012    0X0B        Data  _InterruptBackupData             
-0X001D    0X01        Data  _uErrFlag@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X001E    0X01        Data  _uStaFlag@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X001F    0X01        Data  _eMain_Task@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0020    0X01        Data  _g_AgeSelectNum@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0021    0X01        Data  _App_CaliMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0022    0X02        Data  _g_NtcStep@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0024    0X02        Data  _g_TpCount@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0026    0X01        Data  _Drv_I2C_HW_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_I2C_HW.c
-0X0027    0X02        Data  _g_NtcCount@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0029    0X02        Data  _g_AIN2Count@segment             E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X002B    0X02        Data  _g_AIN1Count@segment             E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X002D    0X02        Data  _g_OpDoff@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X002F    0X02        Data  _g_AdcDoff@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0031    0X02        Data  _g_Distance@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0033    0X02        Data  _g_Cali41Data@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0035    0X02        Data  _g_Cali37Data@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0037    0X01        Data  _App_ReadyMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_ReadyMode.c
-0X0038    0X01        Data  _App_TestMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_TestMode.c
-0X0039    0X01        Data  _App_SetMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SetMode.c
-0X003A    0X01        Data  _App_Core_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Core.c
+0X001D    0X01        Data  _uErrFlag@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X001E    0X01        Data  _uStaFlag@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X001F    0X01        Data  _eMain_Task@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0020    0X01        Data  _g_AgeSelectNum@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0021    0X01        Data  _App_CaliMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0022    0X02        Data  _g_NtcStep@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0024    0X02        Data  _g_TpCount@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0026    0X01        Data  _Drv_I2C_HW_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_I2C_HW.c
+0X0027    0X02        Data  _g_NtcCount@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0029    0X02        Data  _g_AIN2Count@segment             E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X002B    0X02        Data  _g_AIN1Count@segment             E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X002D    0X02        Data  _g_OpDoff@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X002F    0X02        Data  _g_AdcDoff@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0031    0X02        Data  _g_Distance@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0033    0X02        Data  _g_Cali41Data@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0035    0X02        Data  _g_Cali37Data@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0037    0X01        Data  _App_ReadyMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_ReadyMode.c
+0X0038    0X01        Data  _App_TestMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_TestMode.c
+0X0039    0X01        Data  _App_SetMode_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SetMode.c
+0X003A    0X01        Data  _App_Core_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Core.c
 0X003B    0X0F        Data  __runtime_arg                    
-0X004A    0X01        Data  _App_Time_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X004B    0X01        Data  _Drv_LCD_ET119_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X004C    0X02        Data  _sdata115@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_ADC.c
-0X004E    0X01        Data  _R_I2C_TXDATA@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_I2C_HW.c
-0X004F    0X01        Data  _R_I2C_RXDATA@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_I2C_HW.c
-0X0050    0X01        Data  _R_E2Address@segment             E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_I2C_HW.c
-0X0051    0X01        Data  _eKeyVal@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0052    0X01        Data  _g_CheckSum@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Param.c
-0X0053    0X02        Data  _L_Disp_Ntc@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0055    0X01        Data  _g_voicenum@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0056    0X05        Data  _sModeKey@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X005B    0X05        Data  _sTestKey@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0060    0X01        Data  _uKeyContinue@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0061    0X01        Data  _uKeyRelease@segment             E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0062    0X01        Data  _uKeyHold@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0063    0X01        Data  _uKeyPress@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0064    0X01        Data  _sdata230@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0065    0X01        Data  _sdata231@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0066    0X01        Data  _eKeySta@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_Key.c
-0X0067    0X01        Data  _g_MotorSystick@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_GPIO.c
-0X0068    0X02        Data  _distance_get@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Main.c
-0X006A    0X01        Data  _m_AgeSelectNum@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X006B    0X01        Data  _g_MonthMem_momeory@segment      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X006C    0X01        Data  _g_MemCount@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X006D    0X01        Data  _g_MemTotalNo@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X006E    0X01        Data  _g_MemNo@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X006F    0X02        Data  _g_YearMem@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0071    0X01        Data  _g_MonthMem@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0072    0X01        Data  _g_DayMem@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0073    0X01        Data  _g_MinuteMem@segment             E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0074    0X01        Data  _g_HourMem@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0075    0X01        Data  _First_Memory@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0076    0X01        Data  _eCaliTask@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0077    0X01        Data  _m_mode@segment                  E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X0078    0X01        Data  _g_Hour@segment                  E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0079    0X01        Data  _g_Minute@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X007A    0X01        Data  _g_Day@segment                   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X007B    0X01        Data  _g_Month@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X007C    0X02        Data  _g_Year@segment                  E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X007E    0X01        Data  _g_Second@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X007F    0X01        Data  _uSetFlag@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Variable.c
-0X0100    0X01        Data  _sdata284@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0101    0X01        Data  _sdata285@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0102    0X01        Data  _sdata286@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0103    0X02        Data  _sdata281@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0105    0X10        Data  _sdata282@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0115    0X02        Data  _sdata283@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_CaliMode.c
-0X0117    0X01        Data  _eReadyTask_Sta@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_ReadyMode.c
-0X0118    0X03        Data  _Hex2Bcd@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X011B    0X02        Data  _sdata32@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_ReadyMode.c
-0X011D    0X01        Data  _sdata130@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_ReadyMode.c
-0X011E    0X01        Data  _Function_Er2_Display_Sound_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_ReadyMode.c
-0X011F    0X02        Data  _g_TpStep_Disp@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_TestMode.c
-0X0121    0X02        Data  _g_TpStep_max@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_TestMode.c
-0X0123    0X01        Data  _g_measure_time@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_TestMode.c
-0X0124    0X01        Data  _eTestTask_Sta@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_TestMode.c
-0X0125    0X01        Data  _eTestmode_num@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_TestMode.c
-0X0126    0X01        Data  _Function_Temp_Resolution_Adjust_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X0127    0X01        Data  _eInitTask_Sta@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_InitMode.c
-0X0128    0X01        Data  _L_MaxDay@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SetMode.c
-0X0129    0X01        Data  _g_Blink_count@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SetMode.c
-0X012A    0X01        Data  _g_Blink@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SetMode.c
-0X012B    0X01        Data  _eSetTask@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SetMode.c
-0X012C    0X04        Data  _g_AdcSum@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_ADC.c
-0X0130    0X40        Data  _Forehead_array@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Core.c
-0X0170    0X01        Data  _g_AdcCount@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_ADC.c
-0X0171    0X01        Data  _sdata141@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Core.c
-0X0172    0X01        Data  _eSleepTask_Sta@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Sleep.c
-0X0173    0X02        Data  _sdata33@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Sleep.c
-0X0175    0X01        Data  _eBondTestTask@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_BondTestMode.c
-0X0176    0X02        Data  _g_AdcData@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_ADC.c
-0X0178    0X01        Data  _g_10ms_Count@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X0179    0X01        Data  _g_50ms_Count@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X017A    0X02        Data  _g_AutoTurnOff_Count@segment     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X017C    0X01        Data  _g_3s_Count@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X017D    0X01        Data  _g_300ms_Count@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X017E    0X01        Data  _g_20ms_Count@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X017F    0X01        Data  _Function_Adc_Channel_Init_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_ADC.c
-0X0180    0X01        Data  _sdata70@segment                 E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X0181    0X01        Data  _Function_Forehead_Compensate_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_FTOffset06.c
-0X0182    0X01        Data  _Function_S_NtcFTValue_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_FTOffset06.c
-0X0183    0X02        Data  _High_Precision@segment          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X0185    0X02        Data  _sdata114@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_ADC.c
-0X0187    0X01        Data  _L_Mode@segment                  E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X0188    0X14        Data  _DispTable@segment               E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X019C    0X01        Data  _g_500ms_Count@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Time.c
-0X019D    0X01        Data  _sdata185@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X019E    0X01        Data  _Function_Disp_High_Precision_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X019F    0X01        Data  _eBle_Sta@segment                E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_BleMode06.c
-0X01A0    0X02        Data  _Distance_5cmval@segment         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01A2    0X02        Data  _g_Table37C@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01A4    0X02        Data  _g_Table41C@segment              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01A6    0X02        Data  _g_NtcTableDown1@segment         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01A8    0X02        Data  _g_NtcTableUp1@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01AA    0X02        Data  _g_NtcTableDown2@segment         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01AC    0X02        Data  _g_NtcTableUp2@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01AE    0X02        Data  _g_TpTableDown@segment           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01B0    0X02        Data  _g_TpTableUp@segment             E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01B2    0X01        Data  _Function_BlackBodyOffset_bitdata0   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_SensorInfoFT.c
-0X01B3    0X01        Data  _eDiscaliTask@segment            E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Discailmode.c
-0X01B4    0X01        Data  _Function_Disp_Temp_bitdata0     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\Drv_LCD_ET119.c
-0X01B5    0X01        Data  _Function_LCD_Location_Hints_Show_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_Uart_Send_Wakeup_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_Disp_ModeSign_data     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_HalKey_ReadKeyVal_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_Clr_SetTime_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_Drv_Adc_Channel_Set_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_Disp_DebugPASn_data    E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X01        Data  _Function_Disp_ErN_data          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Temp_Resolution_Adjust_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Read_Mem_Address_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Disp_Gge_Select_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_I2C_Random_Ru_data     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Select_Age0_alarm_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Select_Age3_alarm_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Select_Age36_alarm_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Disp_MemNo_data        E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_labs_data              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X02        Data  _Function_Delayus_data           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X03        Data  _Function_Delay1ms_data          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X03        Data  _Function_HalKey_Set_KeyMode_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X03        Data  _Function_Uart_Transmit_data     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X03        Data  _Function_Get_Forehead_Tp_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X03        Data  _Function_I2C_Byte_Wu_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X04        Data  _Function_Delay10ms_data         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X04        Data  _Function_Disp_Version_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X04        Data  _Function_BlackBodyOffset_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X04        Data  _Function_HalKey_Scan_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X05        Data  _Function_HexToBcd_data          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X05        Data  _Function_TpCount_Relative_25C_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X05        Data  _Function_TpTable_Find_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X05        Data  _Function_Disp_Code_data         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X06        Data  _Function_Disp_Text_num_data     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X07        Data  _Function_Remove_Tp_Max_Min_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X08        Data  _Function_NtcTable_Find_data     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X09        Data  _Function_Get_Forehead_Tp_Max_Avg_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B5    0X0A        Data  _Function_S_NtcFTValue_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X01        Data  _Function_Read_Mem_RecordNo_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X01        Data  _Function_Drv_PGA_Init_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X02        Data  _Function_Fever_alarm_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X02        Data  _Function_CToF_data              E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X02        Data  _Function_Temp_Relate_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X03        Data  _Function_LTR553_Disval_back_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X03        Data  _Function_S_Adc_Stable_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X06        Data  _Function_S_Adjust_data          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B7    0X0C        Data  _Function_Adc_Filter_data        E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B8    0X02        Data  _Function_App_SetMode_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B8    0X03        Data  _Function_Mem_Store_data         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B9    0X01        Data  _Function_HalKey_KeyScan_data    E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01B9    0X01        Data  _Function_LBD_Chk_data           E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01BA    0X02        Data  _Function_LeapYear_Judge_data    E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01BA    0X06        Data  _Function_Tp_Caculate_data       E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01BA    0X07        Data  _Function_Disp_Temp_data         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01BA    0X07        Data  _Function_Disp_High_Precision_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01BA    0X09        Data  _Function_LTR553_Disval_Cail_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Function.c
-0X01BD    0X01        Data  _Function_App_InitMode_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Core.c
-0X01BF    0X08        Data  _Function_Forehead_Compensate_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Core.c
-0X01C1    0X01        Data  _Function_App_BondTestMode_data   E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X01C1    0X01        Data  _Function_App_ReadyMode_data     E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X01C1    0X03        Data  _Function_Disp_Mem_data          E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X01C1    0X07        Data  _Function_App_CaliMode_data      E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X01C4    0X02        Data  _Function_App_Memory_data        E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_Memory.c
-0X01C6    0X01        Data  _Function_App_Sleep_data         E:\Work\1任务\ET\3018定规修改\ET3018-新增环温\Src\Src\App_FTOffset06.c
+0X004A    0X01        Data  _App_Time_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X004B    0X01        Data  _Drv_LCD_ET119_c_GlobalBitDataPool0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X004C    0X02        Data  _sdata115@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_ADC.c
+0X004E    0X01        Data  _R_I2C_TXDATA@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_I2C_HW.c
+0X004F    0X01        Data  _R_I2C_RXDATA@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_I2C_HW.c
+0X0050    0X01        Data  _R_E2Address@segment             E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_I2C_HW.c
+0X0051    0X01        Data  _eKeyVal@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0052    0X01        Data  _g_CheckSum@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Param.c
+0X0053    0X02        Data  _L_Disp_Ntc@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0055    0X01        Data  _g_voicenum@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0056    0X05        Data  _sModeKey@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X005B    0X05        Data  _sTestKey@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0060    0X01        Data  _uKeyContinue@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0061    0X01        Data  _uKeyRelease@segment             E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0062    0X01        Data  _uKeyHold@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0063    0X01        Data  _uKeyPress@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0064    0X01        Data  _sdata230@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0065    0X01        Data  _sdata231@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0066    0X01        Data  _eKeySta@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_Key.c
+0X0067    0X01        Data  _g_MotorSystick@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_GPIO.c
+0X0068    0X02        Data  _distance_get@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Main.c
+0X006A    0X01        Data  _m_AgeSelectNum@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X006B    0X01        Data  _g_MonthMem_momeory@segment      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X006C    0X01        Data  _g_MemCount@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X006D    0X01        Data  _g_MemTotalNo@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X006E    0X01        Data  _g_MemNo@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X006F    0X02        Data  _g_YearMem@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0071    0X01        Data  _g_MonthMem@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0072    0X01        Data  _g_DayMem@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0073    0X01        Data  _g_MinuteMem@segment             E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0074    0X01        Data  _g_HourMem@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0075    0X01        Data  _First_Memory@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0076    0X01        Data  _eCaliTask@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0077    0X01        Data  _m_mode@segment                  E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X0078    0X01        Data  _g_Hour@segment                  E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0079    0X01        Data  _g_Minute@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X007A    0X01        Data  _g_Day@segment                   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X007B    0X01        Data  _g_Month@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X007C    0X02        Data  _g_Year@segment                  E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X007E    0X01        Data  _g_Second@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X007F    0X01        Data  _uSetFlag@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Variable.c
+0X0100    0X01        Data  _sdata284@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0101    0X01        Data  _sdata285@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0102    0X01        Data  _sdata286@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0103    0X02        Data  _sdata281@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0105    0X10        Data  _sdata282@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0115    0X02        Data  _sdata283@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_CaliMode.c
+0X0117    0X01        Data  _eReadyTask_Sta@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_ReadyMode.c
+0X0118    0X03        Data  _Hex2Bcd@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X011B    0X02        Data  _sdata32@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_ReadyMode.c
+0X011D    0X01        Data  _sdata130@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_ReadyMode.c
+0X011E    0X01        Data  _Function_Er2_Display_Sound_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_ReadyMode.c
+0X011F    0X02        Data  _g_TpStep_Disp@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_TestMode.c
+0X0121    0X02        Data  _g_TpStep_max@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_TestMode.c
+0X0123    0X01        Data  _g_measure_time@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_TestMode.c
+0X0124    0X01        Data  _eTestTask_Sta@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_TestMode.c
+0X0125    0X01        Data  _eTestmode_num@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_TestMode.c
+0X0126    0X01        Data  _Function_Temp_Resolution_Adjust_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X0127    0X01        Data  _eInitTask_Sta@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_InitMode.c
+0X0128    0X01        Data  _L_MaxDay@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SetMode.c
+0X0129    0X01        Data  _g_Blink_count@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SetMode.c
+0X012A    0X01        Data  _g_Blink@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SetMode.c
+0X012B    0X01        Data  _eSetTask@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SetMode.c
+0X012C    0X04        Data  _g_AdcSum@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_ADC.c
+0X0130    0X40        Data  _Forehead_array@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Core.c
+0X0170    0X01        Data  _g_AdcCount@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_ADC.c
+0X0171    0X01        Data  _sdata141@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Core.c
+0X0172    0X01        Data  _eSleepTask_Sta@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Sleep.c
+0X0173    0X02        Data  _sdata33@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Sleep.c
+0X0175    0X01        Data  _eBondTestTask@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_BondTestMode.c
+0X0176    0X02        Data  _g_AdcData@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_ADC.c
+0X0178    0X01        Data  _g_10ms_Count@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X0179    0X01        Data  _g_50ms_Count@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X017A    0X02        Data  _g_AutoTurnOff_Count@segment     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X017C    0X01        Data  _g_3s_Count@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X017D    0X01        Data  _g_300ms_Count@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X017E    0X01        Data  _g_20ms_Count@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X017F    0X01        Data  _Function_Adc_Channel_Init_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_ADC.c
+0X0180    0X01        Data  _sdata70@segment                 E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X0181    0X01        Data  _Function_Forehead_Compensate_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_FTOffset06.c
+0X0182    0X01        Data  _Function_S_NtcFTValue_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_FTOffset06.c
+0X0183    0X02        Data  _High_Precision@segment          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X0185    0X02        Data  _sdata114@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_ADC.c
+0X0187    0X01        Data  _L_Mode@segment                  E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X0188    0X14        Data  _DispTable@segment               E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X019C    0X01        Data  _g_500ms_Count@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Time.c
+0X019D    0X01        Data  _sdata185@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X019E    0X01        Data  _Function_Disp_High_Precision_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X019F    0X01        Data  _eBle_Sta@segment                E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_BleMode06.c
+0X01A0    0X02        Data  _Distance_5cmval@segment         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01A2    0X02        Data  _g_Table37C@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01A4    0X02        Data  _g_Table41C@segment              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01A6    0X02        Data  _g_NtcTableDown1@segment         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01A8    0X02        Data  _g_NtcTableUp1@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01AA    0X02        Data  _g_NtcTableDown2@segment         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01AC    0X02        Data  _g_NtcTableUp2@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01AE    0X02        Data  _g_TpTableDown@segment           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01B0    0X02        Data  _g_TpTableUp@segment             E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01B2    0X01        Data  _Function_BlackBodyOffset_bitdata0   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_SensorInfoFT.c
+0X01B3    0X01        Data  _eDiscaliTask@segment            E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Discailmode.c
+0X01B4    0X01        Data  _Function_Disp_Temp_bitdata0     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\Drv_LCD_ET119.c
+0X01B5    0X01        Data  _Function_LCD_Location_Hints_Show_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_Uart_Send_Wakeup_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_Disp_ModeSign_data     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_HalKey_ReadKeyVal_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_Clr_SetTime_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_Drv_Adc_Channel_Set_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_Disp_DebugPASn_data    E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X01        Data  _Function_Disp_ErN_data          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Temp_Resolution_Adjust_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Read_Mem_Address_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Disp_Gge_Select_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_I2C_Random_Ru_data     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Select_Age0_alarm_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Select_Age3_alarm_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Select_Age36_alarm_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Disp_MemNo_data        E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_labs_data              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X02        Data  _Function_Delayus_data           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X03        Data  _Function_Delay1ms_data          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X03        Data  _Function_HalKey_Set_KeyMode_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X03        Data  _Function_Uart_Transmit_data     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X03        Data  _Function_Get_Forehead_Tp_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X03        Data  _Function_I2C_Byte_Wu_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X04        Data  _Function_Delay10ms_data         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X04        Data  _Function_Disp_Version_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X04        Data  _Function_BlackBodyOffset_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X04        Data  _Function_HalKey_Scan_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X05        Data  _Function_HexToBcd_data          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X05        Data  _Function_TpCount_Relative_25C_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X05        Data  _Function_TpTable_Find_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X05        Data  _Function_Disp_Code_data         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X06        Data  _Function_Disp_Text_num_data     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X07        Data  _Function_Remove_Tp_Max_Min_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X08        Data  _Function_NtcTable_Find_data     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X09        Data  _Function_Get_Forehead_Tp_Max_Avg_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B5    0X0A        Data  _Function_S_NtcFTValue_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X01        Data  _Function_Read_Mem_RecordNo_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X01        Data  _Function_Drv_PGA_Init_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X02        Data  _Function_Fever_alarm_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X02        Data  _Function_CToF_data              E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X02        Data  _Function_Temp_Relate_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X03        Data  _Function_LTR553_Disval_back_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X03        Data  _Function_S_Adc_Stable_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X06        Data  _Function_S_Adjust_data          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B7    0X0C        Data  _Function_Adc_Filter_data        E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B8    0X02        Data  _Function_App_SetMode_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B8    0X03        Data  _Function_Mem_Store_data         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B9    0X01        Data  _Function_HalKey_KeyScan_data    E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01B9    0X01        Data  _Function_LBD_Chk_data           E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01BA    0X02        Data  _Function_LeapYear_Judge_data    E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01BA    0X06        Data  _Function_Tp_Caculate_data       E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01BA    0X07        Data  _Function_Disp_Temp_data         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01BA    0X07        Data  _Function_Disp_High_Precision_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01BA    0X09        Data  _Function_LTR553_Disval_Cail_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Function.c
+0X01BD    0X01        Data  _Function_App_InitMode_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Core.c
+0X01BF    0X08        Data  _Function_Forehead_Compensate_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Core.c
+0X01C1    0X01        Data  _Function_App_BondTestMode_data   E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X01C1    0X01        Data  _Function_App_ReadyMode_data     E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X01C1    0X03        Data  _Function_Disp_Mem_data          E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X01C1    0X07        Data  _Function_App_CaliMode_data      E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X01C4    0X02        Data  _Function_App_Memory_data        E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_Memory.c
+0X01C6    0X01        Data  _Function_App_Sleep_data         E:\Work\1任务\ET\3018定规修改\ET17&18-2988-V1.4 - 新增环温\Src\Src\App_FTOffset06.c
 0X01C7    0X02        Data  _Function_App_TestingMode_data   
 0X01C9    0X01        Data  _Function_main_data              
 
@@ -20606,8 +20606,8 @@ _Function_Disp_Debug2_code:
                   	                  	void Disp_Debug2(void)
                   	                  	{
                   	                  	    
-                  	                  	    lcd0 = 0x06;
- 22C5: 2D06       	MOV A, #06h
+                  	                  	    lcd0 = 0x0A;
+ 22C5: 2D0A       	MOV A, #0ah
  22C6: 370F       	B0MOV 0x87, #0Fh
  22C7: 1F00       	MOV 0x00, A
 L875:

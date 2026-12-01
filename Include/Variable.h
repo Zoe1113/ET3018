@@ -246,6 +246,7 @@
  * 在基础特性127，程序编码679的基础上，增加环温
  */
 #if Soft_Code == 700   //国外/三色背光
+
     #define Func_Ambient 1
     #define OffsetTable2open 1          //0:关闭第二张黑体表格   1:打开第二张黑体表格
     #define Project_Name 3018	            //型号名（不可超过4字节）,区分3017和3018的蓝牙
